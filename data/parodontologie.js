@@ -34,6 +34,7 @@ window.DISCIPLINES.push({
       alertes: [
         "Informer le patient du **diagnostic, des causes, des facteurs de risque, des alternatives et des risques/bénéfices**, y compris les conséquences d'un refus de traitement ; convenir d'un plan de soins personnalisé (EFP).",
         "**Facteurs favorisants** à rechercher dès l'examen : **tabac** et **diabète** (leur contrôle fait partie de l'étape 1), puis stress, obésité, génétique, médicaments, et les facteurs locaux (biofilm, tartre, débords de restauration).",
+        "**Pas d'anesthésie locale pour le charting** : elle se fait après, pour le surfaçage.",
         "Chaque patient parodontal doit être inclus dans un programme de **maintenance** après le traitement actif."
       ],
       etapes: [
@@ -47,7 +48,7 @@ window.DISCIPLINES.push({
             "**Médicaments** gingivo-hyperplasiants (ciclosporine, phénytoïne, inhibiteurs calciques) et **traitements immunosuppresseurs**"
           ] }
         ], materiel: ["questionnaire médical"] },
-        { titre: "Temps 2 – Examen clinique et sondage", details: ["**Indices de plaque et de saignement**, mobilité, atteinte de furcation (classes I à III), récessions, défauts intra-osseux", "**Sondage 6 sites par dent** : profondeur de poche, niveau d'attache clinique, saignement au sondage ; saisie dans **Logos**", { t: "**Facteurs locaux favorisants** à repérer", sub: ["**Biofilm** : hygiène insuffisante, plaque visible", "**Tartre** supra et sous-gingival", "**Débords** et restaurations ou prothèses inadaptées", "Dents en malposition, caries cervicales"] }], materiel: ["sonde parodontale", "Logos", "révélateur de plaque (GC Tri Plaque ID Gel)"], validation: "sondage" },
+        { titre: "Temps 2 – Examen clinique et sondage", details: [{ t: "**Charting sans anesthésie locale**", sub: ["Le patient doit pouvoir signaler la **douleur ou la sensibilité** au sondage", "La vasoconstriction de l'anesthésique peut **diminuer le saignement** au sondage et fausser le relevé", "L'anesthésie vient **après** le charting, pour le surfaçage"] }, "**Indices de plaque et de saignement**, mobilité, atteinte de furcation (classes I à III), récessions, défauts intra-osseux", "**Sondage 6 sites par dent** : profondeur de poche, niveau d'attache clinique, saignement au sondage ; saisie dans **Logos**", { t: "**Facteurs locaux favorisants** à repérer", sub: ["**Biofilm** : hygiène insuffisante, plaque visible", "**Tartre** supra et sous-gingival", "**Débords** et restaurations ou prothèses inadaptées", "Dents en malposition, caries cervicales"] }], materiel: ["sonde parodontale", "Logos", "révélateur de plaque (GC Tri Plaque ID Gel)"], validation: "sondage" },
         { titre: "Temps 3 – Examen radiologique", details: ["**Bilan long cône et panoramique** : niveau osseux, lésions intra-osseuses, furcations", "Facteurs rétentifs de plaque : tartre, débords de restauration"], materiel: ["radiographies"] },
         { titre: "Temps 4 – Diagnostic et plan de traitement", details: [{ t: "Classification 2018", sub: ["**Stade (I à IV)** selon la sévérité et la complexité", "**Grade (A à C)** selon la vitesse de progression et les facteurs de risque (tabac, diabète)"] }, { t: "**Plan par étapes (EFP)**", sub: ["Étape 1 : hygiène et facteurs de risque", "Étape 2 : instrumentation", "Étape 3 : sites non répondeurs", "Étape 4 : maintenance"] },
           "**Donner le devis** au patient",
@@ -61,6 +62,7 @@ window.DISCIPLINES.push({
       erreurs: [
         "Sondage incomplet (moins de 6 sites par dent) ou saisie incomplète dans Logos",
         "Facteurs favorisants (tabac, diabète, médicaments, facteurs locaux) non recherchés ou non consignés",
+        "Charting réalisé sous anesthésie locale",
         "Stade et grade non consignés ; plan de traitement non expliqué au patient",
         "Pas de validation de l'encadrant après le sondage"
       ],
