@@ -87,7 +87,7 @@ window.DISCIPLINES.push({
       indications: ["Tout patient atteint de gingivite ou de parodontite, **après l'examen initial** (charting, diagnostic, plan de traitement) et **avant** l'instrumentation sous-gingivale", "Réinstructions à chaque séance, puis à chaque séance de maintenance"],
       materiel: [
         "Révélateur de plaque **GC Tri Plaque ID Gel**",
-        "Brosse à dents (manuelle ou électrique), **brossettes interdentaires** de tailles adaptées, éventuellement fil dentaire",
+        "Brosse à dents (manuelle ou électrique), **dentifrice fluoré**, **brossettes interdentaires** de tailles adaptées, éventuellement fil dentaire",
         "Miroir, modèle ou typodont de démonstration",
         "Fiche de conseils d'hygiène"
       ],
@@ -103,12 +103,13 @@ window.DISCIPLINES.push({
         { titre: "Séance – Indices de plaque et enseignement de l'hygiène", details: [
           "**Révélation de plaque**, relevé de l'indice de plaque et de saignement, **comparé à l'examen initial** ; montrer les zones à problème au miroir",
           "**Démonstration du brossage**, choix et essai des **brossettes interdentaires**",
+          "**Dire au patient d'utiliser un dentifrice fluoré**",
           { t: "**Facteurs favorisants à aborder avec le patient**", sub: ["**Tabagisme** et **diabète** (HbA1c)", "Obésité, stress, alimentation, sommeil", "Maladies inflammatoires chroniques, grossesse", "Médicaments gingivo-hyperplasiants et immunosuppresseurs"] },
           { t: "**Passage à l'étape 2 (surfaçage)** seulement si l'étape 1 est validée", sub: ["**Patient motivé**, gestes d'hygiène maîtrisés (il refait le geste devant l'étudiant)", "**Contrôle de plaque** satisfaisant par rapport à l'examen initial", "**Facteurs de risque** locaux et systémiques pris en charge (tabac, diabète, tartre, débords)", "Sinon : **refaire une séance** de motivation et de contrôle", "Fiche : [Surfaçage radiculaire](#/parodontologie/surfacage-radiculaire)"] }
-        ], materiel: ["révélateur de plaque", "brosse à dents", "brossettes interdentaires", "miroir"], validation: "étape 1, avant de passer au surfaçage", astuce: "Le patient doit refaire le geste devant l'étudiant : c'est la démonstration qui compte." }
+        ], materiel: ["révélateur de plaque", "brosse à dents", "dentifrice fluoré", "brossettes interdentaires", "miroir"], validation: "étape 1, avant de passer au surfaçage", astuce: "Le patient doit refaire le geste devant l'étudiant : c'est la démonstration qui compte." }
       ],
       consignes: [
-        "**Brossage** : deux à trois fois par jour, en insistant sur le collet des dents ; brosse souple ou électrique selon les conseils reçus.",
+        "**Brossage** : deux à trois fois par jour, en insistant sur le collet des dents ; brosse souple ou électrique selon les conseils reçus, avec un **dentifrice fluoré**.",
         "**Espaces entre les dents** : **brossettes interdentaires** chaque soir, de la bonne taille ; le fil dentaire seul n'est pas le premier choix en maintenance (EFP).",
         "**Saignement des gencives** : normal au début, il diminue en quelques jours avec une bonne hygiène ; ne pas arrêter de brosser.",
         "**Tabac et diabète** : en parler avec le médecin ; leur contrôle améliore la cicatrisation.",
