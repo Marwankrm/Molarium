@@ -139,7 +139,7 @@ window.DISCIPLINES.push({
       indications: ["Gingivite, et étape 1 du traitement parodontal (contrôle professionnel de plaque)", "Séances de maintenance"],
       materiel: ["Détartreur ultrasonique **Satelec** (pièce à main **Newtron Slim**) et inserts", "Curettes manuelles", "Cupule et pâte à polir", "Révélateur de plaque", "Irrigant : eau (ultrasons)"],
       alertes: [
-        "**Pas d'antibioprophylaxie** pour le détartrage, le sondage et le polissage en population générale (HAS 2026).",
+        "**Pas d'antibioprophylaxie** pour le sondage et le détartrage en population générale (HAS 2026, grade AE). **Exceptions** : patients à **risque infectieux augmenté** (immunodépression, traitement immunosuppresseur, corticoïdes ≥ 10 mg/j depuis plus de 2 semaines, diabète avec **HbA1c ≥ 9 %**, insuffisance rénale ou hépatique sévère…) : antibioprophylaxie **recommandée au cas par cas** pour le détartrage et le surfaçage (HAS 2026, grade AE) ; patients à **haut risque d'endocardite** : **recommandée** pour le sondage, le détartrage et le surfaçage, avec amoxicilline 2 g une heure avant (HAS 2024).",
         "Le **contrôle professionnel de la plaque et des facteurs rétentifs** est un élément fondamental de l'étape 1 (EFP)."
       ],
       etapes: [
@@ -172,7 +172,7 @@ window.DISCIPLINES.push({
       contreIndications: ["Perte d'attache ou poches : diagnostic de parodontite (voir les fiches de traitement parodontal)"],
       materiel: ["Révélateur de plaque", "Brosse, brossettes interdentaires", "Détartreur ultrasonique et curettes", "Cupule et pâte à polir"],
       alertes: [
-        "**Gingivite : antibiothérapie non recommandée** (HAS 2026, grade B). **Pas d'antibioprophylaxie** pour le détartrage ni le polissage en population générale (HAS 2026).",
+        "**Gingivite : antibiothérapie non recommandée** (HAS 2026, grade B). **Pas d'antibioprophylaxie** pour le détartrage en population générale (HAS 2026, grade AE). **Exceptions** : patients à **risque infectieux augmenté** (immunodépression, traitement immunosuppresseur, corticoïdes ≥ 10 mg/j depuis plus de 2 semaines, diabète avec **HbA1c ≥ 9 %**, insuffisance rénale ou hépatique sévère…) : antibioprophylaxie **recommandée au cas par cas** pour le détartrage et le surfaçage (HAS 2026, grade AE) ; patients à **haut risque d'endocardite** : **recommandée** pour le sondage, le détartrage et le surfaçage, avec amoxicilline 2 g une heure avant (HAS 2024).",
         "Éliminer les **facteurs rétentifs de plaque** (tartre, débords de restauration) et rechercher les **facteurs favorisants** : biofilm, médicaments gingivo-hyperplasiants, grossesse ou changements hormonaux, tabac, diabète."
       ],
       etapes: [
@@ -221,7 +221,7 @@ window.DISCIPLINES.push({
         "**Facteurs favorisants à contrôler** : le tabac et le diabète mal équilibré favorisent la progression de la maladie ; rappeler au patient leur contrôle (étape 1, EFP).",
         "**Antibiotiques systémiques en routine : non recommandés** en complément de l'instrumentation (EFP, grade A). HAS 2026 : antibiothérapie recommandée **après la dernière séance d'instrumentation** pour une **parodontite stade III/IV avec inadéquation entre le biofilm et la destruction et ratio perte osseuse/âge > 1** ; maladie nécrosante avec atteinte systémique.",
         "**Non suggérés** en adjuvants : lasers, thérapie photodynamique, doxycycline sub-antimicrobienne, probiotiques ; **non recommandés** : gels de statines, AINS, oméga-3, gel de metformine.",
-        "**Pas d'antibiotique local** (HAS 2026). **Pas d'antibioprophylaxie** pour le sondage, le détartrage et le surfaçage en population générale (HAS 2026).",
+        "**Pas d'antibiotique local** (HAS 2026). **Pas d'antibioprophylaxie** pour le sondage, le détartrage et le surfaçage en population générale (HAS 2026, grade AE). **Exceptions** : patients à **risque infectieux augmenté** (immunodépression, traitement immunosuppresseur, corticoïdes ≥ 10 mg/j depuis plus de 2 semaines, diabète avec **HbA1c ≥ 9 %**, insuffisance rénale ou hépatique sévère…) : antibioprophylaxie **recommandée au cas par cas** pour le détartrage et le surfaçage (HAS 2026, grade AE) ; patients à **haut risque d'endocardite** : **recommandée** pour le sondage, le détartrage et le surfaçage, avec amoxicilline 2 g une heure avant (HAS 2024).",
         "**Chlorhexidine** : en bain de bouche pendant une période limitée, elle peut être envisagée en adjuvant (recommandation ouverte, EFP).",
         "Bouche entière en 24 h ou par quadrants : modalités équivalentes (EFP)."
       ],
