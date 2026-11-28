@@ -142,7 +142,7 @@ window.DISCIPLINES.push({
       ],
       etapes: [
         { titre: "Séance – Détartrage supra-gingival et polissage", details: ["Indices de plaque et de saignement ; **détartrage supra-gingival aux ultrasons**, complété à la curette si besoin", "**Polissage** des surfaces",
-          { t: "**Suppression des facteurs rétentifs de plaque**", sub: ["**Tartre** supra et sous-gingival", "**Débords** et restaurations ou prothèses inadaptées : à corriger ou à planifier", "Caries cervicales : à traiter"] },
+          { t: "**Suppression des autres facteurs rétentifs de plaque**", sub: ["**Débords** et restaurations ou prothèses inadaptées : à corriger ou à planifier", "Caries cervicales : à traiter"] },
           "Enseignement de l'hygiène"], materiel: ["ultrasons + inserts", "curettes", "cupule et pâte à polir", "révélateur de plaque"] }
       ],
       consignes: [
