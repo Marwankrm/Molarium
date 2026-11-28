@@ -75,7 +75,7 @@ window.DISCIPLINES.push({
       id: "motivation-hygiene",
       groupe: "Étape 1 – Contrôle de la plaque et des facteurs de risque",
       titre: "Séance de motivation à l'hygiène",
-      resume: "Étape 1 du traitement : enseignement du contrôle de plaque, brossettes interdentaires, facteurs de risque (tabac, diabète).",
+      resume: "Étape 1 du traitement. Objectifs : motivation du patient, changements comportementaux et contrôle des facteurs de risque locaux et systémiques (plaque, brossettes interdentaires, tabac, diabète). Pas d'étape 2 (surfaçage) tant que l'étape 1 n'est pas validée.",
       duree: "1 séance",
       niveau: "Étudiant encadré",
       statut: "brouillon",
@@ -92,6 +92,8 @@ window.DISCIPLINES.push({
         "Fiche de conseils d'hygiène"
       ],
       alertes: [
+        "**Objectifs de l'étape 1** : **motivation du patient**, **changements comportementaux** et **contrôle des facteurs de risque locaux et systémiques**.",
+        "**Pas d'étape 2 si l'étape 1 n'est pas validée** : le surfaçage ne commence qu'une fois l'étape 1 atteinte (voir la fiche [Surfaçage radiculaire](#/parodontologie/surfacage-radiculaire)).",
         "**Ordre** : examen initial et diagnostic d'abord, puis motivation. L'étape 1 concerne **tous** les patients atteints de parodontite, quel que soit le stade, et doit être **réévaluée fréquemment** pour entretenir la motivation et l'adhésion (EFP).",
         "**Les pratiques d'hygiène sont déterminantes à toutes les étapes** du traitement (EFP).",
         "L'**entretien motivationnel** ou la thérapie cognitivo-comportementale n'ont pas montré d'impact significatif : privilégier la démonstration pratique et le suivi.",
@@ -101,8 +103,9 @@ window.DISCIPLINES.push({
         { titre: "Séance – Indices de plaque et enseignement de l'hygiène", details: [
           "**Révélation de plaque**, relevé de l'indice de plaque et de saignement, **comparé à l'examen initial** ; montrer les zones à problème au miroir",
           "**Démonstration du brossage**, choix et essai des **brossettes interdentaires** (taille mesurée avec la sonde)",
-          { t: "**Facteurs favorisants à aborder avec le patient**", sub: ["**Tabagisme** et **diabète** (HbA1c)", "Obésité, stress, alimentation, sommeil", "Maladies inflammatoires chroniques, grossesse", "Médicaments gingivo-hyperplasiants et immunosuppresseurs"] }
-        ], materiel: ["révélateur de plaque", "brosse à dents", "brossettes interdentaires", "miroir"], astuce: "Le patient doit refaire le geste devant l'étudiant : c'est la démonstration qui compte." }
+          { t: "**Facteurs favorisants à aborder avec le patient**", sub: ["**Tabagisme** et **diabète** (HbA1c)", "Obésité, stress, alimentation, sommeil", "Maladies inflammatoires chroniques, grossesse", "Médicaments gingivo-hyperplasiants et immunosuppresseurs"] },
+          { t: "**Passage à l'étape 2 (surfaçage)** seulement si l'étape 1 est validée", sub: ["**Patient motivé**, gestes d'hygiène maîtrisés (il refait le geste devant l'étudiant)", "**Contrôle de plaque** satisfaisant par rapport à l'examen initial", "**Facteurs de risque** locaux et systémiques pris en charge (tabac, diabète, tartre, débords)", "Sinon : **refaire une séance** de motivation et de contrôle", "Fiche : [Surfaçage radiculaire](#/parodontologie/surfacage-radiculaire)"] }
+        ], materiel: ["révélateur de plaque", "brosse à dents", "brossettes interdentaires", "miroir"], validation: "étape 1, avant de passer au surfaçage", astuce: "Le patient doit refaire le geste devant l'étudiant : c'est la démonstration qui compte." }
       ],
       consignes: [
         "**Brossage** : deux à trois fois par jour, en insistant sur le collet des dents ; brosse souple ou électrique selon les conseils reçus.",
@@ -115,7 +118,7 @@ window.DISCIPLINES.push({
         "Enseigner sans faire refaire le geste au patient",
         "Ne faire qu'une seule séance de motivation, sans réévaluer l'hygiène aux séances suivantes",
         "Brossettes de taille inadaptée (trop petites ou trop grosses)",
-        "Passer à l'instrumentation sous-gingivale sans contrôle de plaque satisfaisant",
+        "**Passer à l'étape 2** (instrumentation sous-gingivale) **sans que l'étape 1 soit validée** : contrôle de plaque insuffisant, patient non motivé, facteurs de risque non pris en charge",
         "Oublier le tabac et le diabète"
       ],
       references: ["[Sanz M. et al. EFP S3 guideline, J Clin Periodontol 2020 – étape 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC7891343/)"]
@@ -203,7 +206,7 @@ window.DISCIPLINES.push({
         "**Validation par l'encadrant** : **après le sondage** et **après le surfaçage**"
       ],
       indications: ["Parodontite de stade I à III (étape 2 pour tous)"],
-      contreIndications: ["Patient à haut risque d'endocardite : prise en charge selon la recommandation HAS 2024", "Pathologie systémique instable : avis médical"],
+      contreIndications: ["**Étape 1 non validée** (contrôle de plaque insuffisant, patient non motivé) : reporter le surfaçage", "Patient à haut risque d'endocardite : prise en charge selon la recommandation HAS 2024", "Pathologie systémique instable : avis médical"],
       materiel: [
         "**Inserts parodontaux** dédiés pour ultrasons **Satelec** (pièce à main **Newtron Slim**) ; curettes manuelles ; pierre d'affûtage",
         "Anesthésique local ; sonde parodontale",
@@ -211,6 +214,7 @@ window.DISCIPLINES.push({
         "Bain de bouche prescrit : **Eludril Perio** (chlorhexidine 0,20 %)"
       ],
       alertes: [
+        "**Pas d'étape 2 si l'étape 1 n'est pas validée** : motivation, changements de comportement et contrôle des facteurs de risque d'abord (voir la fiche [Séance de motivation à l'hygiène](#/parodontologie/motivation-hygiene)).",
         "**Facteurs favorisants à contrôler** : le tabac et le diabète mal équilibré favorisent la progression de la maladie ; rappeler au patient leur contrôle (étape 1, EFP).",
         "**Antibiotiques systémiques en routine : non recommandés** en complément de l'instrumentation (EFP, grade A). HAS 2026 : antibiothérapie recommandée **après la dernière séance d'instrumentation** pour une **parodontite stade III/IV avec inadéquation entre le biofilm et la destruction et ratio perte osseuse/âge > 1** ; maladie nécrosante avec atteinte systémique.",
         "**Non suggérés** en adjuvants : lasers, thérapie photodynamique, doxycycline sub-antimicrobienne, probiotiques ; **non recommandés** : gels de statines, AINS, oméga-3, gel de metformine.",
