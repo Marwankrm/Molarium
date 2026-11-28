@@ -104,8 +104,10 @@ window.DISCIPLINES.push({
           "**Révélation de plaque**, relevé de l'indice de plaque et de saignement, **comparé à l'examen initial** ; montrer les zones à problème au miroir",
           "**Démonstration du brossage**, choix et essai des **brossettes interdentaires**",
           "**Dire au patient d'utiliser un dentifrice fluoré**",
+          "**Détartrage supra-gingival et polissage** : [voir la fiche](#/parodontologie/detartrage-polissage)",
           { t: "**Facteurs favorisants à aborder avec le patient**", sub: ["**Tabagisme** et **diabète** (HbA1c)", "Obésité, stress, alimentation, sommeil", "Maladies inflammatoires chroniques, grossesse", "Médicaments gingivo-hyperplasiants et immunosuppresseurs"] },
-          { t: "**Passage à l'étape 2 (surfaçage)** seulement si l'étape 1 est validée", sub: ["**Patient motivé**, gestes d'hygiène maîtrisés (il refait le geste devant l'étudiant)", "**Contrôle de plaque** satisfaisant par rapport à l'examen initial", "**Facteurs de risque** locaux et systémiques pris en charge (tabac, diabète, tartre, débords)", "Sinon : **refaire une séance** de motivation et de contrôle", "Fiche : [Surfaçage radiculaire](#/parodontologie/surfacage-radiculaire)"] }
+          { t: "**Passage à l'étape 2 (surfaçage)** seulement si l'étape 1 est validée", sub: ["**Patient motivé**, gestes d'hygiène maîtrisés (il refait le geste devant l'étudiant)", "**Détartrage supra-gingival et polissage** réalisés",
+            "**Contrôle de plaque** satisfaisant par rapport à l'examen initial", "**Facteurs de risque** locaux et systémiques pris en charge (tabac, diabète, tartre, débords)", "Sinon : **refaire une séance** de motivation et de contrôle", "Fiche : [Surfaçage radiculaire](#/parodontologie/surfacage-radiculaire)"] }
         ], materiel: ["révélateur de plaque", "brosse à dents", "dentifrice fluoré", "brossettes interdentaires", "miroir"], validation: "étape 1, avant de passer au surfaçage", astuce: "Le patient doit refaire le geste devant l'étudiant : c'est la démonstration qui compte." }
       ],
       consignes: [
@@ -143,7 +145,7 @@ window.DISCIPLINES.push({
       etapes: [
         { titre: "Séance – Détartrage supra-gingival et polissage", details: ["Indices de plaque et de saignement ; **détartrage supra-gingival aux ultrasons**, complété à la curette si besoin", "**Polissage** des surfaces",
           { t: "**Suppression des autres facteurs rétentifs de plaque**", sub: ["**Débords** et restaurations ou prothèses inadaptées : à corriger ou à planifier", "Caries cervicales : à traiter"] },
-          "Enseignement de l'hygiène"], materiel: ["ultrasons + inserts", "curettes", "cupule et pâte à polir", "révélateur de plaque"] }
+          "**Enseignement de l'hygiène** : [voir la fiche](#/parodontologie/motivation-hygiene)"], materiel: ["ultrasons + inserts", "curettes", "cupule et pâte à polir", "révélateur de plaque"] }
       ],
       consignes: [
         "**Sensibilité** : sensibilité au froid possible quelques jours ; dentifrice pour dents sensibles si besoin.",
