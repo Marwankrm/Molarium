@@ -143,7 +143,7 @@ window.DISCIPLINES.push({
         "Le **contrôle professionnel de la plaque et des facteurs rétentifs** est un élément fondamental de l'étape 1 (EFP)."
       ],
       etapes: [
-        { titre: "Séance – Détartrage supra-gingival et polissage", details: ["Indices de plaque et de saignement ; **détartrage supra-gingival aux ultrasons**, complété à la curette si besoin", "**Polissage** des surfaces",
+        { titre: "Séance – Détartrage supra-gingival et polissage", details: [{ t: "**Avant de commencer : vérifier l'indication d'une antibioprophylaxie** (anamnèse)", sub: ["**Population générale : non recommandée**", "**Risque infectieux augmenté** (immunodépression, traitement immunosuppresseur, corticoïdes ≥ 10 mg/j depuis plus de 2 semaines, **HbA1c ≥ 9 %**, insuffisance rénale ou hépatique sévère…) : **au cas par cas** pour le détartrage (HAS 2026)", "**Haut risque d'endocardite** (antécédent d'endocardite, prothèse valvulaire…) : **recommandée**, amoxicilline 2 g une heure avant (HAS 2024)", "Au moindre doute : contacter le médecin du patient"] }, "Indices de plaque et de saignement ; **détartrage supra-gingival aux ultrasons**, complété à la curette si besoin", "**Polissage** des surfaces",
           { t: "**Suppression des autres facteurs rétentifs de plaque**", sub: ["**Débords** et restaurations ou prothèses inadaptées : à corriger ou à planifier", "Caries cervicales : à traiter"] },
           "**Enseignement de l'hygiène** : [voir la fiche](#/parodontologie/motivation-hygiene)"], materiel: ["ultrasons + inserts", "curettes", "cupule et pâte à polir", "révélateur de plaque"] }
       ],
@@ -176,7 +176,7 @@ window.DISCIPLINES.push({
         "Éliminer les **facteurs rétentifs de plaque** (tartre, débords de restauration) et rechercher les **facteurs favorisants** : biofilm, médicaments gingivo-hyperplasiants, grossesse ou changements hormonaux, tabac, diabète."
       ],
       etapes: [
-        { titre: "Séance 1 – Diagnostic, motivation et détartrage", details: ["**Sondage** (absence de perte d'attache), indices de plaque et de saignement",
+        { titre: "Séance 1 – Diagnostic, motivation et détartrage", details: [{ t: "**Avant de commencer : vérifier l'indication d'une antibioprophylaxie** (anamnèse)", sub: ["**Population générale : non recommandée**", "**Risque infectieux augmenté** (immunodépression, traitement immunosuppresseur, corticoïdes ≥ 10 mg/j depuis plus de 2 semaines, **HbA1c ≥ 9 %**, insuffisance rénale ou hépatique sévère…) : **au cas par cas** pour le détartrage (HAS 2026)", "**Haut risque d'endocardite** (antécédent d'endocardite, prothèse valvulaire…) : **recommandée**, amoxicilline 2 g une heure avant (HAS 2024)", "Au moindre doute : contacter le médecin du patient"] }, "**Sondage** (absence de perte d'attache), indices de plaque et de saignement",
           "**Enseignement de l'hygiène** (voir la fiche « Motivation à l'hygiène »)", { t: "**Facteurs locaux favorisants**", sub: ["**Biofilm** : hygiène insuffisante", "**Tartre** supra et sous-gingival", "**Débords** et restaurations ou prothèses inadaptées", "Dents en malposition, caries cervicales"] }, "**Détartrage supra-gingival et polissage** ; suppression des facteurs rétentifs"], materiel: ["sonde parodontale", "révélateur de plaque", "ultrasons", "cupule et pâte à polir"], validation: "sondage" },
         { titre: "Séance 2 (si nécessaire) – Contrôle", details: ["Nouveau relevé de plaque et de saignement ; renforcement de l'hygiène", { t: "Si la gencive reste inflammatoire : rechercher une cause", sub: ["**Locale** : tartre résiduel, débord, restauration inadaptée, caries cervicales", "**Générale** : diabète déséquilibré, médicaments, grossesse, tabac"] }], materiel: ["sonde parodontale", "révélateur de plaque"] }
       ],
@@ -227,6 +227,7 @@ window.DISCIPLINES.push({
       ],
       etapes: [
         { titre: "Séance 1 – Sondage, anesthésie et surfaçage de la première moitié de la bouche", details: [
+          { t: "**Avant de commencer : vérifier l'indication d'une antibioprophylaxie** (anamnèse)", sub: ["**Population générale : non recommandée**", "**Risque infectieux augmenté** (immunodépression, traitement immunosuppresseur, corticoïdes ≥ 10 mg/j depuis plus de 2 semaines, **HbA1c ≥ 9 %**, insuffisance rénale ou hépatique sévère…) : **au cas par cas** pour le surfaçage (HAS 2026)", "**Haut risque d'endocardite** (antécédent d'endocardite, prothèse valvulaire…) : **recommandée**, amoxicilline 2 g une heure avant (HAS 2024)", "Au moindre doute : contacter le médecin du patient"] },
           "**Sondage de contrôle** et indices",
           "Validation par l'encadrant",
           "**Anesthésie** de la zone",
