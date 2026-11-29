@@ -162,16 +162,16 @@ window.DISCIPLINES.push({
       id: "surfacage-radiculaire",
       groupe: "Étape 2 – Instrumentation sous-gingivale",
       titre: "Étape 2 – Surfaçage radiculaire (instrumentation sous-gingivale)",
-      resume: "Étape 2 du traitement : sondage, anesthésie et instrumentation sous-gingivale aux inserts parodontaux, en 2 séances pour une bouche entière.",
-      duree: "2 séances pour une bouche entière (selon le patient)",
+      resume: "Étape 2 du traitement : sondage, anesthésie et instrumentation sous-gingivale aux inserts parodontaux, en une ou deux séances pour une bouche entière.",
+      duree: "1 à 2 séances pour une bouche entière (selon le patient et le temps disponible)",
       niveau: "Étudiant encadré",
       statut: "brouillon",
       sourceType: "Pratique du service (CHU) + guideline EFP S3 2020 + recommandation HAS 2026",
       maj: "2026-11",
       hopital: [
-        "**Séances** : **2 séances pour une bouche entière** selon le patient",
+        "**Séances** : bouche entière en **une séance** si le patient est d'accord et si le temps le permet, sinon en **2 séances** (une moitié de bouche par séance)",
         "**Instrumentation** : **inserts parodontaux dédiés** (ultrasons)",
-        "**Irrigation** : possible à la **chlorhexidine** ou au sérum physiologique ; **bain de bouche** prescrit (**Eludril Perio** (chlorhexidine 0,20 %))",
+        "**Bain de bouche** prescrit (**Eludril Perio** (chlorhexidine 0,20 %))",
         "**Antibiotiques** : selon la recommandation **HAS 2026**",
         "**Validation par l'encadrant** : **après le sondage** et **après le surfaçage**"
       ],
@@ -180,7 +180,6 @@ window.DISCIPLINES.push({
       materiel: [
         "**Inserts parodontaux** dédiés pour ultrasons **Satelec** (pièce à main **Newtron Slim**) ; curettes manuelles ; pierre d'affûtage",
         "Anesthésique local ; sonde parodontale",
-        "**Chlorhexidine** (**Eludril Perio** (chlorhexidine 0,20 %)) ou sérum physiologique pour l'irrigation",
         "Bain de bouche prescrit : **Eludril Perio** (chlorhexidine 0,20 %)"
       ],
       alertes: [
@@ -192,19 +191,21 @@ window.DISCIPLINES.push({
         "Bouche entière en 24 h ou par quadrants : modalités équivalentes (EFP)."
       ],
       etapes: [
-        { titre: "Séance 1 – Sondage, anesthésie et surfaçage de la première moitié de la bouche", details: [
+        { titre: "Séance 1 – Sondage, anesthésie et surfaçage", details: [
           "**Sondage de contrôle** et indices",
           "Validation par l'encadrant",
           "**Anesthésie** de la zone",
-          "**Surfaçage** de la première moitié de la bouche aux **inserts parodontaux** (curettes en complément), **irrigation à la chlorhexidine ou au sérum**",
+          "**Surfaçage** aux **inserts parodontaux** (curettes en complément) : **première moitié de la bouche**, ou **bouche entière** si le patient est d'accord et si le temps le permet",
           "**Validation du surfaçage par l'encadrant**"
-        ], materiel: ["sonde parodontale", "anesthésique", "inserts parodontaux", "curettes", "chlorhexidine ou sérum"], validation: "du sondage, puis du surfaçage" },
-        { titre: "Séance 2 – Surfaçage de la seconde moitié et consignes", details: [
+        ], materiel: ["sonde parodontale", "anesthésique", "inserts parodontaux", "curettes"], validation: "du sondage, puis du surfaçage" },
+        { titre: "Séance 2 (si surfaçage en deux fois) – Seconde moitié de la bouche", details: [
           "**Anesthésie** et **surfaçage** de la seconde moitié de la bouche",
-          "Irrigation",
-          "**Validation du surfaçage par l'encadrant**",
-          "**Consignes** et **prescription d'un bain de bouche** (**Eludril Perio** (chlorhexidine 0,20 %)) ; rendez-vous de **réévaluation à 3 mois**"
-        ], materiel: ["anesthésique", "inserts parodontaux", "curettes", "chlorhexidine ou sérum", "ordonnance"], validation: "surfaçage" }
+          "**Validation du surfaçage par l'encadrant**"
+        ], materiel: ["anesthésique", "inserts parodontaux", "curettes"], validation: "surfaçage" },
+        { titre: "Fin de la dernière séance – Consignes et prescription", details: [
+          "**Consignes** et **prescription d'un bain de bouche** (**Eludril Perio** (chlorhexidine 0,20 %))",
+          "Rendez-vous de **réévaluation à 3 mois**"
+        ], materiel: ["ordonnance"] }
       ],
       consignes: [
         "**Sensibilité** au froid et au chaud possible plusieurs jours ; dentifrice pour dents sensibles.",
