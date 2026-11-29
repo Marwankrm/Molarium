@@ -241,7 +241,7 @@ window.DISCIPLINES.push({
       maj: "2026-11",
       indications: ["**À 3 mois** après l'instrumentation sous-gingivale"],
       materiel: ["Sonde parodontale", "Logiciel Logos", "Révélateur de plaque", "Radiographies si besoin"],
-      alertes: ["**Objectifs de santé** (EFP) : **aucune poche > 4 mm avec saignement au sondage** et **aucune poche ≥ 6 mm**. Atteints : maintenance (étape 4). Non atteints : phase de thérapie additionnelle (étape 3)."],
+      alertes: ["**Objectifs de santé** (EFP) : **aucune poche > 4 mm avec saignement au sondage** et **aucune poche ≥ 6 mm**. Atteints : maintenance (étape 4). Non atteints : phase de thérapie additionnelle (étape 3). Ces objectifs peuvent ne pas être atteignables sur toutes les dents dans une parodontite de stade III sévère (EFP)."],
       etapes: [
         { titre: "Séance – Sondage complet et décision", details: ["**Sondage 6 sites par dent**, indices de plaque et de saignement, saisie dans **Logos** et comparaison avec l'examen initial", { t: "**Décision**", sub: [
           { t: "**Passage direct à l'étape 4 (maintenance)** si les deux conditions sont réunies", sub: ["**Aucune poche > 4 mm avec saignement au sondage**", "**Aucune poche ≥ 6 mm**"] },
@@ -281,7 +281,7 @@ window.DISCIPLINES.push({
       ],
       etapes: [
         { titre: "Temps 1 – Poches de 4-5 mm avec saignement : réinstrumentation sous-gingivale", details: ["**Répéter la réinstrumentation sous-gingivale** des poches résiduelles de 4-5 mm", "Avec ou sans lambeau d'accès", "Dans un contexte d'étapes 1 et 2 de qualité et de maintenance fréquente"] },
-        { titre: "Temps 2 – Poches ≥ 6 mm : chirurgie", details: ["**Lambeau d'accès** recommandé (différents dessins possibles)", "Chirurgie résectrice : possible, avec risque d'augmentation de la récession"] },
+        { titre: "Temps 2 – Poches ≥ 6 mm : chirurgie", details: ["**Lambeau d'accès** (EFP : « nous suggérons », grade B, chez les patients de stade III) ; différents dessins de lambeau possibles", "Chirurgie résectrice : possible, avec risque d'augmentation de la récession"] },
         { titre: "Temps 3 – Défauts intra-osseux ≥ 3 mm : chirurgie régénératrice", details: ["**Chirurgie régénératrice** recommandée", "Régénération : **membranes** ou **dérivés de la matrice amélaire**, avec ou sans greffe d'origine osseuse ; lambeaux de préservation papillaire"] },
         { titre: "Temps 4 – Lésions de furcation", details: ["Traitement parodontal recommandé sur molaires de classes II et III avec poches résiduelles : **l'atteinte de furcation n'est pas une raison d'extraction**", "Classe II mandibulaire et classe II vestibulaire maxillaire : régénération recommandée",
           "Classe III et lésions complexes : tunnelisation, séparation ou résection radiculaire possibles"] },
