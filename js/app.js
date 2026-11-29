@@ -510,6 +510,7 @@
       } });
       p.etapes.forEach(function (s, i) {
         var lab = stepLabel(s.titre, i);
+        if (s.cas && (i === 0 || p.etapes[i - 1].cas !== s.cas)) steps.appendChild(el('li', { class: 'step-cas' }, [el('h3', { text: s.cas })]));
         var li = el('li', { class: 'step' + (done[i] ? ' done' : ''), id: 'step-' + i });
         var n = el('button', { class: 'step-n', type: 'button', 'data-n': lab.n, 'aria-pressed': done[i] ? 'true' : 'false', 'aria-label': 'Marquer l\'étape ' + lab.n + ' comme faite', onclick: function () {
           done[i] = !done[i]; li.classList.toggle('done', !!done[i]); n.setAttribute('aria-pressed', done[i] ? 'true' : 'false'); save2(); update(); if (done[i] && window.UIFX) window.UIFX.done(li, n);
