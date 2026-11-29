@@ -50,7 +50,7 @@ window.DISCIPLINES.push({
         ], materiel: ["questionnaire médical"] },
         { titre: "Temps 2 – Examen clinique et sondage", details: [{ t: "**Charting sans anesthésie locale**", sub: ["Le patient doit pouvoir signaler la **douleur ou la sensibilité** au sondage", "La vasoconstriction de l'anesthésique peut **diminuer le saignement** au sondage et fausser le relevé", "L'anesthésie vient **après** le charting, pour le surfaçage"] }, "**Indices de plaque et de saignement**, mobilité, atteinte de furcation (classes I à III), récessions, défauts intra-osseux", "**Sondage 6 sites par dent** : profondeur de poche, niveau d'attache clinique, saignement au sondage ; saisie dans **Logos**", { t: "**Facteurs locaux favorisants** à repérer", sub: ["**Biofilm** : hygiène insuffisante, plaque visible", "**Tartre** supra et sous-gingival", "**Débords** et restaurations ou prothèses inadaptées", "Dents en malposition, caries cervicales"] }], materiel: ["sonde parodontale", "Logos", "révélateur de plaque (GC Tri Plaque ID Gel)"], validation: "sondage" },
         { titre: "Temps 3 – Examen radiologique", details: ["**Bilan long cône et panoramique** : niveau osseux, lésions intra-osseuses, furcations", "Facteurs rétentifs de plaque : tartre, débords de restauration"], materiel: ["radiographies"] },
-        { titre: "Temps 4 – Diagnostic et plan de traitement", details: [{ t: "Classification 2018", sub: ["**Stade (I à IV)** selon la sévérité et la complexité", "**Grade (A à C)** selon la vitesse de progression et les facteurs de risque (tabac, diabète)"] }, { t: "**Plan par étapes (EFP)**", sub: ["Étape 1 : hygiène et facteurs de risque", "Étape 2 : instrumentation", "Étape 3 : sites non répondeurs", "Étape 4 : maintenance"] },
+        { titre: "Temps 4 – Diagnostic et plan de traitement", details: [{ t: "Classification 2018", sub: ["**Stade (I à IV)** selon la sévérité et la complexité", "**Grade (A à C)** selon la vitesse de progression et les facteurs de risque (tabac, diabète)"] }, { t: "**Plan par étapes (EFP)**", sub: ["Étape 1 : hygiène et facteurs de risque", "Étape 2 : instrumentation", "Étape 3 : phase de thérapie additionnelle", "Étape 4 : maintenance"] },
           "**Donner le devis** au patient",
           "**Étape 1 (motivation à l'hygiène)** : [voir la fiche](#/parodontologie/motivation-hygiene)"], materiel: ["Logos", "fiche d'information"], astuce: "Consigner stade et grade dans le dossier : ils orientent le plan de traitement." }
       ],
@@ -233,7 +233,7 @@ window.DISCIPLINES.push({
       id: "reevaluation-parodontale",
       groupe: "Étape 2 – Instrumentation sous-gingivale",
       titre: "Étape 2 – Réévaluation parodontale",
-      resume: "Contrôle de la réponse à l'instrumentation : sondage complet, indices, décision entre maintenance et étape 3.",
+      resume: "Contrôle de la réponse à l'instrumentation : sondage complet, indices, décision : maintenance (étape 4) ou phase de thérapie additionnelle (étape 3).",
       duree: "1 séance",
       niveau: "Étudiant encadré",
       statut: "brouillon",
@@ -241,19 +241,23 @@ window.DISCIPLINES.push({
       maj: "2026-11",
       indications: ["**À 3 mois** après l'instrumentation sous-gingivale"],
       materiel: ["Sonde parodontale", "Logiciel Logos", "Révélateur de plaque", "Radiographies si besoin"],
-      alertes: ["**Objectifs de santé** : aucune poche **≥ 5 mm avec saignement** et aucune poche profonde **≥ 6 mm** ; si atteints, passage en maintenance ; sinon, étape 3 (EFP)."],
+      alertes: ["**Objectifs de santé** (EFP) : **aucune poche > 4 mm avec saignement au sondage** et **aucune poche ≥ 6 mm**. Atteints : maintenance (étape 4). Non atteints : phase de thérapie additionnelle (étape 3)."],
       etapes: [
-        { titre: "Séance – Sondage complet et décision", details: ["**Sondage 6 sites par dent**, indices de plaque et de saignement, saisie dans **Logos** et comparaison avec l'examen initial", { t: "**Décision**", sub: ["Maintenance si objectifs atteints", "Sinon étape 3 : refaire le surfaçage des sites résiduels, chirurgie si poches profondes", { t: "Avant l'étape 3 : **revérifier les facteurs favorisants**", sub: ["Tabac et diabète (HbA1c)", "Hygiène et indice de plaque", "Facteurs locaux restants : tartre, débords, restaurations inadaptées"] }, "Consignes d'hygiène"] }], materiel: ["sonde parodontale", "Logos", "révélateur de plaque"], validation: "sondage" }
+        { titre: "Séance – Sondage complet et décision", details: ["**Sondage 6 sites par dent**, indices de plaque et de saignement, saisie dans **Logos** et comparaison avec l'examen initial", { t: "**Décision**", sub: [
+          { t: "**Passage direct à l'étape 4 (maintenance)** si les deux conditions sont réunies", sub: ["**Aucune poche > 4 mm avec saignement au sondage**", "**Aucune poche ≥ 6 mm**"] },
+          { t: "**Passage à l'étape 3 (phase de thérapie additionnelle)** si au moins un des deux critères n'est pas atteint", sub: ["Poches **> 4 mm avec saignement au sondage** : réinstrumentation sous-gingivale", "Poches **≥ 6 mm** : chirurgie"] },
+          { t: "Avant l'étape 3 : **revérifier les facteurs favorisants**", sub: ["Tabac et diabète (HbA1c)", "Hygiène et indice de plaque", "Facteurs locaux restants : tartre, débords, restaurations inadaptées"] },
+          "Consignes d'hygiène"] }], materiel: ["sonde parodontale", "Logos", "révélateur de plaque"], validation: "sondage" }
       ],
       consignes: ["**Résultat** du traitement expliqué au patient ; objectifs et prochaines étapes ; **maintenance** à rythme personnalisé."],
-      erreurs: ["Réévaluation trop précoce, avant la cicatrisation", "Sondage incomplet", "Absence de décision écrite (maintenance ou étape 3)"],
+      erreurs: ["Réévaluation trop précoce, avant la cicatrisation", "Sondage incomplet", "Absence de décision écrite (maintenance ou phase de thérapie additionnelle)"],
       references: ["[Sanz M. et al. EFP S3 guideline, J Clin Periodontol 2020 – réévaluation après l'étape 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC7891343/)", "[EFP – Mariano Sanz répond aux questions sur le guideline : délai de réévaluation (avis d'expert : pas avant 8 semaines, de 2 à 6 mois)](https://www.efp.org/news-events/news/mariano-sanz-answers-questions-on-efp-clinical-practice-guideline-30525/)"]
     },
     {
       id: "chirurgie-parodontale",
-      groupe: "Étape 3 – Sites non répondeurs",
-      titre: "Étape 3 – Sites non répondeurs : nouveau surfaçage, puis chirurgie",
-      resume: "Si les objectifs ne sont pas atteints à la réévaluation : on commence par refaire le surfaçage des poches résiduelles modérées (4-5 mm). La chirurgie (lambeau d'accès, chirurgie résectrice ou régénératrice) ne concerne que les poches profondes, les défauts intra-osseux et les furcations ; elle est réalisée au service par des praticiens formés.",
+      groupe: "Étape 3 – Phase de thérapie additionnelle",
+      titre: "Étape 3 – Phase de thérapie additionnelle",
+      resume: "Si les objectifs ne sont pas atteints à la réévaluation : poches de 4-5 mm avec saignement, réinstrumentation sous-gingivale ; poches ≥ 6 mm, chirurgie. La chirurgie (lambeau d'accès, chirurgie résectrice ou régénératrice) ne concerne que les poches profondes, les défauts intra-osseux et les furcations ; elle est réalisée au service par des praticiens formés.",
       duree: "Selon l'acte",
       niveau: "Nouveau surfaçage : étudiant encadré ; chirurgie : praticien formé / spécialiste (pas les étudiants de 4e et 5e année)",
       statut: "brouillon",
@@ -276,8 +280,8 @@ window.DISCIPLINES.push({
         "Antibioprophylaxie : non recommandée en population générale pour la chirurgie d'assainissement, l'élongation coronaire ou la chirurgie plastique ; recommandée au cas par cas pour les patients à risque infectieux augmenté ou à haut risque d'ostéonécrose (HAS 2026)."
       ],
       etapes: [
-        { titre: "Temps 1 – Poches résiduelles modérées (4-5 mm) : refaire le surfaçage", details: ["**Refaire le surfaçage** (instrumentation sous-gingivale) des poches résiduelles modérées", "Avec ou sans lambeau d'accès", "Dans un contexte d'étapes 1 et 2 de qualité et de maintenance fréquente"] },
-        { titre: "Temps 2 – Poches résiduelles profondes (≥ 6 mm) : chirurgie", details: ["**Lambeau d'accès** recommandé (différents dessins possibles)", "Chirurgie résectrice : possible, avec risque d'augmentation de la récession"] },
+        { titre: "Temps 1 – Poches de 4-5 mm avec saignement : réinstrumentation sous-gingivale", details: ["**Répéter la réinstrumentation sous-gingivale** des poches résiduelles de 4-5 mm", "Avec ou sans lambeau d'accès", "Dans un contexte d'étapes 1 et 2 de qualité et de maintenance fréquente"] },
+        { titre: "Temps 2 – Poches ≥ 6 mm : chirurgie", details: ["**Lambeau d'accès** recommandé (différents dessins possibles)", "Chirurgie résectrice : possible, avec risque d'augmentation de la récession"] },
         { titre: "Temps 3 – Défauts intra-osseux ≥ 3 mm : chirurgie régénératrice", details: ["**Chirurgie régénératrice** recommandée", "Régénération : **membranes** ou **dérivés de la matrice amélaire**, avec ou sans greffe d'origine osseuse ; lambeaux de préservation papillaire"] },
         { titre: "Temps 4 – Lésions de furcation", details: ["Traitement parodontal recommandé sur molaires de classes II et III avec poches résiduelles : **l'atteinte de furcation n'est pas une raison d'extraction**", "Classe II mandibulaire et classe II vestibulaire maxillaire : régénération recommandée",
           "Classe III et lésions complexes : tunnelisation, séparation ou résection radiculaire possibles"] },
