@@ -336,8 +336,8 @@ window.DISCIPLINES.push({
       ],
       etapes: [
         { titre: "Séance 1 – Diagnostic, motivation et détartrage", details: ["**Sondage** (absence de perte d'attache), indices de plaque et de saignement",
-          "**Enseignement de l'hygiène** (voir la fiche « Motivation à l'hygiène »)", { t: "**Facteurs locaux favorisants**", sub: ["**Biofilm** : hygiène insuffisante", "**Tartre** supra et sous-gingival", "**Débords** et restaurations ou prothèses inadaptées", "Dents en malposition, caries cervicales"] }, "**Détartrage supra-gingival et polissage** ; suppression des facteurs rétentifs"], materiel: ["sonde parodontale", "révélateur de plaque", "ultrasons", "cupule et pâte à polir"], validation: "sondage" },
-        { titre: "Séance 2 (si nécessaire) – Contrôle", details: ["Nouveau relevé de plaque et de saignement ; renforcement de l'hygiène", { t: "Si la gencive reste inflammatoire : rechercher une cause", sub: ["**Locale** : tartre résiduel, débord, restauration inadaptée, caries cervicales", "**Générale** : diabète déséquilibré, médicaments, grossesse, tabac"] }], materiel: ["sonde parodontale", "révélateur de plaque"] },
+          "**Enseignement de l'hygiène** : [voir la fiche Motivation à l'hygiène](#/parodontologie/motivation-hygiene)", { t: "**Facteurs locaux favorisants**", sub: ["**Biofilm** : hygiène insuffisante", "**Tartre** supra et sous-gingival", "**Débords** et restaurations ou prothèses inadaptées", "Dents en malposition, caries cervicales"] }, "**Détartrage supra-gingival et polissage** ; suppression des facteurs rétentifs"], materiel: ["sonde parodontale", "révélateur de plaque", "ultrasons", "cupule et pâte à polir"], validation: "sondage" },
+        { titre: "Séance 2 (si nécessaire) – Contrôle", details: ["Nouveau relevé de plaque et de saignement ; renforcement de l'hygiène", { t: "Si la gencive reste inflammatoire : rechercher une cause", sub: ["**Locale** : tartre résiduel, débord, restauration inadaptée, caries cervicales", { t: "**Générale** (facteurs systémiques qui aggravent la réponse inflammatoire)", sub: ["**Tabac**", "**Diabète** déséquilibré (hyperglycémie)", "**Stress**", "**Immunodépression**, dont infection par le **VIH**", "**Hormones sexuelles** : puberté, grossesse, cycle, contraceptifs", "**Médicaments** : anticonvulsivants, inhibiteurs calciques, ciclosporine, médicaments xérostomiants", "**Carences nutritionnelles** et malnutrition", "**Maladies hématologiques** (leucémie)"] }] }, "**Douleur, ulcération et nécrose des papilles, saignement spontané, mauvaise haleine** : suspecter une gingivite ulcéro-nécrotique (voir la fiche [Abcès parodontal, gingivite ulcéro-nécrotique et urgences](#/parodontologie/abces-parodontal-urgence))"], materiel: ["sonde parodontale", "révélateur de plaque"] },
         { titre: "Péricoronarite – prise en charge", details: [
           { t: "**Évaluer**", sub: ["Douleur localisée, opercule rouge et gonflé, parfois pus et mauvais goût", "**Signes d\'extension** : tuméfaction de la joue, trismus, dysphagie, fièvre, adénopathies", "Radiographie panoramique : position de la dent, place disponible"] },
           { t: "**Geste local**", sub: ["**Irrigation** antiseptique sous l\'opercule (sérum ou chlorhexidine)", "**Débridement doux** des débris et de la plaque", "Vérifier que la **dent antagoniste ne traumatise pas** l\'opercule"] },
@@ -361,26 +361,33 @@ window.DISCIPLINES.push({
     {
       id: "abces-parodontal-urgence",
       groupe: "Urgences",
-      titre: "Abcès parodontal et urgences parodontales",
+      titre: "Abcès parodontal, gingivite ulcéro-nécrotique et urgences parodontales",
       resume: "Prise en charge d'un abcès parodontal ou d'une maladie parodontale nécrosante : geste local, antibiotiques selon la HAS 2026, orientation.",
       duree: "1 séance, 30 à 45 min",
       niveau: "Étudiant encadré",
       statut: "brouillon",
       sourceType: "Recommandation HAS 2026 + pratique courante – à compléter par le service",
       maj: "2026-11",
-      indications: ["Tuméfaction gingivale douloureuse avec poche profonde et suppuration (abcès parodontal)", "Douleur, ulcération des papilles, halitose (maladie parodontale nécrosante)", "Lésion endo-parodontale"],
+      indications: ["Tuméfaction gingivale douloureuse avec poche profonde et suppuration (abcès parodontal)", "Douleur, ulcération et nécrose des papilles, saignement spontané, halitose, parfois fièvre et adénopathies : **maladie parodontale nécrosante** (gingivite ulcéro-nécrotique, GUN)", "Lésion endo-parodontale"],
       contreIndications: ["Signes de gravité (trismus, dysphagie, tuméfaction cervico-faciale, fièvre élevée) : orientation hospitalière"],
       materiel: ["Anesthésique local", "Sonde parodontale, curettes et inserts ultrasoniques fins", "Sérum physiologique ou chlorhexidine (**Eludril Perio** (chlorhexidine 0,20 %)) pour l'irrigation", "Test de vitalité pulpaire (diagnostic différentiel endodontique)"],
       alertes: [
         "**Le geste local est prioritaire** : drainage et débridement ; l'antibiothérapie s'ajoute au geste local (HAS 2026, grade A).",
         "**Abcès parodontal et abcès endo-parodontal** : antibiothérapie **non recommandée** sauf patient à haut risque d'endocardite ou à risque infectieux augmenté, signe d'extension locale, régionale ou systémique (adénopathie, fièvre), ou geste local impossible.",
         "**Maladie parodontale nécrosante** : antibiotiques si **atteinte systémique** ; sans atteinte systémique, uniquement chez le patient à haut risque d'endocardite ou à risque infectieux augmenté.",
-        "**Schéma adulte de 1re intention** : **amoxicilline 1 g × 3/j pendant 3 jours** ; réévaluation à 3 jours (HAS 2026).",
+        "**Schéma adulte (HAS 2026)** : abcès parodontal : **amoxicilline 1 g × 3/j pendant 3 jours** ; maladie parodontale nécrosante : **métronidazole 500 mg × 3/j pendant 3 jours** (alternative : amoxicilline 1 g × 3/j) ; prolonger de 2 jours si les symptômes persistent ; réévaluation à 3 jours.",
         "**Drapeaux rouges** : cellulite, trismus, dysphagie, fièvre → hospitalisation."
       ],
       etapes: [
         { titre: "Temps 1 – Diagnostic", details: ["Sondage, mobilité, suppuration ; **test de vitalité** et radiographie pour distinguer une origine parodontale, endodontique ou combinée", "Évaluation de l'état général (fièvre, adénopathies, trismus)"], materiel: ["sonde parodontale", "test de vitalité", "radiographie"] },
         { titre: "Temps 2 – Geste local", details: ["Anesthésie ; **drainage** par la poche ou incision, **débridement** doux à l'insert et aux curettes, irrigation", "Lésion endodontique associée : traitement endodontique (voir les fiches d'endodontie)"], materiel: ["anesthésique", "inserts fins", "curettes", "irrigation"] },
+        { titre: "Gingivite ulcéro-nécrotique (maladie parodontale nécrosante)", details: [
+          "**Reconnaître** : douleur vive, papilles ulcérées et « décapitées » recouvertes d'un enduit grisâtre, saignement spontané, halitose marquée ; fièvre ou adénopathies = atteinte systémique",
+          { t: "**Facteurs prédisposants** à rechercher", sub: ["**Immunodépression**, dont **VIH** : proposer un bilan médical si non connue", "**Stress**, fatigue, manque de sommeil", "**Tabac**", "**Malnutrition**", "Hygiène insuffisante"] },
+          { t: "**Geste local** (prioritaire)", sub: ["Anesthésie locale, **débridement doux** à l'insert ultrasonique et aux curettes", "Irrigation abondante (sérum ou chlorhexidine)", "Pas de surfaçage radiculaire ni de chirurgie en phase aiguë"] },
+          { t: "**Antibiotiques**", sub: ["**Avec atteinte systémique** : recommandés (métronidazole 500 mg × 3/j pendant 3 jours)", "**Sans atteinte systémique** : non recommandés, sauf patient à haut risque d'endocardite ou à risque infectieux augmenté"] },
+          { t: "**Suite**", sub: ["Hygiène douce mais maintenue, bain de bouche à la chlorhexidine si prescrit", "Contrôle à 2-3 jours puis à 1 semaine ; la cicatrisation doit être nette", "Après la phase aiguë : motivation à l'hygiène puis traitement parodontal complet", "Absence d'amélioration ou récidive : bilan général (VIH, hématologie) et avis médical"] }
+        ], materiel: ["anesthésique", "inserts fins", "curettes", "irrigation"] },
         { titre: "Temps 3 – Prescription et suite", details: ["Antibiotiques **seulement dans les cas de la HAS 2026**",
           "Antalgiques : **paracétamol** (4 g par jour au maximum, en 4 prises)",
           "Bain de bouche (**Eludril Perio** (chlorhexidine 0,20 %))", "**Contrôle rapidement après l'urgence**, puis traitement parodontal complet"], materiel: ["ordonnance"] }
@@ -391,9 +398,11 @@ window.DISCIPLINES.push({
         "**Consulter en urgence** en cas de gonflement qui augmente, de fièvre, de difficulté à ouvrir la bouche ou à avaler.",
         "**Rendez-vous** de contrôle puis traitement de la maladie parodontale."
       ],
-      erreurs: ["Prescrire un antibiotique sans geste local", "Passer à côté d'une origine endodontique", "Ne pas rechercher les signes de gravité", "Ne pas programmer le traitement parodontal ensuite"],
+      erreurs: ["Prescrire un antibiotique sans geste local", "Passer à côté d'une origine endodontique", "Faire un surfaçage ou une chirurgie sur une gingivite ulcéro-nécrotique en phase aiguë", "Ne pas chercher les facteurs prédisposants (immunodépression, stress, tabac)", "Ne pas rechercher les signes de gravité", "Ne pas programmer le traitement parodontal ensuite"],
       references: [
         "[HAS – Prescription des antibiotiques en pratique bucco-dentaire (2026) – tableaux 13 et 14](https://has-sante.fr/jcms/p_3525810/fr/prescription-des-antibiotiques-en-pratique-bucco-dentaire)",
+        "[Herrera D. et al. Acute periodontal lesions (periodontal abscesses and necrotizing periodontal diseases) and endo-periodontal lesions, J Periodontol 2018](https://pubmed.ncbi.nlm.nih.gov/29926946/)",
+        "[Chapple I. et al. Periodontal health and gingival diseases and conditions on an intact and a reduced periodontium, J Periodontol 2018](https://pubmed.ncbi.nlm.nih.gov/29926951/)",
       ]
     }
   ]
