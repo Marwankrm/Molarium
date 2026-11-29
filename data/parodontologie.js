@@ -5,7 +5,7 @@ window.DISCIPLINES.push({
   nom: "Parodontologie",
   sigle: "PD",
   couleur: "#0b6e7f",
-  description: "Examen parodontal, motivation à l'hygiène, gingivite, détartrage, surfaçage, réévaluation, chirurgie, maintenance et urgences parodontales.",
+  description: "Examen parodontal, motivation à l'hygiène, gingivite et péricoronarite, détartrage, surfaçage, réévaluation, chirurgie, maintenance et urgences parodontales.",
   protocoles: [
     {
       id: "examen-parodontal",
@@ -139,7 +139,7 @@ window.DISCIPLINES.push({
       indications: ["Gingivite, et étape 1 du traitement parodontal (contrôle professionnel de plaque)", "Séances de maintenance"],
       materiel: ["Détartreur ultrasonique **Satelec** (pièce à main **Newtron Slim**) et inserts", "Curettes manuelles", "Cupule et pâte à polir", "Révélateur de plaque", "Irrigant : eau (ultrasons)"],
       alertes: [
-        { t: "**Antibioprophylaxie** : vérifier l'indication à l'anamnèse", sub: ["**Population générale** : non recommandée pour le sondage et le détartrage (HAS 2026, grade AE)", "**Patients à risque infectieux augmenté** (immunodépression, traitement immunosuppresseur, corticoïdes ≥ 10 mg/j depuis plus de 2 semaines, **HbA1c ≥ 9 %**, insuffisance rénale ou hépatique sévère…) : recommandée **au cas par cas** pour le détartrage (HAS 2026, grade AE)", "**Patients à haut risque d'endocardite** (antécédent d'endocardite, prothèse valvulaire…) : **recommandée**, amoxicilline 2 g une heure avant (HAS 2024)", "Au moindre doute : contacter le médecin du patient"] },
+        { t: "**Antibioprophylaxie** : vérifier l'indication à l'anamnèse", sub: ["**Population générale** : non recommandée pour le sondage et le détartrage (HAS 2026, grade AE)", { t: "**Patients à risque infectieux augmenté** : recommandée **au cas par cas** pour le détartrage (HAS 2026, grade AE)", sub: ["En cours de **chimiothérapie aplasiante**", "En cours de traitement **immunosuppresseur, immunomodulateur ou biothérapie** (risque variable selon la molécule : à évaluer au cas par cas, avec le prescripteur)", "Sous **corticoïdes ≥ 10 mg/jour** d'équivalent prednisolone depuis plus de 2 semaines", "En cours de traitement **anti-rejet** (greffe d'organe solide ou allogreffe de cellules souches hématopoïétiques)", "**VIH** avec un taux de CD4 < 200/mm³", "**Neutropénie** < 500/mm³", "**Déficit immunitaire** congénital ou du complément", "**Asplénie** depuis moins de 5 ans", "**Diabète** avec hémoglobine glyquée (**HbA1c ≥ 9 %**)", "**Insuffisance rénale sévère** (DFG < 30 ml/min/1,73 m²)", "Patients **dialysés**", "**Insuffisance hépato-cellulaire sévère** (taux de prothrombine ≤ 50 %)", "**Syndrome drépanocytaire majeur** (risque à évaluer avec le praticien référent du patient)"] }, "**Patients à haut risque d'endocardite** (antécédent d'endocardite, prothèse valvulaire…) : **recommandée**, amoxicilline 2 g une heure avant (HAS 2024)", "Au moindre doute : contacter le médecin du patient"] },
         "Le **contrôle professionnel de la plaque et des facteurs rétentifs** est un élément fondamental de l'étape 1 (EFP)."
       ],
       etapes: [
@@ -156,40 +156,6 @@ window.DISCIPLINES.push({
       references: [
         "[Sanz M. et al. EFP S3 guideline, J Clin Periodontol 2020 – étape 1 : PMPR](https://pmc.ncbi.nlm.nih.gov/articles/PMC7891343/)",
         "[HAS – Prescription des antibiotiques en pratique bucco-dentaire (2026) – tableau 2](https://has-sante.fr/jcms/p_3525810/fr/prescription-des-antibiotiques-en-pratique-bucco-dentaire)"
-      ]
-    },
-    {
-      id: "gingivite",
-      groupe: "Étape 1 – Contrôle de la plaque et des facteurs de risque",
-      titre: "Gingivite",
-      resume: "Traitement de la gingivite induite par la plaque : contrôle de plaque par le patient, détartrage, antibiotiques non recommandés (HAS 2026).",
-      duree: "1 à 2 séances",
-      niveau: "Étudiant",
-      statut: "brouillon",
-      sourceType: "Recommandation HAS 2026 + guideline EFP S3 2020 + pratique courante – à compléter par le service",
-      maj: "2026-11",
-      indications: ["Gencive rouge, œdématiée, saignant au sondage ou au brossage, **sans perte d'attache**"],
-      contreIndications: ["Perte d'attache ou poches : diagnostic de parodontite (voir les fiches de traitement parodontal)"],
-      materiel: ["Révélateur de plaque", "Brosse, brossettes interdentaires", "Détartreur ultrasonique et curettes", "Cupule et pâte à polir"],
-      alertes: [
-        "**Gingivite : antibiothérapie non recommandée** (HAS 2026, grade B).",
-        { t: "**Antibioprophylaxie** : vérifier l'indication à l'anamnèse", sub: ["**Population générale** : non recommandée pour le détartrage (HAS 2026, grade AE)", "**Patients à risque infectieux augmenté** (immunodépression, traitement immunosuppresseur, corticoïdes ≥ 10 mg/j depuis plus de 2 semaines, **HbA1c ≥ 9 %**, insuffisance rénale ou hépatique sévère…) : recommandée **au cas par cas** pour le détartrage (HAS 2026, grade AE)", "**Patients à haut risque d'endocardite** (antécédent d'endocardite, prothèse valvulaire…) : **recommandée**, amoxicilline 2 g une heure avant (HAS 2024)", "Au moindre doute : contacter le médecin du patient"] },
-        "Éliminer les **facteurs rétentifs de plaque** (tartre, débords de restauration) et rechercher les **facteurs favorisants** : biofilm, médicaments gingivo-hyperplasiants, grossesse ou changements hormonaux, tabac, diabète."
-      ],
-      etapes: [
-        { titre: "Séance 1 – Diagnostic, motivation et détartrage", details: ["**Sondage** (absence de perte d'attache), indices de plaque et de saignement",
-          "**Enseignement de l'hygiène** (voir la fiche « Motivation à l'hygiène »)", { t: "**Facteurs locaux favorisants**", sub: ["**Biofilm** : hygiène insuffisante", "**Tartre** supra et sous-gingival", "**Débords** et restaurations ou prothèses inadaptées", "Dents en malposition, caries cervicales"] }, "**Détartrage supra-gingival et polissage** ; suppression des facteurs rétentifs"], materiel: ["sonde parodontale", "révélateur de plaque", "ultrasons", "cupule et pâte à polir"], validation: "sondage" },
-        { titre: "Séance 2 (si nécessaire) – Contrôle", details: ["Nouveau relevé de plaque et de saignement ; renforcement de l'hygiène", { t: "Si la gencive reste inflammatoire : rechercher une cause", sub: ["**Locale** : tartre résiduel, débord, restauration inadaptée, caries cervicales", "**Générale** : diabète déséquilibré, médicaments, grossesse, tabac"] }], materiel: ["sonde parodontale", "révélateur de plaque"] }
-      ],
-      consignes: [
-        "**Brossage** soigneux deux à trois fois par jour et **brossettes interdentaires** ; le saignement doit diminuer en quelques jours.",
-        "**Bain de bouche** : seulement s'il est prescrit (**Eludril Perio** (chlorhexidine 0,20 %)) ; pas d'antibiotiques pour la gingivite.",
-        "**Contrôle** : revenir pour vérifier que la gencive est saine."
-      ],
-      erreurs: ["Confondre gingivite et parodontite (sondage oublié)", "Prescrire des antibiotiques", "Détartrer sans enseigner l'hygiène"],
-      references: [
-        "[HAS – Prescription des antibiotiques en pratique bucco-dentaire (2026) – tableaux 2 et 13](https://has-sante.fr/jcms/p_3525810/fr/prescription-des-antibiotiques-en-pratique-bucco-dentaire)",
-        "[Sanz M. et al. EFP S3 guideline, J Clin Periodontol 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7891343/)",
       ]
     },
     {
@@ -223,7 +189,7 @@ window.DISCIPLINES.push({
         "**Antibiotiques systémiques en routine : non recommandés** en complément de l'instrumentation (EFP, grade A). HAS 2026 : antibiothérapie recommandée **après la dernière séance d'instrumentation** pour une **parodontite stade III/IV avec inadéquation entre le biofilm et la destruction et ratio perte osseuse/âge > 1** ; maladie nécrosante avec atteinte systémique.",
         "**Non suggérés** en adjuvants : lasers, thérapie photodynamique, doxycycline sub-antimicrobienne, probiotiques ; **non recommandés** : gels de statines, AINS, oméga-3, gel de metformine.",
         "**Pas d'antibiotique local** (HAS 2026).",
-        { t: "**Antibioprophylaxie** : vérifier l'indication à l'anamnèse", sub: ["**Population générale** : non recommandée pour le sondage, le détartrage et le surfaçage (HAS 2026, grade AE)", "**Patients à risque infectieux augmenté** (immunodépression, traitement immunosuppresseur, corticoïdes ≥ 10 mg/j depuis plus de 2 semaines, **HbA1c ≥ 9 %**, insuffisance rénale ou hépatique sévère…) : recommandée **au cas par cas** pour le détartrage et le surfaçage (HAS 2026, grade AE)", "**Patients à haut risque d'endocardite** (antécédent d'endocardite, prothèse valvulaire…) : **recommandée**, amoxicilline 2 g une heure avant (HAS 2024)", "Au moindre doute : contacter le médecin du patient"] },
+        { t: "**Antibioprophylaxie** : vérifier l'indication à l'anamnèse", sub: ["**Population générale** : non recommandée pour le sondage, le détartrage et le surfaçage (HAS 2026, grade AE)", { t: "**Patients à risque infectieux augmenté** : recommandée **au cas par cas** pour le détartrage et le surfaçage (HAS 2026, grade AE)", sub: ["En cours de **chimiothérapie aplasiante**", "En cours de traitement **immunosuppresseur, immunomodulateur ou biothérapie** (risque variable selon la molécule : à évaluer au cas par cas, avec le prescripteur)", "Sous **corticoïdes ≥ 10 mg/jour** d'équivalent prednisolone depuis plus de 2 semaines", "En cours de traitement **anti-rejet** (greffe d'organe solide ou allogreffe de cellules souches hématopoïétiques)", "**VIH** avec un taux de CD4 < 200/mm³", "**Neutropénie** < 500/mm³", "**Déficit immunitaire** congénital ou du complément", "**Asplénie** depuis moins de 5 ans", "**Diabète** avec hémoglobine glyquée (**HbA1c ≥ 9 %**)", "**Insuffisance rénale sévère** (DFG < 30 ml/min/1,73 m²)", "Patients **dialysés**", "**Insuffisance hépato-cellulaire sévère** (taux de prothrombine ≤ 50 %)", "**Syndrome drépanocytaire majeur** (risque à évaluer avec le praticien référent du patient)"] }, "**Patients à haut risque d'endocardite** (antécédent d'endocardite, prothèse valvulaire…) : **recommandée**, amoxicilline 2 g une heure avant (HAS 2024)", "Au moindre doute : contacter le médecin du patient"] },
         "**Chlorhexidine** : en bain de bouche pendant une période limitée, elle peut être envisagée en adjuvant (recommandation ouverte, EFP).",
         "Bouche entière en 24 h ou par quadrants : modalités équivalentes (EFP)."
       ],
@@ -352,6 +318,49 @@ window.DISCIPLINES.push({
       consignes: ["**Rendez-vous réguliers** à vie : la maintenance évite la récidive.", "**Hygiène** quotidienne avec brossettes interdentaires ; signaler tout saignement, mobilité ou gonflement."],
       erreurs: ["Intervalle trop espacé pour un patient à risque", "Pas de sondage lors de la séance", "Abandon du suivi par le patient non relancé"],
       references: ["[Sanz M. et al. EFP S3 guideline, J Clin Periodontol 2020 – étape 4](https://pmc.ncbi.nlm.nih.gov/articles/PMC7891343/)"]
+    },
+    {
+      id: "gingivite",
+      groupe: "Gingivite et péricoronarite (hors parodontite)",
+      titre: "Traitement de la gingivite / péricoronarite",
+      resume: "Deux situations sans parodontite : la gingivite induite par la plaque (contrôle de plaque par le patient, détartrage) et la péricoronarite (inflammation de la gencive qui recouvre une dent partiellement sortie, le plus souvent la dent de sagesse inférieure). Antibiotiques non recommandés dans les formes simples (HAS 2026).",
+      duree: "1 à 2 séances",
+      niveau: "Étudiant",
+      statut: "brouillon",
+      sourceType: "Recommandation HAS 2026 + guideline EFP S3 2020 + pratique courante – à compléter par le service",
+      maj: "2026-11",
+      indications: ["**Gingivite** : gencive rouge, œdématiée, saignant au sondage ou au brossage, **sans perte d'attache**", "**Péricoronarite** : inflammation du capuchon de gencive (opercule) qui recouvre en partie la couronne d'une dent en cours d'éruption ou partiellement incluse, le plus souvent la **dent de sagesse mandibulaire**"],
+      contreIndications: ["Perte d'attache ou poches : diagnostic de parodontite (voir les fiches de traitement parodontal)", "Péricoronarite avec **signes d'extension** (tuméfaction de la joue, trismus, dysphagie, fièvre, adénopathies) : antibiothérapie et avis du chirurgien, orientation si besoin"],
+      materiel: ["Révélateur de plaque", "Brosse, brossettes interdentaires", "Détartreur ultrasonique et curettes", "Cupule et pâte à polir", "Péricoronarite : sérum physiologique ou chlorhexidine pour l'irrigation sous l'opercule, seringue à embout fin"],
+      alertes: [
+        "**Gingivite : antibiothérapie non recommandée** (HAS 2026, grade B).",
+        "**Péricoronarite simple : antibiothérapie non recommandée** (HAS 2026, grade C) ; **recommandée** s'il y a un signe d'extension locale (suppuration), régionale (tuméfaction, trismus) ou systémique (adénopathie, fièvre) (grade C).",
+        { t: "**Antibioprophylaxie** : vérifier l'indication à l'anamnèse", sub: ["**Population générale** : non recommandée pour le détartrage (HAS 2026, grade AE)", { t: "**Patients à risque infectieux augmenté** : recommandée **au cas par cas** pour le détartrage (HAS 2026, grade AE)", sub: ["En cours de **chimiothérapie aplasiante**", "En cours de traitement **immunosuppresseur, immunomodulateur ou biothérapie** (risque variable selon la molécule : à évaluer au cas par cas, avec le prescripteur)", "Sous **corticoïdes ≥ 10 mg/jour** d'équivalent prednisolone depuis plus de 2 semaines", "En cours de traitement **anti-rejet** (greffe d'organe solide ou allogreffe de cellules souches hématopoïétiques)", "**VIH** avec un taux de CD4 < 200/mm³", "**Neutropénie** < 500/mm³", "**Déficit immunitaire** congénital ou du complément", "**Asplénie** depuis moins de 5 ans", "**Diabète** avec hémoglobine glyquée (**HbA1c ≥ 9 %**)", "**Insuffisance rénale sévère** (DFG < 30 ml/min/1,73 m²)", "Patients **dialysés**", "**Insuffisance hépato-cellulaire sévère** (taux de prothrombine ≤ 50 %)", "**Syndrome drépanocytaire majeur** (risque à évaluer avec le praticien référent du patient)"] }, "**Patients à haut risque d'endocardite** (antécédent d'endocardite, prothèse valvulaire…) : **recommandée**, amoxicilline 2 g une heure avant (HAS 2024)", "Au moindre doute : contacter le médecin du patient"] },
+        "Éliminer les **facteurs rétentifs de plaque** (tartre, débords de restauration) et rechercher les **facteurs favorisants** : biofilm, médicaments gingivo-hyperplasiants, grossesse ou changements hormonaux, tabac, diabète."
+      ],
+      etapes: [
+        { titre: "Séance 1 – Diagnostic, motivation et détartrage", details: ["**Sondage** (absence de perte d'attache), indices de plaque et de saignement",
+          "**Enseignement de l'hygiène** (voir la fiche « Motivation à l'hygiène »)", { t: "**Facteurs locaux favorisants**", sub: ["**Biofilm** : hygiène insuffisante", "**Tartre** supra et sous-gingival", "**Débords** et restaurations ou prothèses inadaptées", "Dents en malposition, caries cervicales"] }, "**Détartrage supra-gingival et polissage** ; suppression des facteurs rétentifs"], materiel: ["sonde parodontale", "révélateur de plaque", "ultrasons", "cupule et pâte à polir"], validation: "sondage" },
+        { titre: "Séance 2 (si nécessaire) – Contrôle", details: ["Nouveau relevé de plaque et de saignement ; renforcement de l'hygiène", { t: "Si la gencive reste inflammatoire : rechercher une cause", sub: ["**Locale** : tartre résiduel, débord, restauration inadaptée, caries cervicales", "**Générale** : diabète déséquilibré, médicaments, grossesse, tabac"] }], materiel: ["sonde parodontale", "révélateur de plaque"] },
+        { titre: "Péricoronarite – prise en charge", details: [
+          { t: "**Évaluer**", sub: ["Douleur localisée, opercule rouge et gonflé, parfois pus et mauvais goût", "**Signes d\'extension** : tuméfaction de la joue, trismus, dysphagie, fièvre, adénopathies", "Radiographie panoramique : position de la dent, place disponible"] },
+          { t: "**Geste local**", sub: ["**Irrigation** antiseptique sous l\'opercule (sérum ou chlorhexidine)", "**Débridement doux** des débris et de la plaque", "Vérifier que la **dent antagoniste ne traumatise pas** l\'opercule"] },
+          { t: "**Antibiotiques**", sub: ["Péricoronarite simple : **non recommandés** (HAS 2026, grade C)", "Signe d\'extension : **recommandés** (grade C), amoxicilline 1 g × 3/jour pendant 3 jours, réévaluation à 3 jours"] },
+          "**Antalgiques** : paracétamol (4 g par jour au maximum, en 4 prises)",
+          "**Récidive ou résistance au traitement local** : avis du chirurgien pour l\'avulsion de la dent (voir la fiche [Avulsion de dent de sagesse](#/chirurgie/troisieme-molaire))"
+        ], materiel: ["sérum ou chlorhexidine", "seringue à embout fin", "radiographie panoramique"] }
+      ],
+      consignes: [
+        "**Brossage** soigneux deux à trois fois par jour et **brossettes interdentaires** ; le saignement doit diminuer en quelques jours.",
+        "**Bain de bouche** : seulement s'il est prescrit (**Eludril Perio** (chlorhexidine 0,20 %)) ; pas d'antibiotiques pour la gingivite.",
+        "**Contrôle** : revenir pour vérifier que la gencive est saine.",
+        "**Péricoronarite** : rincer doucement sous le capuchon de gencive comme montré ; revenir vite en cas de gonflement qui augmente, de fièvre, de gêne pour ouvrir la bouche ou avaler."
+      ],
+      erreurs: ["Confondre gingivite et parodontite (sondage oublié)", "Prescrire des antibiotiques pour une gingivite ou une péricoronarite simple", "Détartrer sans enseigner l'hygiène", "Passer à côté des signes d'extension d'une péricoronarite (trismus, fièvre, tuméfaction)"],
+      references: [
+        "[HAS – Prescription des antibiotiques en pratique bucco-dentaire (2026) – tableaux 2 et 13](https://has-sante.fr/jcms/p_3525810/fr/prescription-des-antibiotiques-en-pratique-bucco-dentaire)",
+        "[Sanz M. et al. EFP S3 guideline, J Clin Periodontol 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7891343/)",
+      ]
     },
     {
       id: "abces-parodontal-urgence",
