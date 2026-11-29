@@ -74,7 +74,7 @@ window.DISCIPLINES.push({
     {
       id: "motivation-hygiene",
       groupe: "Étape 1 – Contrôle de la plaque et des facteurs de risque",
-      titre: "Séance de motivation à l'hygiène",
+      titre: "Étape 1 – Séance de motivation à l'hygiène",
       resume: "Étape 1 du traitement. Objectifs : motivation du patient, changements comportementaux et contrôle des facteurs de risque locaux et systémiques (plaque, brossettes interdentaires, tabac, diabète). Pas d'étape 2 (surfaçage) tant que l'étape 1 n'est pas validée.",
       duree: "1 séance",
       niveau: "Étudiant encadré",
@@ -129,7 +129,7 @@ window.DISCIPLINES.push({
     {
       id: "detartrage-polissage",
       groupe: "Étape 1 – Contrôle de la plaque et des facteurs de risque",
-      titre: "Détartrage et polissage",
+      titre: "Étape 1 – Détartrage et polissage",
       resume: "Élimination professionnelle du tartre et du biofilm supra-gingival, polissage et suppression des facteurs rétentifs de plaque.",
       duree: "1 séance",
       niveau: "Étudiant encadré",
@@ -161,7 +161,7 @@ window.DISCIPLINES.push({
     {
       id: "surfacage-radiculaire",
       groupe: "Étape 2 – Instrumentation sous-gingivale",
-      titre: "Surfaçage radiculaire (instrumentation sous-gingivale)",
+      titre: "Étape 2 – Surfaçage radiculaire (instrumentation sous-gingivale)",
       resume: "Étape 2 du traitement : sondage, anesthésie et instrumentation sous-gingivale aux inserts parodontaux, en 2 séances pour une bouche entière.",
       duree: "2 séances pour une bouche entière (selon le patient)",
       niveau: "Étudiant encadré",
@@ -231,7 +231,7 @@ window.DISCIPLINES.push({
     {
       id: "reevaluation-parodontale",
       groupe: "Étape 2 – Instrumentation sous-gingivale",
-      titre: "Réévaluation parodontale",
+      titre: "Étape 2 – Réévaluation parodontale",
       resume: "Contrôle de la réponse à l'instrumentation : sondage complet, indices, décision entre maintenance et étape 3.",
       duree: "1 séance",
       niveau: "Étudiant encadré",
@@ -292,7 +292,7 @@ window.DISCIPLINES.push({
     {
       id: "reevaluation-maintenance",
       groupe: "Étape 4 – Maintenance",
-      titre: "Maintenance parodontale (étape 4)",
+      titre: "Étape 4 – Maintenance parodontale",
       resume: "Soins de soutien parodontal : rythme à partir de 3 mois, contenu des séances, hygiène et adjuvants.",
       duree: "1 séance, 30 à 45 min",
       niveau: "Étudiant",
