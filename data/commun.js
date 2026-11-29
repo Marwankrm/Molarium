@@ -51,7 +51,6 @@ window.DISCIPLINES.push({
       alertes: [
         "L'antibioprophylaxie n'est indiquée que pour des actes à **risque infectieux significatif** ; elle n'est pas justifiée pour tous les actes.",
         "L'antibiothérapie curative s'ajoute à un **geste local** (drainage, débridement, détartrage/surfaçage, pulpectomie, avulsion) : grade A.",
-        "**Pas d'antibiotique local** en pratique bucco-dentaire, ni systématique avec un anti-inflammatoire.",
         "Les prescriptions hors AMM sont sous la seule responsabilité du prescripteur, qui informe le patient.",
         "Mentionner sur l'ordonnance la **délivrance à l'unité** des antibiotiques de prophylaxie."
       ],

@@ -309,8 +309,6 @@ window.DISCIPLINES.push({
         { titre: "Fréquence des visites", details: ["Intervalle **à partir de 3 mois**, jusqu'à 12 mois au maximum, personnalisé selon le profil de risque et l'état parodontal (EFP)"] },
         { titre: "Contenu de la séance", details: ["Instructions d'hygiène répétées et individualisées, incluant le nettoyage interdentaire", "**Débridement mécanique professionnel de plaque** (suggéré), sondage des sites à risque, réévaluation"] },
         { titre: "Hygiène à domicile", details: ["Brossage complété par **brossettes interdentaires** (recommandé) ; **fil dentaire non suggéré** en 1er choix chez le patient en maintenance"] },
-        { titre: "À ne pas faire", details: ["Doxycycline sub-antimicrobienne et thérapie photodynamique en complément : non suggérés",
-          "Remplacer le débridement mécanique par un laser Er:YAG : non suggéré"] },
         { titre: "Facteurs favorisants", details: [{ t: "**À chaque visite**, vérifier et renforcer", sub: ["**Tabac** : maintenir l'arrêt", "**Diabète** : maintenir le contrôle (HbA1c)", "Obésité, stress, médicaments : signaler tout changement", "Facteurs locaux : tartre, débords, restaurations ou prothèses inadaptées"] }] }
       ],
       consignes: ["**Rendez-vous réguliers** à vie : la maintenance évite la récidive.", "**Hygiène** quotidienne avec brossettes interdentaires ; signaler tout saignement, mobilité ou gonflement."],
