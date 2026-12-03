@@ -558,7 +558,7 @@ window.DISCIPLINES.push({
         { cas: "Évaluation initiale (tous les patients)", titre: "Temps 1 – Diagnostic et tri", details: [
           { t: "**1. Faire le diagnostic** de cellulite et en chercher l'origine", sub: ["Dent causale, histoire de la douleur, extraction récente", "Origine cutanée ou ORL : adresser"] },
           { t: "**2. Rechercher les facteurs favorisants** à l'interrogatoire", sub: ["Absence d'hygiène bucco-dentaire", "**Diabète** (inactivation des polynucléaires neutrophiles)", "Sujet âgé, immunodépression, pathologie chronique non contrôlée, dénutrition, obésité, toxicomanie", "Médicaments : immunosuppresseurs, chimiothérapie, **anti-inflammatoires**, antibiothérapie absente ou inadaptée"] },
-          { t: "**3. Examiner**", sub: ["Fièvre, état général", "Topographie de la tuméfaction (voir l'annexe), **fluctuation**", "**Ouverture buccale**", "**Déglutition, respiration, voix**", "Plancher buccal, peau (érythème, crépitation, nécrose)"] },
+          { t: "**3. Examiner**", sub: ["Fièvre, état général", "Topographie de la tuméfaction (voir [l'annexe](#annexe-0)), **fluctuation**", "**Ouverture buccale**", "**Déglutition, respiration, voix**", "Plancher buccal, peau (érythème, crépitation, nécrose)"] },
           { t: "**4. Classer le patient**", sub: ["**Ai-je le temps ? Est-ce grave ?** (signes de gravité)", "Forme : séreuse, collectée ou gangréneuse ; circonscrite ou diffuse"] },
           { t: "**5. Imagerie**", sub: ["**Panoramique** : diagnostic de la dent causale (il ne montre pas les collections)", "**Scanner cervico-facial injecté** en cas de doute ou de signe de gravité (**le CBCT ne sert pas**)", "Vérifier la **fonction rénale** et le risque d'**allergie** avant le produit de contraste"] },
           "**Décider** : ambulatoire (cas 1) ou hospitalisation (cas 2)"
@@ -586,7 +586,7 @@ window.DISCIPLINES.push({
         { cas: "Cas 1 – Prise en charge ambulatoire", titre: "Temps 3 – Prescription", details: [
           { t: "**Antibiothérapie probabiliste en urgence** (HAS 2026)", sub: [
             "Adulte : **amoxicilline 1 g × 3/j pendant 3 jours**, prolongé de 2 jours si les symptômes persistent",
-            "Allergie, enfant, 2e intention : voir l'annexe"
+            "Allergie, enfant, 2e intention : voir [l'annexe](#annexe-1)"
           ] },
           "**Antalgiques** adaptés à l'EVA : paracétamol, tramadol",
           "**AINS proscrits** ; corticoïdes seulement en cas d'œdème cervical important avec risque pour les voies aériennes",
