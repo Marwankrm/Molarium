@@ -3,16 +3,16 @@ window.DISCIPLINES = window.DISCIPLINES || [];
 // Repères sur les limes ProTaper Gold : fiche technique Dentsply Sirona (tip card) et mode d'emploi.
 var PTG_ANNEXE = {
   titre: "Limes ProTaper Gold : repères", court: "Limes ProTaper Gold", icone: "tooth",
-  intro: "Taille de pointe en 1/100 mm et conicité de la pointe (fiche technique Dentsply Sirona). La conicité varie le long de la lame : tailles à vérifier sur les limes du service.",
+  intro: "Couleur de la bague, taille de pointe en 1/100 mm et conicité de la pointe (fiche technique Dentsply Sirona). La conicité varie le long de la lame : tailles à vérifier sur les limes du service.",
   table: {
     cols: ["Lime", "Pointe / conicité", "Rôle"],
     rows: [
-      ["**S1**", "18/100 mm, 2 %", "Lime de mise en forme : prépare le canal du collet vers l'apex, en brossant"],
-      ["**S2**", "20/100 mm, 4 %", "Lime de mise en forme : même rôle que la S1, un peu plus large, en brossant"],
-      ["**SX**", "19/100 mm, 4 %", "Lime courte : entrée du canal, racine courte, éloigner le canal d'une furcation (selon le cas)"],
-      ["**F1**", "20/100 mm, 7 %", "Lime de finition, sans brossage, à la longueur de travail"],
-      ["**F2**", "25/100 mm, 8 %", "Lime de finition : **préparation apicale habituelle au service (25/100)**"],
-      ["**F3**", "30/100 mm, 9 %", "Lime de finition : si le canal est plus large"]
+      ["**S1** (violet)", "18/100 mm, 2 %", "Lime de mise en forme : prépare le canal du collet vers l'apex, en brossant"],
+      ["**S2** (blanc)", "20/100 mm, 4 %", "Lime de mise en forme : même rôle que la S1, un peu plus large, en brossant"],
+      ["**SX** (sans bague)", "19/100 mm, 4 %", "Lime courte : entrée du canal, racine courte, éloigner le canal d'une furcation (selon le cas)"],
+      ["**F1** (jaune)", "20/100 mm, 7 %", "Lime de finition, sans brossage, à la longueur de travail"],
+      ["**F2** (rouge)", "25/100 mm, 8 %", "Lime de finition : **préparation apicale habituelle au service (25/100)**"],
+      ["**F3** (bleu)", "30/100 mm, 9 %", "Lime de finition : si le canal est plus large"]
     ]
   }
 };
@@ -170,7 +170,7 @@ window.DISCIPLINES.push({
     {
       id: "retraitement-endodontique",
       titre: "Retraitement endodontique",
-      resume: "Le plus souvent en une seule séance : évaluation, accès puis digue, désobturation au Desocclusol Orange (Acteon) et aux limes, mise en forme ProTaper Gold, obturation par thermocompaction et restauration coronaire. Une 2e séance avec hydroxyde de calcium si nécessaire.",
+      resume: "Le plus souvent en une seule séance : évaluation, cavité d'accès puis digue, désobturation au Desocclusol Orange (Acteon) et aux limes, mise en forme ProTaper Gold, obturation (thermocompaction, condensation latérale à froid ou compaction axiale à chaud) et restauration coronaire. Une 2e séance avec hydroxyde de calcium si nécessaire.",
       duree: "Le plus souvent 1 séance ; 2 séances si nécessaire",
       niveau: "Interne / étudiant encadré",
       statut: "brouillon",
@@ -180,10 +180,10 @@ window.DISCIPLINES.push({
       hopital: [
         "Retraitement **très souvent réalisé en une seule séance** ; **2e séance** en cas de **manque de temps, de suintement ou de douleur** (avec **hydroxyde de calcium** entre les séances)",
         "**Desocclusol Orange** (Acteon), solvant à l'huile essentielle d'orange",
-        "**Mise en forme** : limes rotatives **ProTaper Gold (Dentsply Sirona)**, séquence **SX, S1, S2, F1, F2, F3**, préparation apicale **en général jusqu'au 25/100 (F2)** ; désobturation aux limes **ProTaper Universal Retreatment (D1, D2, D3)**",
+        "**Mise en forme** : limes rotatives **ProTaper Gold (Dentsply Sirona)**, séquence **SX, S1 (violet), S2 (blanc), F1 (jaune), F2 (rouge), F3 (bleu)**, préparation apicale **en général jusqu'au 25/100 (F2)** ; désobturation aux limes **ProTaper Universal Retreatment (D1, D2, D3)**",
         "**Localisateur d'apex** utilisé",
         "**Irrigation** : hypochlorite de sodium ; **pas de chlorhexidine** ; **activation manuelle de l'irrigant** (pas d'équipement d'activation)",
-        "**Obturation par thermocompaction** ; **cônes ProTaper Gold Conform Fit** (Dentsply Sirona) assortis aux limes ; ciment canalaire (Pulp Canal Sealer EWT, Kerr)",
+        "**Obturation** : **thermocompaction**, **condensation latérale à froid** ou **compaction axiale à chaud** ; **cônes ProTaper Gold Conform Fit** (Dentsply Sirona) assortis aux limes ; ciment canalaire (Pulp Canal Sealer EWT, Kerr)",
         "**Étanchéité provisoire** : matériau d'obturation temporaire : **IRM** (Dentsply Sirona), ou **CVI photopolymérisable** pour une étanchéité totale",
         "**EDTA** : **CanalPro EDTA 17 %** (Coltène) ; **hydroxyde de calcium** : **Supracal** (R&S), pâte prête à l'emploi en seringue",
         "**Validation par l'encadrant** : longueur de travail, essayage de la gutta (maître-cône) et obturation",
@@ -192,7 +192,7 @@ window.DISCIPLINES.push({
       indications: [
         "Dent déjà traitée avec **parodontite apicale persistante ou symptomatique**",
         "Traitement initial de **qualité insuffisante** (obturation courte ou inhomogène, canal manqué) associé à une lésion ou à un projet prothétique",
-        "**Fuite coronaire** prolongée avant une restauration, avec risque de contamination du canal"
+        "**Restauration non étanche** prolongée, avec risque de contamination du canal"
       ],
       contreIndications: [
         "Dent **non restaurable** ou fracture radiculaire verticale",
@@ -202,43 +202,47 @@ window.DISCIPLINES.push({
       materiel: [
         "Digue, clamps ; ultrasons et fraises pour la dépose de la restauration, de la couronne ou du tenon",
         "**Desocclusol Orange (Acteon)** ; limes **ProTaper Universal Retreatment D1, D2, D3** (Dentsply Sirona)",
-        "Limes rotatives **ProTaper Gold (Dentsply Sirona)** (SX, S1, S2, F1, F2, F3) ; localisateur d'apex **NSK iPex II**",
+        "Limes rotatives **ProTaper Gold (Dentsply Sirona)** (SX, S1 violet, S2 blanc, F1 jaune, F2 rouge, F3 bleu) ; localisateur d'apex **NSK iPex II**",
         "**Hypochlorite de sodium R&S 2,5 %** (Magnum Dental), **CanalPro EDTA 17 %** (Coltène), eau, aiguille 30 G Luer-Lock",
-        "Matériel de **thermocompaction**, **cônes ProTaper Gold Conform Fit** (Dentsply Sirona) assortis aux limes, ciment canalaire (Pulp Canal Sealer EWT, Kerr)",
+        "Matériel d'obturation (**thermocompaction**, **condensation latérale à froid** ou **compaction axiale à chaud**), **cônes ProTaper Gold Conform Fit** (Dentsply Sirona) assortis aux limes, ciment canalaire (Pulp Canal Sealer EWT, Kerr)",
         "**Hydroxyde de calcium** en pâte prête à l'emploi en seringue (**Supracal**, R&S), si 2e séance",
-        "**IRM** ou **CVI photopolymérisable** pour l'étanchéité ; réparation de perforation à la **Biodentine** (indication de la notice)",
+        "**IRM** ou **CVI photopolymérisable** pour l'étanchéité ",
         "Radiographies : 3 (pré-opératoire, essayage de la gutta, contrôle d'obturation)"
       ],
       alertes: [
         "**Digue indispensable** ; reconstruire une paroi si nécessaire pour l'étanchéité.",
         "**Le retraitement est plus long et moins prévisible** qu'un traitement initial : informer le patient des douleurs post-opératoires fréquentes, des risques (perforation, fracture d'instrument, canal non négociable) et des alternatives.",
         "**Instruments fracturés** : l'échec de retrait est plus fréquent dans le **tiers apical (21 %)** que dans le tiers moyen ou coronaire (8,8 %) (méta-analyse 2024) ; ne pas forcer et demander l'avis du senior.",
-        "**Solvants** : les données ne montrent pas de différence sur la douleur post-opératoire ni la prise d'antalgiques (peu d'essais randomisés) ; le **Desocclusol Orange** (solvant à l'huile essentielle d'orange, qui dissout les ciments à l'oxyde de zinc-eugénol et la gutta) est utilisé au service.",
         "**Antibioprophylaxie** : non recommandée pour la reprise de traitement en population générale ; recommandée chez les patients à risque infectieux augmenté ; non recommandée chez les patients à haut risque d'ostéonécrose (HAS 2026, tableau 1).",
         "**Rincer à l'eau entre les irrigants** ; **EDTA jamais en dernier** ; irrigation **sans pression**."
       ],
       etapes: [
         { titre: "Temps 1 (séance 1, le plus souvent séance unique) – Évaluation et dépose", details: [
-          "**Évaluation** : radiographie, CBCT si besoin, qualité de l'obturation, fuite coronaire, lésion",
-          "**Dépose de la restauration, de la couronne ou du tenon** si nécessaire (ultrasons)"
-        ], materiel: ["radiographies", "ultrasons et fraises"] },
-        { titre: "Temps 2 – Anesthésie, accès (avant la digue) puis isolation", details: [
+          "**Cassette d'endodontie** : elle contient tous les instruments stériles nécessaires (seringue, cadre à digue, clamps, miroir, précelle, etc.)",
+          "**Évaluation** : radiographie, CBCT si besoin, qualité de l'obturation, restauration non étanche, lésion",
+          "**Dépose de la restauration, de la couronne ou du tenon** si nécessaire (ultrasons)",
+          "**RCPE** (reconstitution coronaire pré-endodontique) **si besoin** : reconstruire la ou les parois manquantes pour pouvoir poser la digue et assurer l'étanchéité"
+        ], materiel: ["cassette d'endodontie", "radiographies", "ultrasons et fraises"] },
+        { titre: "Temps 2 – Anesthésie, cavité d'accès endodontique (avant la digue) puis isolation", details: [
           "**Anesthésie locale**",
-          "**Accès** aux canaux **AVANT la pose de la digue** : faire l'accès après avoir posé la digue expose à un **risque de perforation**",
+          "**Cavité d'accès endodontique AVANT la pose de la digue** : faire la cavité d'accès après avoir posé la digue expose à un **risque de perforation**",
           "**Pose de la digue**, désinfection du champ"
         ], materiel: ["cassette de fraises « Soins » (Komet)", "digue et clamps"] },
         { titre: "Temps 3 – Désobturation et longueur de travail", details: [
-          { t: "**Désobturation de la gutta-percha**", sub: ["Au **Desocclusol Orange** (Acteon)", { t: "Puis aux limes rotatives **ProTaper Universal Retreatment**, utilisées **en séquence**", sub: ["**D1** (pointe coupante, pénétration initiale)", "**D2** (tiers moyen)", "**D3** (tiers apical)"] }] },
-          { t: "**Technique des limes D**", sub: ["Créer un **chemin initial** avec de petites limes manuelles et le solvant", "Appuyer **doucement la D1 sans engager la dentine**, puis D2, puis D3", "**Retirer les limes souvent** et nettoyer les spires, jusqu'à ne plus voir de matériau entre les lames", "Dans le tiers apical d'une anatomie complexe, limes manuelles et solvant"] },
+          { t: "**Désobturation de la gutta-percha** : ordre des limes", sub: [
+            "**Desocclusol Orange** (Acteon) : utilisable **à tout moment** de la désobturation, avec les limes manuelles comme avec les limes rotatives",
+            { t: "**1. Limes manuelles** (début)", sub: ["Créer un **chemin initial** avec de petites limes manuelles et le solvant"] },
+            { t: "**2. Limes rotatives ProTaper Universal Retreatment, utilisées en séquence**", sub: ["**D1** (pointe coupante, pénétration initiale) : appuyer **doucement sans engager la dentine**", "**D2** (tiers moyen)", "**D3** (tiers apical)", "**Retirer les limes souvent** et nettoyer les spires, jusqu'à ne plus voir de matériau entre les lames"] },
+            { t: "**3. Limes manuelles** (fin)", sub: ["Dans le tiers apical d'une anatomie complexe, limes manuelles et solvant"] }
+          ] },
           "**Repérage des canaux manqués**, négociation",
-          "**Perméabilisation jusqu'à la longueur de travail** (localisateur d'apex, radiographie)",
-          "Retrait des fragments ou réparation d'une perforation selon la situation : **Biodentine** pour la perforation"
+          "**Perméabilisation jusqu'à la longueur de travail** (localisateur d'apex, radiographie)"
         ], materiel: ["Desocclusol Orange (Acteon)", "limes ProTaper Universal Retreatment D1, D2, D3", "localisateur d'apex NSK iPex II", "radiographies"], validation: "longueur de travail" },
         { titre: "Temps 4 – Mise en forme et irrigation", details: [
-          "**Cathétérisme manuel** jusqu'au 15/100 avant les limes rotatives, avec, **si besoin**, du **gel d'EDTA** (**Glyde File Prep** : ne pas l'injecter sous pression, une dose par patient)",
-          { t: "**S1 puis S2** jusqu'à la longueur de travail", sub: ["**Mouvement de brossage à la remontée**", "En s'éloignant de la furcation"] },
-          { t: "**SX** si besoin", sub: ["Entrée du canal", "Racine courte", "Éloigner le canal d'une furcation"] },
-          { t: "**F1 puis F2** (**F3** si le canal est plus large)", sub: ["**Sans brossage**, une seule fois à la longueur de travail", "**1 seconde au plus**", "Apex en général jusqu'au 25/100"] },
+          "**Cathétérisme manuel** jusqu'au 15/100 avant les limes rotatives, avec, **si besoin**, du **gel d'EDTA** (**Glyde File Prep** : ne pas l'injecter sous pression)",
+          { t: "**S1 (violet) puis S2 (blanc)** jusqu'à la longueur de travail", sub: ["**Mouvement de brossage à la remontée**", "En s'éloignant de la furcation"] },
+          { t: "**SX** (sans bague de couleur) si besoin", sub: ["Entrée du canal", "Racine courte", "Éloigner le canal d'une furcation"] },
+          { t: "**F1 (jaune) puis F2 (rouge)** (**F3 (bleu)** si le canal est plus large)", sub: ["**Sans brossage**, une seule fois à la longueur de travail", "**1 seconde au plus**", "Apex en général jusqu'au 25/100"] },
           { t: "**Réglages du moteur**", sub: ["Vitesse : **300 tr/min**", "Couple S1 et SX : **5,1 N·cm**", "Couple S2 et F1 : **1,5 N·cm**", "Couple F2 et F3 : **3,1 N·cm**"] },
           "**Pression apicale minimale** : ne jamais forcer",
           "**Irrigation abondante** : hypochlorite, **2 mL par canal entre chaque lime**"
@@ -255,9 +259,9 @@ window.DISCIPLINES.push({
           { t: "**Désobturation longue, lésion étendue, fistule ou exsudat : ne pas obturer**", sub: ["Poser l'hydroxyde de calcium radio-opaque aqueux sur toute la longueur de travail", "Étanchéifier avec l'**IRM** ou un **CVI photopolymérisable** (étanchéité totale)", "Puis poursuivre en séance 2"] }
         ], materiel: ["cônes de gutta-percha", "radiographies"], validation: "essayage de la gutta" },
         { titre: "Temps 7 – Obturation", details: [
-          "**Obturation par thermocompaction**",
+          { t: "**Obturation**, selon la technique choisie", sub: ["**Thermocompaction**", "**Condensation latérale à froid**", "**Compaction axiale à chaud**"] },
           "**Radiographie de contrôle**"
-        ], materiel: ["thermocompaction", "ciment canalaire (Pulp Canal Sealer EWT, Kerr)", "cônes de gutta-percha", "radiographies"], validation: "obturation" },
+        ], materiel: ["matériel d'obturation (thermocompaction, condensation latérale à froid, compaction axiale à chaud)", "ciment canalaire (Pulp Canal Sealer EWT, Kerr)", "cônes de gutta-percha", "radiographies"], validation: "obturation" },
         { titre: "Temps 8 – Restauration coronaire", details: [
           "**Restauration coronaire étanche immédiate**",
           "Restauration définitive (onlay, couronne) dans les meilleurs délais"
@@ -268,9 +272,9 @@ window.DISCIPLINES.push({
           "**Dépose de l'étanchéité provisoire** puis de l'hydroxyde de calcium, par **irrigation abondante**",
           "**Irrigation finale** : hypochlorite, EDTA, hypochlorite (**activation manuelle**), rinçage à l'eau ; séchage",
           "**Essayage de la gutta**",
-          "**Obturation par thermocompaction**, radiographie de contrôle",
+          "**Obturation** (thermocompaction, condensation latérale à froid ou compaction axiale à chaud), radiographie de contrôle",
           "**Restauration coronaire étanche immédiate**"
-        ], materiel: ["hypochlorite, EDTA, eau", "cônes de gutta-percha", "thermocompaction", "ciment canalaire (Pulp Canal Sealer EWT, Kerr)", "IRM ou CVI photopolymérisable", "radiographies"], validation: "essayage de la gutta et obturation" }
+        ], materiel: ["hypochlorite, EDTA, eau", "cônes de gutta-percha", "matériel d'obturation", "ciment canalaire (Pulp Canal Sealer EWT, Kerr)", "IRM ou CVI photopolymérisable", "radiographies"], validation: "essayage de la gutta et obturation" }
       ],
       consignes: [
         "**Douleurs après un retraitement : fréquentes**, surtout dans les premières 24 à 48 heures.",
@@ -281,7 +285,7 @@ window.DISCIPLINES.push({
         "**Contrôles** cliniques et radiologiques à 6 mois et à 1 an."
       ],
       erreurs: [
-        "Ne pas rechercher la **cause de l'échec** (canal manqué, fuite coronaire, fracture, restaurabilité)",
+        "Ne pas rechercher la **cause de l'échec** (canal manqué, restauration non étanche, fracture, restaurabilité)",
         "Travailler sans digue ou avec une restauration provisoire non étanche",
         "**Forcer un instrument** dans un canal calcifié ou dévié (perforation, fracture d'instrument, marche)",
         "Irrigation sous pression, EDTA en dernier, oubli du rinçage à l'eau entre irrigants",
