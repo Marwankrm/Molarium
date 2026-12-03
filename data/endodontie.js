@@ -91,7 +91,7 @@ window.DISCIPLINES.push({
           "**Pose de la digue**, désinfection du champ",
           "**Dès l'ouverture de la chambre sous digue : injecter l'hypochlorite** pour remplir la chambre et les canaux",
           "Repérer les orifices",
-          "**Cathétérisme manuel** avec des limes **jusqu'au 15/100** (10 puis 15), **avant les limes rotatives**, avec, **si besoin**, du **gel d'EDTA** (**Glyde File Prep** : ne pas l'injecter sous pression, une dose par patient)",
+          "**Cathétérisme manuel** avec des limes **jusqu'au 15/100** (10 puis 15), **avant les limes rotatives**, avec, **si besoin**, du **gel d'EDTA** (**Glyde File Prep** : ne pas l'injecter sous pression)",
           "Obtenir un **chemin de glisse** lisse et reproductible : la notice ne l'autorise que dans ces conditions"
         ], materiel: ["digue et clamps", "hypochlorite", "seringue Luer-Lock + aiguille 30 G", "limes manuelles de cathétérisme (jusqu'au 15/100)", "gel d'EDTA si besoin (Glyde File Prep)"] },
         { titre: "Temps 3 – Longueur de travail", details: [
