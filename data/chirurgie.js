@@ -20,16 +20,15 @@ var CELL_TOPO = {
 };
 // Antibiothérapie des cellulites cervico-faciales : HAS 2026, tableaux 2, 13 et 14.
 var CELL_ATB = {
-  titre: "Antibiothérapie des cellulites : HAS 2026 et cours", court: "Antibiothérapie", icone: "tooth",
-  intro: "Cellulite cervico-faciale (dermohypodermite) avec signe d'extension locale (suppuration), régionale (tuméfaction, trismus) ou systémique (lymphadénopathie, fièvre) : antibiothérapie **recommandée** (grade B). Elle s'ajoute au traitement de la cause et au drainage. Durée HAS **3 jours**, à prolonger de **2 jours** en cas de persistance des symptômes ; le cours enseigne **7 jours** : **à trancher avec le senior**.",
+  titre: "Antibiothérapie des cellulites : HAS 2026", court: "Antibiothérapie (HAS 2026)", icone: "tooth",
+  intro: "Cellulite cervico-faciale (dermohypodermite) avec signe d'extension locale (suppuration), régionale (tuméfaction, trismus) ou systémique (lymphadénopathie, fièvre) : antibiothérapie **recommandée** (grade B). Elle s'ajoute au traitement de la cause et au drainage. Durée HAS **3 jours**, à prolonger de **2 jours** en cas de persistance des symptômes.",
   table: {
     cols: ["Situation", "Adulte", "Enfant"],
     rows: [
       ["**1re intention**", "**Amoxicilline 1 g, 3 fois par jour**", "**Amoxicilline 80 à 100 mg/kg/j**, sans dépasser 3 g/j, en 3 prises"],
       ["**2e intention** (échec de la 1re intention)", "**Amoxicilline 1 g + métronidazole 500 mg**, 3 fois par jour, ou **amoxicilline + acide clavulanique 1 g + 125 mg**, 3 fois par jour", "Voir le tableau 14 de la HAS 2026"],
       ["**Allergie aux pénicillines, 2e intention**", "**Clarithromycine 500 mg, 2 fois par jour + métronidazole 500 mg, 3 fois par jour** (hors AMM)", "**Clarithromycine 15 mg/kg/j en 2 prises + métronidazole 30 mg/kg/j en 3 prises**, sans dépasser les doses adulte (hors AMM)"],
-      ["**Allergie aux pénicillines, 1re intention**", "Alternatives du tableau 13 de la HAS 2026 (clarithromycine, azithromycine, pristinamycine)", "Voir le tableau 14 de la HAS 2026"],
-      ["**Cours UE 2 (Dr Issad, 2026), adulte**", "**Amoxicilline-acide clavulanique 1 g, 3 fois par jour**, ou **amoxicilline 1 g + métronidazole 500 mg, 3 fois par jour**, pendant **7 jours** ; allergie : **clindamycine 1 200 mg, 2 fois par jour** ; contrôle de l'efficacité à 48 h", "Non précisé dans le cours"]
+      ["**Allergie aux pénicillines, 1re intention**", "Alternatives du tableau 13 de la HAS 2026 (clarithromycine, azithromycine, pristinamycine)", "Voir le tableau 14 de la HAS 2026"]
     ]
   }
 };
@@ -585,10 +584,9 @@ window.DISCIPLINES.push({
           ] }
         ], materiel: ["anesthésique (articaïne adrénalinée)", "kit de chirurgie", "bétadine"], validation: "le drainage" },
         { cas: "Cas 1 – Prise en charge ambulatoire", titre: "Temps 3 – Prescription", details: [
-          { t: "**Antibiothérapie probabiliste en urgence**", sub: [
-            "**HAS 2026** : amoxicilline 1 g × 3/j pendant 3 jours, prolongé de 2 jours si les symptômes persistent (allergie, enfant, 2e intention : voir l'annexe)",
-            "**Cours (Dr Issad)** : amoxicilline-acide clavulanique 1 g × 3/j, ou amoxicilline 1 g + métronidazole 500 mg × 3/j ; allergie aux pénicillines : clindamycine 1 200 mg × 2/j ; **7 jours**",
-            "Les deux schémas diffèrent : **à trancher avec le senior**"
+          { t: "**Antibiothérapie probabiliste en urgence** (HAS 2026)", sub: [
+            "Adulte : **amoxicilline 1 g × 3/j pendant 3 jours**, prolongé de 2 jours si les symptômes persistent",
+            "Allergie, enfant, 2e intention : voir l'annexe"
           ] },
           "**Antalgiques** adaptés à l'EVA : paracétamol, tramadol",
           "**AINS proscrits** ; corticoïdes seulement en cas d'œdème cervical important avec risque pour les voies aériennes",
@@ -653,7 +651,7 @@ window.DISCIPLINES.push({
         "[Cellulite cervico-faciale à point de départ dentaire. La Revue du Praticien 2024;38(1092):511-4](https://www.larevuedupraticien.fr/article/cellulite-cervico-faciale-point-de-depart-dentaire) – réservé aux abonnés, seul l'extrait gratuit a été lu",
         "[Neal TW, Schlieve T. Complications of severe odontogenic infections: a review. Biology 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9775288/)",
         "[Complications of odontogenic infections (revue). Eurasian J Med 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11075025/)",
-        "Antibiotiques : **la HAS 2026 (3 jours) et le cours (7 jours) divergent** ; la Revue du Praticien cite aussi l'ancienne recommandation de l'Afssaps de 2011 (7 jours), remplacée par la HAS 2026."
+        "**Antibiotiques : seule la HAS 2026 est retenue** (3 jours, prolongés de 2 jours). Le cours et la Revue du Praticien citent un schéma de 7 jours (ancienne recommandation de l'Afssaps de 2011), non retenu."
       ]
     }
   ]
