@@ -36,7 +36,7 @@ window.DISCIPLINES.push({
   nom: "Endodontie",
   sigle: "EN",
   couleur: "#b3262e",
-  description: "Traitement endodontique, retraitement et urgences pulpaires et péri-apicales : irrigation, médication intracanalaire, obturation.",
+  description: "Traitement endodontique, retraitement, reconstitution pré-endodontique (RCPE) et urgences pulpaires et péri-apicales : irrigation, médication intracanalaire, obturation.",
   protocoles: [
     {
       id: "traitement-endodontique",
@@ -84,7 +84,7 @@ window.DISCIPLINES.push({
       etapes: [
         { titre: "Temps 1 (séance 1, le plus souvent séance unique) – Anesthésie et cavité d'accès (avant la digue)", details: [
           "**Anesthésie locale**",
-          "Dépose des anciennes restaurations et des caries ; reconstruction d'une paroi si besoin",
+          "Dépose des anciennes restaurations et des caries ; reconstruction d'une paroi si besoin ([voir la fiche RCPE](#/endodontie/rcpe))",
           "**Cavité d'accès réalisée AVANT la pose de la digue**, directe aux orifices : faire l'accès après avoir posé la digue expose à un **risque de perforation**"
         ], materiel: ["cassette de fraises « Soins » (Komet)"] },
         { titre: "Temps 2 – Pose de la digue, repérage et négociation des canaux", details: [
@@ -168,6 +168,118 @@ window.DISCIPLINES.push({
       ]
     },
     {
+      id: "rcpe",
+      titre: "RCPE – Reconstitution coronaire pré-endodontique",
+      resume: "Reconstruire les parois manquantes avant le traitement endodontique, pour pouvoir poser la digue, assurer l'étanchéité entre les séances et protéger la dent de la fracture. Pourquoi, quand et comment.",
+      duree: "Avant la cavité d'accès, dans la même séance",
+      niveau: "Étudiant encadré",
+      statut: "brouillon",
+      sourceType: "Revue Br Dent J 2021 (Gavriil et al.) – à valider par le service",
+      maj: "2026-12",
+      indications: [
+        { t: "**Pourquoi** faire une RCPE", sub: [
+          "**Poser la digue** : sans paroi, le crampon ne tient pas et l'étanchéité n'est pas obtenue",
+          "**Isoler et irriguer** : la digue empêche l'entrée de salive et de bactéries, et retient l'irrigant ; une chambre reconstruite laisse aussi de la place à l'irrigant",
+          "**Assurer l'étanchéité entre les séances** : éviter l'infiltration de salive, la fuite de la médication et la croissance de la gencive dans la cavité",
+          "**Protéger** les parois fragilisées de la fracture et garder des **repères reproductibles** pour le traitement",
+          "Faciliter la restauration définitive"
+        ] },
+        { t: "**Quand** la faire (si besoin)", sub: [
+          "Parois manquantes (carie, fracture, restauration déposée) qui **ne permettent pas de poser le crampon** ni d'obtenir une digue étanche",
+          "Dent à **retraiter** après dépose d'une couronne, d'un tenon ou d'une restauration",
+          "Étanchéité provisoire impossible avec la seule cavité d'accès",
+          "**Pas de RCPE** si les parois restantes permettent déjà une digue étanche"
+        ] }
+      ],
+      contreIndications: [
+        "**Dent non restaurable** après dépose de toute la carie et des tissus non soutenus (avis du senior)",
+        "**Marge sous-gingivale impossible à isoler** ou qui empiète sur l'attache supra-crestale : geste parodontal ou orthodontique d'abord (avis spécialisé)",
+        "Fracture radiculaire verticale"
+      ],
+      materiel: [
+        "Digue, clamps, ligatures ou ruban PTFE pour l'étanchéité cervicale",
+        "Matrices (circonférentielle, sectionnelle), cales ; fil de rétraction si besoin",
+        "Adhésif et composite photopolymérisable ; lampe à photopolymériser : produits du service [[à préciser]]",
+        "Barrière pour protéger les orifices des canaux (boulette de coton, gutta-percha, ruban PTFE)",
+        "Fraises et instruments de dépose des restaurations et des caries ; sonde parodontale"
+      ],
+      alertes: [
+        "**Pas de collage sans champ sec** : une matrice bien adaptée sous digue est un prérequis du collage. Si elle est impossible (marge sous-gingivale), ne pas insister : avis du senior.",
+        "**Ne jamais boucher les orifices des canaux** : les protéger (barrière) avant de reconstruire.",
+        "**Retirer toute la carie et les tissus non soutenus avant de reconstruire**, puis réévaluer : l'examen clinique et la radiographie sous-estiment les caries, les fêlures et les défauts marginaux.",
+        "**Pas de débord cervical** : le surplus de composite irrite la gencive ; il se contrôle à la sonde et à la radiographie.",
+        "**Ne pas empiéter sur l'attache supra-crestale** (environ 2 mm, à mesurer par sondage transgingival) : sinon inflammation et saignement persistants.",
+        "Les anciennes techniques (amalgame, bague avec ciment provisoire) exposent au déplacement et au ciment dans les canaux.",
+        "La séquence du service fait la cavité d'accès avant la digue : la RCPE se fait **avant l'accès**. Le collage demande un champ sec, donc une digue pour la reconstitution [[à confirmer avec l'encadrant]]."
+      ],
+      etapes: [
+        { cas: "Évaluation (tous les patients)", titre: "Temps 1 – Dépose et restaurabilité", details: [
+          { t: "**Déposer** les anciennes restaurations, les caries et les tissus non soutenus", sub: ["Puis réévaluer la dent : c'est après la dépose que l'on juge la restaurabilité"] },
+          { t: "**Compter les parois restantes**", sub: ["Épaisseur des parois et crêtes marginales conservées", "Ferrule : idéalement 1,5 à 2 mm sur tout le pourtour ; une ferrule partielle (1 à 3 parois) peut suffire", "Conserver la dentine péricervicale (accès économe)"] },
+          { t: "**Situer la marge cervicale**", sub: ["Supra-gingivale, au niveau de la gencive ou sous-gingivale", "Distance à l'os : l'attache supra-crestale mesure en moyenne 2,15 à 2,30 mm, à vérifier au sondage transgingival"] },
+          { t: "**Choisir**", sub: ["Marge accessible, parois suffisantes pour une matrice : cas A", "Plusieurs parois manquantes, matrice instable : cas B", "Marge sous-gingivale non isolable : cas C"] }
+        ], materiel: ["sonde parodontale", "fraises et instruments de dépose"], validation: "la restaurabilité et le choix de technique" },
+        { cas: "Cas A – Marge accessible, parois suffisantes", titre: "Temps 2 – Reconstitution avec matrice (relocalisation de la marge)", details: [
+          { t: "**Isoler**", sub: ["Digue, crampon, ruban PTFE ou ligature pour l'étanchéité cervicale"] },
+          { t: "**Placer la matrice**", sub: ["Bien adaptée à la marge, calée ou stabilisée au ruban PTFE", "Parois fines : les réduire pour que la matrice descende sous la marge", "Marge sous-gingivale : double matrice (sectionnelle dans une circonférentielle)"] },
+          { t: "**Sceller la dentine** avant de relocaliser la marge", sub: ["Adhésif sur la dentine exposée"] },
+          { t: "**Reconstruire en composite**", sub: ["Par petits incréments", "Composite fluide limité à 1 à 1,5 mm d'épaisseur ; composite compactable préchauffé pour diminuer la viscosité"] },
+          { t: "**Contrôler**", sub: ["Retirer la matrice, vérifier l'adaptation de la marge et l'absence de débord (sonde, radiographie)"] }
+        ], materiel: ["digue et crampon", "matrices et cales", "adhésif", "composite", "lampe à photopolymériser"], validation: "l'étanchéité de la reconstitution" },
+        { cas: "Cas B – Plusieurs parois manquantes, matrice instable", titre: "Temps 2 – Technique en « doughnut » (reconstitution intermédiaire)", details: [
+          "**Indication** : restauration finale par couronne (non adhésive), avec une grande marge en dentine",
+          { t: "**Protéger les orifices**", sub: ["Interposer une barrière dans la chambre (coton, gutta-percha, PTFE) pour garder les canaux ouverts"] },
+          { t: "**Rétracter** la gencive", sub: ["Fil de rétraction pour dégager la marge"] },
+          { t: "**Reconstruire** le pourtour de la dent", sub: ["Composite fluide, à main levée ou en deux temps (à main levée puis matrice)", "Surveiller l'adaptation marginale et les débords"] },
+          { t: "**Après le traitement endodontique**", sub: ["Retirer la barrière, renforcer si besoin les parois (fibres), puis reconstituer", "L'excès cervical est éliminé à la taille de la dent pour la couronne"] }
+        ], materiel: ["fil de rétraction", "barrière (coton, gutta, PTFE)", "composite fluide", "lampe à photopolymériser"], validation: "la reconstitution avant l'accès" },
+        { cas: "Cas C – Marge sous-gingivale non isolable", titre: "Temps 2 – Avis spécialisé avant le traitement", details: [
+          "Ne pas reconstruire sans isolation : le collage n'est pas fiable",
+          { t: "**Gestes envisagés par le spécialiste** (selon la gencive et l'os)", sub: [
+            "**Gingivectomie** : gencive kératinisée d'au moins 3 mm et attache supra-crestale respectée",
+            "**Lambeau positionné apicalement**, avec ou sans résection osseuse : gencive kératinisée inférieure à 3 mm ou os à réséquer",
+            "**Égression orthodontique** : à privilégier en zone esthétique ou si la chirurgie est contre-indiquée"
+          ] },
+          "**Dent non conservable** : discuter l'avulsion avec le senior"
+        ], validation: "la décision (senior)" },
+        { cas: "Dans tous les cas", titre: "Temps 3 – Contrôle avant l'accès endodontique", details: [
+          "**Étanchéité** : pas de fuite à la digue, marge continue",
+          "**Occlusion** : vérifier qu'il n'y a pas de surocclusion",
+          "**Orifices dégagés** : la barrière est repérée et retirée à l'accès",
+          "Poursuivre par la **cavité d'accès** (voir [le traitement endodontique](#/endodontie/traitement-endodontique) ou [le retraitement](#/endodontie/retraitement-endodontique))"
+        ] }
+      ],
+      suivi: [
+        "**Contrôler l'étanchéité** de la RCPE à chaque séance (décollement, fuite, carie en dessous)",
+        "La RCPE est **conservée pendant tout le traitement**, puis intégrée à la restauration définitive (couronne ou composite)",
+        "Restauration définitive **le plus tôt possible** après l'obturation canalaire"
+      ],
+      consignes: [
+        "Éviter de **croquer sur des aliments durs** avec cette dent pendant le traitement.",
+        "**Consulter** si la reconstitution se décolle ou se casse entre deux séances.",
+        "Maintenir une **hygiène soigneuse** autour de la dent."
+      ],
+      complications: [
+        "**Décollement ou fuite** de la reconstitution entre deux séances",
+        "**Débord cervical** : gencive enflammée, saignement",
+        "**Attache supra-crestale empiétée** : inflammation persistante",
+        "**Fracture de la dent** entre les séances si les parois restent fragiles",
+        "Composite des marges relocalisées qui **se dégrade** à long terme (surtout après 3 ans)"
+      ],
+      erreurs: [
+        "Reconstruire **sans digue** ou sans champ sec",
+        "Reconstruire **avant d'avoir retiré toute la carie**",
+        "**Boucher les orifices** des canaux",
+        "Laisser un **débord cervical**",
+        "Reconstruire une dent **non restaurable**",
+        "Insister malgré une **marge impossible à isoler** au lieu de demander l'avis du senior"
+      ],
+      references: [
+        "[Gavriil D, Kakka A, Myers P, O'Connor CJ. Pre-endodontic restoration of structurally compromised teeth: current concepts. Br Dent J 2021;231(6):343-349](https://pmc.ncbi.nlm.nih.gov/articles/PMC8463293) – revue narrative ; les auteurs notent que les données de haute qualité restent limitées",
+        "Les produits du service et la place exacte dans la séquence du service restent à confirmer avec l'encadrant."
+      ]
+    },
+    {
       id: "retraitement-endodontique",
       titre: "Retraitement endodontique",
       resume: "Le plus souvent en une seule séance : évaluation, cavité d'accès puis digue, désobturation au Desocclusol Orange (Acteon) et aux limes, mise en forme ProTaper Gold, obturation (thermocompaction, condensation latérale à froid ou compaction axiale à chaud) et restauration coronaire. Une 2e séance avec hydroxyde de calcium si nécessaire.",
@@ -221,7 +333,7 @@ window.DISCIPLINES.push({
           "**Cassette d'endodontie** : elle contient tous les instruments stériles nécessaires (seringue, cadre à digue, clamps, miroir, précelle, etc.)",
           "**Évaluation** : radiographie, CBCT si besoin, qualité de l'obturation, restauration non étanche, lésion",
           "**Dépose de la restauration, de la couronne ou du tenon** si nécessaire (ultrasons)",
-          "**RCPE** (reconstitution coronaire pré-endodontique) **si besoin** : reconstruire la ou les parois manquantes pour pouvoir poser la digue et assurer l'étanchéité"
+          "**RCPE** (reconstitution coronaire pré-endodontique) **si besoin** : reconstruire la ou les parois manquantes pour pouvoir poser la digue et assurer l'étanchéité ([voir la fiche RCPE](#/endodontie/rcpe))"
         ], materiel: ["cassette d'endodontie", "radiographies", "ultrasons et fraises"] },
         { titre: "Temps 2 – Anesthésie, cavité d'accès endodontique (avant la digue) puis isolation", details: [
           "**Anesthésie locale**",
