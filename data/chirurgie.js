@@ -1,11 +1,27 @@
 window.DISCIPLINES = window.DISCIPLINES || [];
+
+// Antibiothérapie des cellulites cervico-faciales : HAS 2026, tableaux 2, 13 et 14.
+var CELL_ATB = {
+  titre: "Antibiothérapie des cellulites : HAS 2026", court: "Antibiothérapie (HAS 2026)", icone: "tooth",
+  intro: "Cellulite cervico-faciale (dermohypodermite) avec signe d'extension locale (suppuration), régionale (tuméfaction, trismus) ou systémique (lymphadénopathie, fièvre) : antibiothérapie **recommandée** (grade B). Elle s'ajoute au traitement de la cause et au drainage. Durée **3 jours**, à prolonger de **2 jours** en cas de persistance des symptômes.",
+  table: {
+    cols: ["Situation", "Adulte", "Enfant"],
+    rows: [
+      ["**1re intention**", "**Amoxicilline 1 g, 3 fois par jour**", "**Amoxicilline 80 à 100 mg/kg/j**, sans dépasser 3 g/j, en 3 prises"],
+      ["**2e intention** (échec de la 1re intention)", "**Amoxicilline 1 g + métronidazole 500 mg**, 3 fois par jour, ou **amoxicilline + acide clavulanique 1 g + 125 mg**, 3 fois par jour", "Voir le tableau 14 de la HAS 2026"],
+      ["**Allergie aux pénicillines, 2e intention**", "**Clarithromycine 500 mg, 2 fois par jour + métronidazole 500 mg, 3 fois par jour** (hors AMM)", "**Clarithromycine 15 mg/kg/j en 2 prises + métronidazole 30 mg/kg/j en 3 prises**, sans dépasser les doses adulte (hors AMM)"],
+      ["**Allergie aux pénicillines, 1re intention**", "Alternatives du tableau 13 de la HAS 2026 (clarithromycine, azithromycine, pristinamycine)", "Voir le tableau 14 de la HAS 2026"]
+    ]
+  }
+};
+
 window.DISCIPLINES.push({
   id: "chirurgie",
   ordre: 4,
   nom: "Chirurgie orale",
   sigle: "CH",
   couleur: "#1d6b3a",
-  description: "Avulsions simples et multiples, avulsion chirurgicale, dents de sagesse, fermeture de CBS et patients sous antithrombotiques.",
+  description: "Avulsions simples et multiples, avulsion chirurgicale, dents de sagesse, fermeture de CBS, patients sous antithrombotiques et cellulites d'origine dentaire.",
   protocoles: [
     {
       id: "avulsion-simple",
@@ -456,6 +472,124 @@ window.DISCIPLINES.push({
       references: [
         "[SFCO – Gestion péri-opératoire des patients traités par antithrombotiques en chirurgie orale, recommandations de juillet 2015 (avec la Société française de cardiologie et le GIHP)](https://www.jomos.org/articles/mbcb/pdf/2015/04/mbcb150044-s.pdf)",
         "Les annexes de la SFCO renvoient aussi aux recommandations HAS 2008 (AVK) et HAS 2013 (antiagrégants). Vérifier l'existence d'une mise à jour plus récente avant usage clinique."
+      ]
+    },
+    {
+      id: "cellulites",
+      titre: "Prise en charge des cellulites d'origine dentaire",
+      resume: "Cellulite cervico-faciale d'origine dentaire : tri entre prise en charge ambulatoire et hospitalière, drainage, antibiothérapie HAS 2026, traitement de la dent causale et surveillance.",
+      duree: "Urgence, puis contrôle à 3 jours",
+      niveau: "Étudiant encadré (évaluation, orientation) ; drainage par un praticien ou le senior",
+      statut: "brouillon",
+      annexes: [CELL_ATB],
+      sourceType: "Recommandation HAS 2026 + revues de la littérature (Revue du Praticien 2024, Biology 2022, Eurasian J Med 2024) – à valider par le service",
+      maj: "2026-12",
+      indications: [
+        "**Tuméfaction faciale ou cervicale inflammatoire** (douleur, chaleur, rougeur) d'origine dentaire",
+        { t: "**Formes cliniques**", sub: [
+          "**Cellulite séreuse** : infiltration inflammatoire, sans collection",
+          "**Cellulite abcédée** : collection, œdème **fluctuant** à la palpation",
+          "**Cellulite diffuse** : forme rare et grave, avec sepsis, voire choc septique"
+        ] },
+        "**Cellulite post-extractionnelle** (« cellulite du 21e jour ») : vers la 3e semaine après une extraction ; la prise inadaptée d'**AINS** la favorise"
+      ],
+      contreIndications: [
+        "**Signes de gravité** : hospitalisation (voir le point de vigilance et le cas 2 du déroulement)",
+        "Terrain à risque (**diabète déséquilibré**, **immunodépression**) : risque d'évolution défavorable, demander l'avis du senior sur l'orientation",
+        "**Difficulté d'observance** d'un traitement ambulatoire : hospitalisation (HAS 2026, grade AE)"
+      ],
+      materiel: [
+        "Anesthésique local, kit de chirurgie du service pour l'incision et le drainage",
+        "Radiographie panoramique ; **scanner cervico-facial** en milieu hospitalier si extension",
+        "Thermomètre",
+        "Matériel de **prélèvement microbiologique** (si hospitalisation)",
+        "Ordonnance : antibiotique, paracétamol, chlorhexidine en bain de bouche"
+      ],
+      alertes: [
+        "**Le traitement ne se limite jamais à l'antibiotique** : il faut traiter la cause (dent), drainer toute collection et surveiller.",
+        { t: "**Signes de gravité : hospitalisation** (HAS 2026)", sub: [
+          "**Dysphagie**",
+          "**Difficultés respiratoires**, d'autant plus si elles augmentent en position allongée",
+          "**Extension loco-régionale**",
+          "**Crépitation sous-cutanée**",
+          "**Trismus serré** : significatif si l'ouverture est **inférieure à 2 cm** ou à deux travers de doigt (Revue du Praticien)",
+          "**Signes de sepsis** : transfert rapide à l'hôpital (Biology 2022)"
+        ] },
+        "**Collection fluctuante** : un **drainage en urgence** est indispensable (Revue du Praticien).",
+        "**AINS : à proscrire** (ils sont suspectés de favoriser le passage vers les formes diffuses).",
+        "**Antibiothérapie recommandée** en cas d'extension locale, régionale ou systémique (HAS 2026, grade B) : voir l'annexe.",
+        "**Prise en charge toujours multidisciplinaire** : au moins un médecin et un chirurgien-dentiste (Revue du Praticien)."
+      ],
+      etapes: [
+        { cas: "Évaluation initiale (tous les patients)", titre: "Temps 1 – Évaluation et tri", details: [
+          { t: "**Interrogatoire**", sub: ["Dent causale, histoire de la douleur, extraction récente", "**Terrain** : diabète, immunodépression", "Prise d'**AINS**"] },
+          { t: "**Examen**", sub: ["**Fièvre**, état général", "Étendue de la tuméfaction, **fluctuation**", "**Ouverture buccale** (trismus : < 2 cm)", "**Déglutition** et **respiration**", "**Crépitation** sous-cutanée"] },
+          "**Radiographie panoramique** pour repérer la dent causale",
+          "**Décision** : aucun signe de gravité, cas 1 ; au moindre signe de gravité, cas 2"
+        ], materiel: ["thermomètre", "radiographie panoramique"], validation: "l'orientation du patient" },
+        { cas: "Cas 1 – Cellulite sans signe de gravité", titre: "Temps 2 – Drainer et traiter la cause", details: [
+          "**Collection fluctuante** : **drainage en urgence** par incision, par un praticien ou avec le senior",
+          "**Cellulite séreuse** : pas de collection à drainer, antibiotiques et surveillance",
+          "**Dent causale** : traitement endodontique ou avulsion, **à planifier avec le senior** (voir le Temps 4)"
+        ], materiel: ["anesthésique", "kit de chirurgie"], validation: "le drainage" },
+        { cas: "Cas 1 – Cellulite sans signe de gravité", titre: "Temps 3 – Prescription", details: [
+          { t: "**Antibiotique** (HAS 2026)", sub: ["Adulte : **amoxicilline 1 g × 3/j pendant 3 jours**, prolongé de 2 jours si les symptômes persistent", "Allergie, enfant, 2e intention : voir l'annexe"] },
+          "**Antalgique** : **paracétamol** (4 g par jour au maximum, en 4 prises)",
+          "**AINS proscrits**",
+          "**Bain de bouche à la chlorhexidine**, plusieurs fois par jour, jusqu'à la fin des symptômes"
+        ], materiel: ["ordonnance"] },
+        { cas: "Cas 1 – Cellulite sans signe de gravité", titre: "Temps 4 – Contrôle et traitement de la dent causale", details: [
+          "**Contrôle systématique dans les 3 jours** (Revue du Praticien) : fièvre, tuméfaction, ouverture buccale",
+          "**Antibiotique** : réévaluation à 3 jours, prolonger de 2 jours si les symptômes persistent (HAS 2026)",
+          { t: "**Traitement de la dent causale** : à planifier avec le senior", sub: ["Soit **après refroidissement** de l'infection, sous antibiothérapie adaptée", "Certains auteurs préconisent plus de **15 jours** après l'épisode infectieux : pas de consensus"] },
+          "**Absence d'amélioration** ou aggravation : orientation hospitalière"
+        ], materiel: ["ordonnance"] },
+        { cas: "Cas 2 – Cellulite avec signes de gravité", titre: "Temps 1 – Orienter en urgence", details: [
+          "**Prévenir le senior** et orienter vers l'**hospitalisation** (service de chirurgie maxillo-faciale), **sans attendre**",
+          "**Difficultés respiratoires** ou **dysphagie** : urgence vitale, **appeler le 15**",
+          "Ne pas retarder l'orientation pour réaliser un geste dentaire"
+        ], validation: "l'orientation" },
+        { cas: "Cas 2 – Cellulite avec signes de gravité", titre: "Temps 2 – Prise en charge hospitalière", details: [
+          "**Prélèvement microbiologique** avec antibiogramme conseillé (HAS 2026, grade AE)",
+          "**Antibiothérapie intraveineuse** possible ; **relais per os** dès que l'état clinique le permet (HAS 2026, grade AE)",
+          "**Scanner cervico-facial** pour préciser l'extension",
+          "**Drainage chirurgical au bloc** des collections qui touchent les espaces profonds de la face et du cou",
+          "**Surveillance des voies aériennes**"
+        ] }
+      ],
+      suivi: [
+        "Contrôle clinique dans les **3 jours** après la 1re consultation (Revue du Praticien)",
+        "Réévaluation de l'antibiotique à 3 jours (HAS 2026)",
+        "Traitement de la dent causale planifié avec le senior"
+      ],
+      consignes: [
+        "**Prendre l'antibiotique** comme prescrit, **jusqu'au bout**.",
+        "**Pas d'anti-inflammatoires** (ibuprofène, aspirine, etc.) : **paracétamol seulement**.",
+        "**Bain de bouche** à la chlorhexidine plusieurs fois par jour.",
+        "**Consulter en urgence** si le gonflement augmente, en cas de fièvre, de difficulté pour avaler, pour respirer ou pour ouvrir la bouche.",
+        "**Venir au contrôle** dans les 3 jours, puis pour le traitement de la dent."
+      ],
+      complications: [
+        "**Obstruction des voies aériennes** (angine de Ludwig : espaces sous-mental, sous-mandibulaires et sublinguaux)",
+        "**Médiastinite descendante nécrosante** : fièvre, douleur thoracique, dyspnée",
+        "**Fasciite nécrosante**, favorisée par le diabète et l'immunodépression",
+        "**Sepsis**, thrombophlébite de la jugulaire (syndrome de Lemierre)",
+        "**Complications orbitaires et intracrâniennes** : cellulite orbitaire, thrombose du sinus caverneux, abcès cérébral"
+      ],
+      erreurs: [
+        "Prescrire un antibiotique **sans traiter la cause** ni drainer une collection",
+        "Prescrire ou laisser prendre des **AINS**",
+        "**Passer à côté d'un signe de gravité** (dysphagie, difficulté respiratoire, trismus serré, crépitation)",
+        "**Ne pas revoir le patient** dans les 3 jours",
+        "Ne pas **demander l'avis du senior** devant un terrain à risque (diabète, immunodépression)",
+        "Oublier de **planifier le traitement de la dent causale**"
+      ],
+      references: [
+        "[HAS – Prescription des antibiotiques en pratique bucco-dentaire (2026) – tableaux 2, 13 et 14 ; prise en charge hospitalière (5.3)](https://has-sante.fr/jcms/p_3525810/fr/prescription-des-antibiotiques-en-pratique-bucco-dentaire)",
+        "[Cellulite cervico-faciale à point de départ dentaire. La Revue du Praticien 2024;38(1092):511-4](https://www.larevuedupraticien.fr/article/cellulite-cervico-faciale-point-de-depart-dentaire) – article réservé aux abonnés, seul l'extrait gratuit a été lu",
+        "[Neal TW, Schlieve T. Complications of severe odontogenic infections: a review. Biology 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9775288/)",
+        "[Complications of odontogenic infections (revue). Eurasian J Med 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11075025/)",
+        "Le **contrôle à 3 jours** vient de la Revue du Praticien ; la **durée de l'antibiotique** (3 jours, prolongée de 2 jours) vient de la HAS 2026. La Revue du Praticien cite l'ancienne recommandation de l'Afssaps de 2011 (7 jours), remplacée par la HAS 2026."
       ]
     }
   ]

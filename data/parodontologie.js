@@ -384,7 +384,7 @@ window.DISCIPLINES.push({
         "**Abcès parodontal et abcès endo-parodontal** : antibiothérapie **non recommandée** sauf patient à haut risque d'endocardite ou à risque infectieux augmenté, signe d'extension locale, régionale ou systémique (adénopathie, fièvre), ou geste local impossible.",
         "**Maladie parodontale nécrosante** : antibiotiques si **atteinte systémique** ; sans atteinte systémique, uniquement chez le patient à haut risque d'endocardite ou à risque infectieux augmenté.",
         "**Schéma adulte (HAS 2026)** : abcès parodontal : **amoxicilline 1 g × 3/j pendant 3 jours** ; maladie parodontale nécrosante : **métronidazole 500 mg × 3/j pendant 3 jours** (alternative : amoxicilline 1 g × 3/j) ; prolonger de 2 jours si les symptômes persistent ; réévaluation à 3 jours.",
-        "**Drapeaux rouges** : cellulite, trismus, dysphagie, fièvre → hospitalisation."
+        "**Drapeaux rouges** : cellulite, trismus, dysphagie, fièvre → hospitalisation (voir la fiche [Prise en charge des cellulites d'origine dentaire](#/chirurgie/cellulites))."
       ],
       etapes: [
         { cas: "Abcès parodontal et lésion endo-parodontale", titre: "Temps 1 – Diagnostic", details: ["Sondage, mobilité, suppuration ; **test de vitalité** et radiographie pour distinguer une origine parodontale, endodontique ou combinée", "Évaluation de l'état général (fièvre, adénopathies, trismus)"], materiel: ["sonde parodontale", "test de vitalité", "radiographie"] },
