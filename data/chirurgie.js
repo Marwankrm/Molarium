@@ -528,7 +528,7 @@ window.DISCIPLINES.push({
       materiel: [
         "Anesthésique local (**articaïne adrénalinée**), kit de chirurgie du service",
         "**Bétadine** pour le lavage de la collection",
-        "Radiographie **panoramique** ; **scanner cervico-facial injecté** en cas de doute ou de signe de gravité",
+        "Radiographie **panoramique** ; **scanner cervico-facial injecté** si signe de gravité, doute sur l'extension ou drainage au bloc (voir Déroulement)",
         "Thermomètre",
         "Matériel de **prélèvement bactériologique** (rare, plutôt en cas d'hospitalisation)",
         "En hospitalisation : **lame de Delbet** pour les lavages",
@@ -559,8 +559,26 @@ window.DISCIPLINES.push({
           { t: "**1. Faire le diagnostic** de cellulite et en chercher l'origine", sub: ["Dent causale, histoire de la douleur, extraction récente", "Origine cutanée ou ORL : adresser"] },
           { t: "**2. Rechercher les facteurs favorisants** à l'interrogatoire", sub: ["Absence d'hygiène bucco-dentaire", "Diabète (inactivation des polynucléaires neutrophiles)", "Sujet âgé, immunodépression, pathologie chronique non contrôlée, dénutrition, obésité, toxicomanie", "Médicaments : immunosuppresseurs, chimiothérapie, anti-inflammatoires, antibiothérapie absente ou inadaptée"] },
           { t: "**3. Examiner**", sub: ["Fièvre, état général", "Topographie de la tuméfaction (voir [l'annexe](#annexe-0)), fluctuation", "Ouverture buccale", "Déglutition, respiration, voix", "Plancher buccal, peau (érythème, crépitation, nécrose)"] },
-          { t: "**4. Classer le patient**", sub: ["Ai-je le temps ? Est-ce grave ? (signes de gravité)", "Forme : séreuse, collectée ou gangréneuse ; circonscrite ou diffuse"] },
-          { t: "**5. Imagerie**", sub: ["Panoramique : diagnostic de la dent causale (il ne montre pas les collections)", "Scanner cervico-facial injecté en cas de doute ou de signe de gravité (le CBCT ne sert pas)", "Vérifier la fonction rénale et le risque d'allergie avant le produit de contraste"] },
+          { t: "**4. Classer le patient**", sub: [
+            "Y a-t-il un signe de gravité (voir « Points de vigilance ») ? Si oui : cas 2, sans attendre",
+            "Sinon, la prise en charge ambulatoire est possible si le stade est séreux ou la collection de petite taille, et si le patient peut être revu à 48-72 h",
+            "Forme : séreuse, collectée ou gangréneuse ; circonscrite ou diffuse"
+          ] },
+          { t: "**5. Panoramique** (tous les patients)", sub: ["Il montre la dent causale, pas les collections"] },
+          { t: "**6. Scanner cervico-facial injecté** : à demander dans ces situations", sub: [
+            "Signe de gravité (dysphagie, dyspnée, dysphonie, trismus serré, induration du plancher buccal, atteinte péri-orbitaire, crépitation)",
+            "Doute sur l'extension de l'infection : cellulite diffuse, examen limité par un trismus, collection profonde non palpable",
+            "Avant un drainage au bloc opératoire (un panoramique ne suffit pas)",
+            "Hospitalisation : dès l'arrivée du patient",
+            "Pas de scanner pour une cellulite séreuse ou une petite collection sans signe de gravité : panoramique seul"
+          ] },
+          { t: "**7. Scanner : ce qu'il apporte et précautions**", sub: [
+            "Il cherche : infiltration des tissus, collection (taille, topographie), déviation ou rétrécissement des voies aérodigestives supérieures, emphysème, dent causale",
+            "Scanner thoracique en plus si l'infection s'étend au cou",
+            "Le CBCT ne remplace pas le scanner injecté (il sert aux structures osseuses)",
+            "Avant l'injection : fonction rénale et allergie au produit de contraste",
+            "Patient qui ne tolère pas le décubitus (dyspnée) : ne pas retarder la sécurisation des voies aériennes ; l'échographie est une alternative (revue 2024)"
+          ] },
           "**Décider** : ambulatoire (cas 1) ou hospitalisation (cas 2)"
         ], materiel: ["thermomètre", "radiographie panoramique"], validation: "l'orientation du patient" },
         { cas: "Cas 1 – Prise en charge ambulatoire", titre: "Temps 2 – Drainer la collection", details: [
