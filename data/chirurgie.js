@@ -1,9 +1,9 @@
 window.DISCIPLINES = window.DISCIPLINES || [];
 
-// Formes topographiques des cellulites : cours UE 2 « Cellulites cervico-faciales » (Dr Issad, 24/03/2026).
+// Formes topographiques des cellulites et dents causales.
 var CELL_TOPO = {
   titre: "Formes topographiques des cellulites et dents causales", court: "Formes topographiques", icone: "tooth",
-  intro: "Cours UE 2 (Dr Issad, 24/03/2026). Les numéros sont ceux des dents. **Au maxillaire**, il n'y a pas de cellulite palatine : on parle d'abcès palatin.",
+  intro: "Les numéros sont ceux des dents. **Au maxillaire**, il n'y a pas de cellulite palatine : on parle d'abcès palatin.",
   table: {
     cols: ["Forme", "Signes", "Dents causales"],
     rows: [
@@ -500,7 +500,7 @@ window.DISCIPLINES.push({
       niveau: "Étudiant encadré (évaluation, orientation) ; drainage et avulsion avec le senior",
       statut: "brouillon",
       annexes: [CELL_TOPO, CELL_ATB],
-      sourceType: "Cours UE 2 « Cellulites cervico-faciales » (Dr Issad, 24/03/2026) + HAS 2026 + revues de la littérature – à valider par le service",
+      sourceType: "HAS 2026 + revues de la littérature – à valider par le service",
       maj: "2026-12",
       indications: [
         "**Tuméfaction faciale ou cervicale inflammatoire** (douleur, chaleur, rougeur, induration) d'origine dentaire",
@@ -557,42 +557,38 @@ window.DISCIPLINES.push({
       etapes: [
         { cas: "Évaluation initiale (tous les patients)", titre: "Temps 1 – Diagnostic et tri", details: [
           { t: "**1. Faire le diagnostic** de cellulite et en chercher l'origine", sub: ["Dent causale, histoire de la douleur, extraction récente", "Origine cutanée ou ORL : adresser"] },
-          { t: "**2. Rechercher les facteurs favorisants** à l'interrogatoire", sub: ["Absence d'hygiène bucco-dentaire", "**Diabète** (inactivation des polynucléaires neutrophiles)", "Sujet âgé, immunodépression, pathologie chronique non contrôlée, dénutrition, obésité, toxicomanie", "Médicaments : immunosuppresseurs, chimiothérapie, **anti-inflammatoires**, antibiothérapie absente ou inadaptée"] },
-          { t: "**3. Examiner**", sub: ["Fièvre, état général", "Topographie de la tuméfaction (voir [l'annexe](#annexe-0)), **fluctuation**", "**Ouverture buccale**", "**Déglutition, respiration, voix**", "Plancher buccal, peau (érythème, crépitation, nécrose)"] },
-          { t: "**4. Classer le patient**", sub: ["**Ai-je le temps ? Est-ce grave ?** (signes de gravité)", "Forme : séreuse, collectée ou gangréneuse ; circonscrite ou diffuse"] },
-          { t: "**5. Imagerie**", sub: ["**Panoramique** : diagnostic de la dent causale (il ne montre pas les collections)", "**Scanner cervico-facial injecté** en cas de doute ou de signe de gravité (**le CBCT ne sert pas**)", "Vérifier la **fonction rénale** et le risque d'**allergie** avant le produit de contraste"] },
+          { t: "**2. Rechercher les facteurs favorisants** à l'interrogatoire", sub: ["Absence d'hygiène bucco-dentaire", "Diabète (inactivation des polynucléaires neutrophiles)", "Sujet âgé, immunodépression, pathologie chronique non contrôlée, dénutrition, obésité, toxicomanie", "Médicaments : immunosuppresseurs, chimiothérapie, anti-inflammatoires, antibiothérapie absente ou inadaptée"] },
+          { t: "**3. Examiner**", sub: ["Fièvre, état général", "Topographie de la tuméfaction (voir [l'annexe](#annexe-0)), fluctuation", "Ouverture buccale", "Déglutition, respiration, voix", "Plancher buccal, peau (érythème, crépitation, nécrose)"] },
+          { t: "**4. Classer le patient**", sub: ["Ai-je le temps ? Est-ce grave ? (signes de gravité)", "Forme : séreuse, collectée ou gangréneuse ; circonscrite ou diffuse"] },
+          { t: "**5. Imagerie**", sub: ["Panoramique : diagnostic de la dent causale (il ne montre pas les collections)", "Scanner cervico-facial injecté en cas de doute ou de signe de gravité (le CBCT ne sert pas)", "Vérifier la fonction rénale et le risque d'allergie avant le produit de contraste"] },
           "**Décider** : ambulatoire (cas 1) ou hospitalisation (cas 2)"
         ], materiel: ["thermomètre", "radiographie panoramique"], validation: "l'orientation du patient" },
-        { cas: "Cas 1 – Prise en charge ambulatoire", titre: "Temps 2 – Drainer et traiter la cause", details: [
-          { t: "**Collection : drainage chirurgical**", sub: ["Il lave et élimine le pus, **lève l'anaérobiose** et diminue le risque de diffusion", "**Anesthésie** tronculaire et para-apicale à l'articaïne adrénalinée", "**Lavage à la bétadine**, **jamais à la chlorhexidine** (inactivée par le sang)", "Attention aux **obstacles anatomiques**"] },
-          { t: "**Drainage vestibulaire** (le plus utilisé)", sub: ["**Condition : garder la dent**", "**Incision au contact osseux**, en direction de la collection", "**Site non suturé**"] },
-          { t: "**Drainage sulculaire**", sub: ["**Condition : avulsion immédiate** de la dent", "Collection linguale"] },
-          { t: "**Drainage cutané**", sub: ["Collection préfistulisée, jugale basse ou sous-mandibulaire"] },
-          "**Drainage par le canal : à ne pas faire** (on ne draine pas une collection de cellulite par un canal)",
-          { t: "**Dent causale** : avis spécialisé pour éviter la chronicisation et la récidive", sub: [
-            "**Dent non conservable** : **avulsion et curetage**, de préférence **immédiats** (ou différés)",
-            "**Dent conservable** (patient jeune, 6 conservable) : dent en sous-occlusion, parage canalaire puis traitement endodontique à distance"
+        { cas: "Cas 1 – Prise en charge ambulatoire", titre: "Temps 2 – Drainer la collection", details: [
+          { t: "**Principe**", sub: ["Le drainage lave et élimine le pus, lève l'anaérobiose et diminue le risque de diffusion"] },
+          { t: "**Anesthésie**", sub: ["Tronculaire et para-apicale à l'articaïne adrénalinée"] },
+          { t: "**Lavage**", sub: ["À la bétadine", "Jamais à la chlorhexidine (inactivée par le sang)"] },
+          { t: "**Voie d'abord** selon la situation", sub: [
+            "**Vestibulaire** (la plus utilisée) : si la dent est gardée ; incision au contact osseux, en direction de la collection ; site non suturé",
+            "**Sulculaire** : si la dent est avulsée immédiatement ; collection linguale",
+            "**Cutanée** : collection préfistulisée, jugale basse ou sous-mandibulaire"
           ] },
-          { t: "**Exemple d'avulsion avec drainage** (46, 47 et 48)", sub: [
-            "Anesthésie tronculaire et para-apicale à l'articaïne adrénalinée",
-            "Incision sulculaire et papillaire",
-            "Décollement sous-périosté vestibulaire",
-            "Drainage de la collection purulente",
-            "Avulsion",
-            "Curetage et lavage alvéolaire à la bétadine, puis rinçage",
-            "**Fermeture non étanche**, compression"
-          ] }
+          { t: "**À éviter**", sub: ["Drainer par le canal (on ne draine pas une cellulite par un canal)", "Les obstacles anatomiques lors de l'incision"] }
         ], materiel: ["anesthésique (articaïne adrénalinée)", "kit de chirurgie", "bétadine"], validation: "le drainage" },
-        { cas: "Cas 1 – Prise en charge ambulatoire", titre: "Temps 3 – Prescription", details: [
+        { cas: "Cas 1 – Prise en charge ambulatoire", titre: "Temps 3 – Traiter la dent causale", details: [
+          "Avis spécialisé pour éviter la chronicisation et la récidive",
+          { t: "**Dent non conservable**", sub: ["Avulsion et curetage, de préférence immédiats (ou différés)"] },
+          { t: "**Dent conservable** (patient jeune, 6 conservable)", sub: ["Dent mise en sous-occlusion", "Parage canalaire, puis traitement endodontique à distance"] }
+        ], validation: "la décision sur la dent causale" },
+        { cas: "Cas 1 – Prise en charge ambulatoire", titre: "Temps 4 – Prescription", details: [
           { t: "**Antibiothérapie probabiliste en urgence** (HAS 2026)", sub: [
-            "Adulte : **amoxicilline 1 g × 3/j pendant 3 jours**, prolongé de 2 jours si les symptômes persistent",
+            "Adulte : amoxicilline 1 g × 3/j pendant 3 jours, prolongé de 2 jours si les symptômes persistent",
             "Allergie, enfant, 2e intention : voir [l'annexe](#annexe-1)"
           ] },
           "**Antalgiques** adaptés à l'EVA : paracétamol, tramadol",
           "**AINS proscrits** ; corticoïdes seulement en cas d'œdème cervical important avec risque pour les voies aériennes",
           "**Bain de bouche à la chlorhexidine** pendant 7 jours"
         ], materiel: ["ordonnance"] },
-        { cas: "Cas 1 – Prise en charge ambulatoire", titre: "Temps 4 – Contrôle", details: [
+        { cas: "Cas 1 – Prise en charge ambulatoire", titre: "Temps 5 – Contrôle", details: [
           "**Contrôle à 48-72 h** : fièvre, tuméfaction, ouverture buccale, efficacité de l'antibiothérapie",
           "**Absence d'amélioration** ou aggravation : orientation hospitalière",
           "Planifier la suite du **traitement de la dent causale** si elle n'a pas été traitée"
@@ -605,12 +601,12 @@ window.DISCIPLINES.push({
         { cas: "Cas 2 – Hospitalisation ou réanimation", titre: "Temps 2 – Prise en charge hospitalière", details: [
           { t: "**Cellulite diffuse : réanimation**", sub: [
             "Traitement symptomatique : voies veineuses, douleur, déshydratation",
-            "**Scope** : constantes en temps réel",
-            "**Antibiothérapie intraveineuse** (aminosides ou C3G) de 2 à 3 semaines, à adapter ; relais per os dès que l'état clinique le permet (HAS 2026, grade AE)",
-            "**Prélèvement microbiologique** avec antibiogramme conseillé (HAS 2026, grade AE)",
-            "**Intubation ou trachéotomie** (rare)",
-            "**Drainages chirurgicaux étagés**, dans plusieurs loges cervico-faciales",
-            "**Avulsion de la dent causale**"
+            "Scope : constantes en temps réel",
+            "Antibiothérapie intraveineuse (aminosides ou C3G) de 2 à 3 semaines, à adapter ; relais per os dès que l'état clinique le permet (HAS 2026, grade AE)",
+            "Prélèvement microbiologique avec antibiogramme conseillé (HAS 2026, grade AE)",
+            "Intubation ou trachéotomie (rare)",
+            "Drainages chirurgicaux étagés, dans plusieurs loges cervico-faciales",
+            "Avulsion de la dent causale"
           ] },
           "**Scanner cervico-facial injecté**, scanner thoracique en cas d'extension cervicale",
           "En hospitalisation : **lame de Delbet** pour les lavages"
@@ -646,12 +642,11 @@ window.DISCIPLINES.push({
         "Ne pas **demander l'avis du senior** devant un terrain à risque (diabète, immunodépression, toxicomanie)"
       ],
       references: [
-        "Cours UE 2 « Les cellulites cervico-faciales », Dr Issad, 24/03/2026 (cours des étudiants, fourni par l'étudiant) : classification, topographie, signes de gravité, drainage, traitement étiologique, complications",
         "[HAS – Prescription des antibiotiques en pratique bucco-dentaire (2026) – tableaux 2, 13 et 14 ; prise en charge hospitalière (5.3)](https://has-sante.fr/jcms/p_3525810/fr/prescription-des-antibiotiques-en-pratique-bucco-dentaire)",
         "[Cellulite cervico-faciale à point de départ dentaire. La Revue du Praticien 2024;38(1092):511-4](https://www.larevuedupraticien.fr/article/cellulite-cervico-faciale-point-de-depart-dentaire) – réservé aux abonnés, seul l'extrait gratuit a été lu",
         "[Neal TW, Schlieve T. Complications of severe odontogenic infections: a review. Biology 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9775288/)",
         "[Complications of odontogenic infections (revue). Eurasian J Med 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11075025/)",
-        "**Antibiotiques : seule la HAS 2026 est retenue** (3 jours, prolongés de 2 jours). Le cours et la Revue du Praticien citent un schéma de 7 jours (ancienne recommandation de l'Afssaps de 2011), non retenu."
+        "**Antibiotiques : seule la HAS 2026 est retenue** (3 jours, prolongés de 2 jours). La Revue du Praticien cite un schéma de 7 jours (ancienne recommandation de l'Afssaps de 2011), non retenu."
       ]
     }
   ]
