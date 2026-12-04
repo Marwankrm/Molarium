@@ -131,7 +131,7 @@ main{padding:0}
 .hero-meta span{font:500 .66rem/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.62)}
 .hero-meta a:hover b{color:#7fe0ec}
 .molar{margin:0;min-width:0;text-align:center}
-.molar-svg{display:block;width:100%;max-width:540px;margin:0 auto;height:auto;overflow:visible}
+.molar-svg{display:block;width:100%;max-width:620px;margin:0 auto;height:auto;overflow:visible}
 .m-base{fill:rgba(255,255,255,.07);stroke:#bfeaf0;stroke-width:2.4}
 .m-enamel-line{fill:none;stroke:#bfeaf0;stroke-width:1.6;opacity:.8}
 .m-pulp-line{fill:rgba(127,224,236,.25);stroke:#7fe0ec;stroke-width:1.8}
@@ -396,7 +396,7 @@ main{padding:0}
 @media (max-width:1100px){
   .mainnav>a,.nav-item>button{padding:0 11px;font-size:.9rem}
   .hero-in{grid-template-columns:1fr;gap:30px}
-  .molar-svg{max-width:460px}
+  .molar-svg{max-width:540px}
   .mega-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:1000px){

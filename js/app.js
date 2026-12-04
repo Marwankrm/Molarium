@@ -300,7 +300,7 @@
     if (A) {
       var svgNode = rawSvg(A.molar(counts));
       var touchUI = window.matchMedia('(hover: none)').matches;
-      if (touchUI) svgNode.setAttribute('viewBox', '48 40 364 352');
+      if (touchUI && window.innerWidth <= 760) svgNode.setAttribute('viewBox', '48 40 364 352');
       var cap = el('figcaption', { class: 'molar-cap' }, [el('span', { class: 'mc-k', text: 'Molaire interactive' }), el('a', { class: 'mc-t', href: '#/', text: touchUI ? 'Maintiens le doigt sur une zone de la dent' : 'Touchez ou survolez une zone' }), el('span', { class: 'mc-d' })]);
       var capK = cap.firstChild, capT = cap.childNodes[1], capD = cap.lastChild, defaultT = capT.textContent, activeId = null, held = false;
       function setOn(z, id, d) {

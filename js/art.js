@@ -61,17 +61,17 @@
         '<text class="m-sub" x="' + (anchor === 'end' ? lx - 10 : lx + 10) + '" y="' + (ly + 18) + '" text-anchor="' + (anchor || 'start') + '">' + (labels[id] || '') + '</text>' +
         '</g>';
     }
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 0 480 430" class="molar-svg" role="group" aria-label="Molaire interactive : survolez une zone pour ouvrir la discipline correspondante">' +
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 0 584 430" class="molar-svg" role="group" aria-label="Molaire interactive : survolez une zone pour ouvrir la discipline correspondante">' +
       '<defs><clipPath id="mc-root"><rect x="0" y="228" width="380" height="150"/></clipPath><clipPath id="mc-enamel"><rect x="0" y="0" width="380" height="110"/></clipPath><clipPath id="mc-crown"><rect x="0" y="0" width="380" height="178"/></clipPath></defs>' +
       '<g transform="translate(40 22)">' +
       '<path class="m-base" d="' + T + '"/>' +
       '<path class="m-enamel-line" d="M118 120C118 74 152 56 190 70C228 56 262 74 262 120"/>' +
       '<path class="m-pulp-line" d="' + PULP + '"/><path class="m-canal-line" d="' + CANAL + '"/><path class="m-gum-line" d="' + GUML + '"/><path class="m-gum-line" d="' + GUMR + '"/>' +
       zone('prothese-fixee', 'Prothèse fixée', '<path d="' + T + '" clip-path="url(#mc-crown)"/>', [112, 128], [-6, 74], 'end') +
-      zone('dre', 'Restauratrice', '<path d="' + T + '" clip-path="url(#mc-enamel)"/>', [250, 78], [330, 38]) +
-      zone('endodontie', 'Endodontie', '<path d="' + PULP + '"/><path d="' + CANAL + '" fill="none"/>', [226, 138], [344, 132]) +
+      zone('dre', 'Restauratrice', '<path d="' + T + '" clip-path="url(#mc-enamel)"/>', [250, 78], [306, 38]) +
+      zone('endodontie', 'Endodontie', '<path d="' + PULP + '"/><path d="' + CANAL + '" fill="none"/>', [226, 138], [316, 132]) +
       zone('parodontologie', 'Parodontologie', '<path d="' + GUML + '"/><path d="' + GUMR + '"/>', [58, 206], [-6, 232], 'end') +
-      zone('chirurgie', 'Chirurgie orale', '<path d="' + T + '" clip-path="url(#mc-root)"/>', [236, 292], [330, 326]) +
+      zone('chirurgie', 'Chirurgie orale', '<path d="' + T + '" clip-path="url(#mc-root)"/>', [236, 292], [306, 326]) +
       '</g></svg>';
   };
 })();
