@@ -640,19 +640,26 @@
 
     function go(i) {
       if (i < 0 || i >= E.length) return;
-      cur = i; wrap.classList.remove('side-open'); build(); main.scrollTop = 0;
+      var dir = i > cur ? 'next' : 'prev';
+      cur = i; wrap.classList.remove('side-open'); build(dir); main.scrollTop = 0;
     }
 
+    function replay(node, cls) { if (!node) return; node.classList.remove(cls); void node.offsetWidth; node.classList.add(cls); }
     function toggleAct(j) {
-      var k = cur + '.' + j;
+      var k = cur + '.' + j, was = !!done[cur];
       if (acts[k]) delete acts[k]; else acts[k] = true;
       if (nAct(cur) && nChecked(cur) === nAct(cur)) done[cur] = true; else delete done[cur];
       try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) {}
       persist(); paint();
+      if (acts[k]) replay(rows[j], 'pop');
+      if (!was && done[cur]) { replay(doneBox, 'show'); replay(nextB, 'ping'); }
     }
     function toggleStep() {
+      var was = !!done[cur];
       if (done[cur]) delete done[cur]; else done[cur] = true;
       persist(); paint();
+      if (done[cur]) replay(stepBtn, 'pop');
+      if (!was && done[cur]) { replay(doneBox, 'show'); replay(nextB, 'ping'); }
     }
 
     function paint() {
@@ -697,7 +704,7 @@
       } }));
     }
 
-    function build() {
+    function build(dir) {
       var s = E[cur], lab = stepLabel(s.titre, cur);
       main.textContent = ''; rows = []; doneBox = null; stepBtn = null; countLbl = null;
       var inner = el('div', { class: 'soin-in' });
@@ -732,6 +739,7 @@
       if (s.astuce) inner.appendChild(el('div', { class: 'soin-tip' }, [icon('bulb', 22, '2'), el('span', null, [el('strong', { text: 'À retenir : ' }), rich(s.astuce)])]));
       doneBox = el('div', { class: 'soin-donebox', hidden: true }, [icon('check', 26, '3'), el('span', { text: cur >= E.length - 1 ? 'Dernière étape terminée' : 'Étape terminée' })]);
       inner.appendChild(doneBox);
+      if (dir) inner.classList.add('enter-' + dir);
       main.appendChild(inner);
       prevB.textContent = ''; prevB.appendChild(arrow('l')); prevB.appendChild(el('span', { text: 'Précédent' }));
       nextB.textContent = ''; nextB.appendChild(el('span', { text: cur >= E.length - 1 ? 'Terminer' : 'Étape suivante' })); if (cur < E.length - 1) nextB.appendChild(arrow('r'));

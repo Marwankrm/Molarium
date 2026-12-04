@@ -645,3 +645,33 @@ button.inst:hover,button.inst:focus-visible{background:var(--brand-soft);color:v
 }
 @media (prefers-reduced-motion:reduce){.soin *{transition:none!important}}
 @media print{.soin{display:none!important}}
+
+
+/* ===== Petites animations de l'interface (désactivées si « réduire les animations ») ===== */
+@keyframes soin-open{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes soin-next{from{opacity:0;transform:translateX(38px)}to{opacity:1;transform:none}}
+@keyframes soin-prev{from{opacity:0;transform:translateX(-38px)}to{opacity:1;transform:none}}
+@keyframes soin-pop{0%{transform:scale(1)}35%{transform:scale(1.025)}100%{transform:scale(1)}}
+@keyframes soin-box{0%{transform:scale(.55) rotate(-12deg)}55%{transform:scale(1.22) rotate(3deg)}100%{transform:none}}
+@keyframes soin-check{from{stroke-dashoffset:26}to{stroke-dashoffset:0}}
+@keyframes soin-banner{0%{opacity:0;transform:translateY(14px) scale(.96)}60%{opacity:1;transform:translateY(-2px) scale(1.01)}100%{transform:none}}
+@keyframes soin-ping{0%{box-shadow:0 0 0 0 rgba(14,124,138,.5)}100%{box-shadow:0 0 0 18px rgba(14,124,138,0)}}
+@keyframes soin-slot{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@keyframes acc-in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes soin-sheet-in{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+  .soin{animation:soin-open .3s cubic-bezier(.2,.8,.2,1)}
+  .soin-in.enter-next{animation:soin-next .26s cubic-bezier(.2,.8,.2,1)}
+  .soin-in.enter-prev{animation:soin-prev .26s cubic-bezier(.2,.8,.2,1)}
+  .soin-act.pop{animation:soin-pop .32s ease}
+  .soin-act.pop .box{animation:soin-box .38s cubic-bezier(.3,1.5,.5,1)}
+  .soin-act.pop .box svg path{stroke-dasharray:26;animation:soin-check .28s .06s ease-out both}
+  .soin-donebox.show{animation:soin-banner .42s cubic-bezier(.2,.9,.3,1.2)}
+  .soin-btn.ping{animation:soin-ping .7s ease-out}
+  .soin-btn{transition:background .25s,color .25s,border-color .25s,transform .12s}
+  .soin-btn:not(:disabled):active,.soin-act:active{transform:scale(.985)}
+  .soin.side-open .soin-steps li{animation:soin-slot .3s both}
+  .soin.side-open .soin-steps li:nth-child(2){animation-delay:.03s}.soin.side-open .soin-steps li:nth-child(3){animation-delay:.06s}.soin.side-open .soin-steps li:nth-child(4){animation-delay:.09s}.soin.side-open .soin-steps li:nth-child(5){animation-delay:.12s}.soin.side-open .soin-steps li:nth-child(6){animation-delay:.15s}.soin.side-open .soin-steps li:nth-child(n+7){animation-delay:.18s}
+  .soin-sheet-in{animation:soin-sheet-in .26s cubic-bezier(.2,.8,.2,1)}
+  details.acc[open]>.acc-body{animation:acc-in .24s ease-out}
+}
