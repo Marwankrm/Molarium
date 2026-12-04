@@ -431,6 +431,7 @@
     setTitle(p.titre); setDisc(d); refreshChrome(d.id, p.id); pushRecent(p._key);
     var storeKey = 'proto:' + d.id + ':' + p.id;
     var done = load(storeKey, {});
+    var actsKey = 'acts:' + d.id + ':' + p.id;
     var narrow = isNarrow();
     var frag = document.createDocumentFragment();
 
@@ -453,7 +454,10 @@
       actions.push(wakeBtn);
     }
     if ((p.materiel && p.materiel.length) || (p.etapes || []).some(function (x) { return x.materiel && x.materiel.length; })) {
-      actions.unshift(el('button', { class: 'btn primary', type: 'button', onclick: function () { openPrep(d, p); } }, [icon('box', 18), el('span', { text: 'Préparer la séance (matériel)' })]));
+      actions.unshift(el('button', { class: 'btn', type: 'button', onclick: function () { openPrep(d, p); } }, [icon('box', 18), el('span', { text: 'Préparer la séance (matériel)' })]));
+    }
+    if (p.etapes && p.etapes.length) {
+      actions.unshift(el('button', { class: 'btn primary', type: 'button', onclick: function () { var b = document.querySelector('.soin-launch'); if (b) b.click(); } }, [icon('play', 18), el('span', { text: 'Mode soin' })]));
     }
     actions.push(el('button', { class: 'btn', type: 'button', onclick: function () { window.print(); } }, [icon('print', 18), el('span', { text: 'Imprimer / PDF' })]));
     actions.push(el('button', { class: 'btn', type: 'button', onclick: function () {
@@ -512,15 +516,27 @@
         bar.style.transform = 'scaleX(' + (n / p.etapes.length) + ')'; label.textContent = n + ' / ' + p.etapes.length + ' faites';
         prog.setAttribute('aria-valuenow', String(n));
       };
+      var syncActs = function (i, val) {
+        var a = load(actsKey, {}), n = (p.etapes[i].details || []).length;
+        for (var j = 0; j < n; j++) { if (val) a[i + '.' + j] = true; else delete a[i + '.' + j]; }
+        save(actsKey, a);
+      };
+      var syncFromStore = function () {
+        done = load(storeKey, {});
+        Array.prototype.forEach.call(steps.querySelectorAll('.step'), function (li, i) {
+          li.classList.toggle('done', !!done[i]); li.querySelector('.step-n').setAttribute('aria-pressed', done[i] ? 'true' : 'false');
+        });
+        update();
+      };
       var reset = el('button', { class: 'reset', type: 'button', text: 'Réinitialiser le suivi', onclick: function () {
-        done = {}; save2(); Array.prototype.forEach.call(steps.children, function (li) { li.classList.remove('done'); li.querySelector('.step-n').setAttribute('aria-pressed', 'false'); }); update();
+        done = {}; save2(); save(actsKey, {}); syncFromStore();
       } });
       p.etapes.forEach(function (s, i) {
         var lab = stepLabel(s.titre, i);
         if (s.cas && (i === 0 || p.etapes[i - 1].cas !== s.cas)) steps.appendChild(el('li', { class: 'step-cas' }, [el('h3', { text: s.cas })]));
         var li = el('li', { class: 'step' + (done[i] ? ' done' : ''), id: 'step-' + i });
         var n = el('button', { class: 'step-n', type: 'button', 'data-n': lab.n, 'aria-pressed': done[i] ? 'true' : 'false', 'aria-label': 'Marquer l\'étape ' + lab.n + ' comme faite', onclick: function () {
-          done[i] = !done[i]; li.classList.toggle('done', !!done[i]); n.setAttribute('aria-pressed', done[i] ? 'true' : 'false'); save2(); update(); if (done[i] && window.UIFX) window.UIFX.done(li, n);
+          done[i] = !done[i]; li.classList.toggle('done', !!done[i]); n.setAttribute('aria-pressed', done[i] ? 'true' : 'false'); save2(); syncActs(i, !!done[i]); update(); if (done[i] && window.UIFX) window.UIFX.done(li, n);
         } });
         var head = el('div', { class: 'step-head' }, [lab.kind ? el('span', { class: 'eyebrow', text: lab.kind + ' ' + lab.n }) : null, el('h3', { text: lab.title }), lab.note ? el('p', { class: 'step-note', text: lab.note.charAt(0).toUpperCase() + lab.note.slice(1) }) : null]);
         var body = el('div', { class: 'step-body' }, [head]);
@@ -534,7 +550,8 @@
         li.appendChild(n); li.appendChild(body); steps.appendChild(li);
       });
       update();
-      add('s-etapes', 'Déroulement', acc('s-etapes', 'Déroulement', el('div', null, [el('div', { class: 'progress-wrap' }, [prog]), steps, reset]), { open: false, count: p.etapes.length, icon: 'steps', cls: 'main-acc' }));
+      var soinB = el('button', { class: 'btn primary soin-launch', type: 'button', onclick: function () { openSoin(d, p, { onClose: syncFromStore }); } }, [icon('play', 18), el('span', { text: 'Lancer le mode soin' })]);
+      add('s-etapes', 'Déroulement', acc('s-etapes', 'Déroulement', el('div', null, [el('div', { class: 'progress-wrap' }, [prog]), el('div', { class: 'soin-launch-row' }, [soinB]), steps, reset]), { open: false, count: p.etapes.length, icon: 'steps', cls: 'main-acc' }));
     }
     (p.annexes || []).forEach(function (x, i) {
       add('s-annexe-' + i, x.court || x.titre, acc('s-annexe-' + i, x.titre, annexeBody(x), { open: false, icon: x.icone || 'book', cls: 'sec-blue' }));
@@ -595,6 +612,196 @@
 
 
   // --- liste de matériel (« Préparer la séance ») ---
+  // ---------- mode soin : plein écran, une étape à la fois, une case par action ----------
+  function openSoin(d, p, o) {
+    o = o || {};
+    var storeKey = 'proto:' + d.id + ':' + p.id, actsKey = 'acts:' + d.id + ':' + p.id;
+    var done = load(storeKey, {}), acts = load(actsKey, {});
+    var E = p.etapes || [];
+    var opener = document.activeElement, closed = false, wake = null;
+    function nAct(i) { return (E[i].details || []).length; }
+    function nChecked(i) { var c = 0; for (var j = 0; j < nAct(i); j++) if (acts[i + '.' + j]) c++; return c; }
+    function isDone(i) { return !!done[i]; }
+    function persist() { save(storeKey, done); save(actsKey, acts); }
+    function nDone() { var c = 0; for (var i = 0; i < E.length; i++) if (isDone(i)) c++; return c; }
+    var cur = 0;
+    if (o.start != null) cur = o.start; else { for (var s0 = 0; s0 < E.length; s0++) if (!isDone(s0)) { cur = s0; break; } }
+
+    var wrap = el('div', { class: 'soin', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Mode soin' });
+    var scrim = el('div', { class: 'soin-scrim', onclick: function () { wrap.classList.remove('side-open'); } });
+    var side = el('aside', { class: 'soin-side', 'aria-label': 'Liste des étapes' });
+    var main = el('main', { class: 'soin-main' });
+    var progLbl = el('span'), progBar = el('i');
+    var prevB = el('button', { class: 'soin-btn', type: 'button', onclick: function () { go(cur - 1); } });
+    var nextB = el('button', { class: 'soin-btn primary', type: 'button', onclick: function () { if (cur >= E.length - 1) close(); else go(cur + 1); } });
+    var rows = [], sideItems = [], doneBox = null, stepBtn = null, countLbl = null;
+
+    function arrow(dir) { return el('span', { class: 'soin-arr ' + dir }, [icon('chev', 22, '2.6')]); }
+
+    function go(i) {
+      if (i < 0 || i >= E.length) return;
+      cur = i; wrap.classList.remove('side-open'); build(); main.scrollTop = 0;
+    }
+
+    function toggleAct(j) {
+      var k = cur + '.' + j;
+      if (acts[k]) delete acts[k]; else acts[k] = true;
+      if (nAct(cur) && nChecked(cur) === nAct(cur)) done[cur] = true; else delete done[cur];
+      try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) {}
+      persist(); paint();
+    }
+    function toggleStep() {
+      if (done[cur]) delete done[cur]; else done[cur] = true;
+      persist(); paint();
+    }
+
+    function paint() {
+      var total = E.length, n = nDone();
+      progLbl.textContent = 'Étape ' + (cur + 1) + ' sur ' + total + ' · ' + n + ' terminée' + (n > 1 ? 's' : '');
+      progBar.style.transform = 'scaleX(' + (total ? n / total : 0) + ')';
+      rows.forEach(function (r, j) {
+        var on = !!acts[cur + '.' + j];
+        r.classList.toggle('on', on); r.setAttribute('aria-checked', on ? 'true' : 'false');
+      });
+      if (countLbl) countLbl.textContent = nChecked(cur) + ' / ' + nAct(cur);
+      if (doneBox) doneBox.hidden = !isDone(cur);
+      if (stepBtn) { stepBtn.classList.toggle('on', isDone(cur)); stepBtn.setAttribute('aria-checked', isDone(cur) ? 'true' : 'false'); }
+      sideItems.forEach(function (it, i) {
+        it.b.classList.toggle('cur', i === cur); it.b.classList.toggle('done', isDone(i));
+        it.c.textContent = nAct(i) ? nChecked(i) + '/' + nAct(i) : (isDone(i) ? 'fait' : '');
+        if (i === cur) it.b.setAttribute('aria-current', 'step'); else it.b.removeAttribute('aria-current');
+      });
+      prevB.disabled = cur === 0;
+      nextB.classList.toggle('ready', isDone(cur));
+    }
+
+    function buildSide() {
+      side.textContent = ''; sideItems = [];
+      side.appendChild(el('div', { class: 'soin-side-head' }, [el('h2', { text: 'Étapes' }), el('button', { class: 'soin-x', type: 'button', 'aria-label': 'Fermer la liste', onclick: function () { wrap.classList.remove('side-open'); } }, [icon('close', 20)])]));
+      var list = el('ol', { class: 'soin-steps' });
+      E.forEach(function (s, i) {
+        var lab = stepLabel(s.titre, i);
+        if (s.cas && (i === 0 || E[i - 1].cas !== s.cas)) list.appendChild(el('li', { class: 'soin-cas', text: s.cas }));
+        var c = el('span', { class: 'cnt' });
+        var b = el('button', { type: 'button', onclick: function () { go(i); } }, [
+          el('span', { class: 'dot' }, [icon('check', 14, '3')]),
+          el('span', { class: 'ttl' }, [lab.kind ? el('small', { text: lab.kind + ' ' + lab.n }) : null, document.createTextNode(lab.title)]),
+          c
+        ]);
+        list.appendChild(el('li', null, [b])); sideItems.push({ b: b, c: c });
+      });
+      side.appendChild(list);
+      side.appendChild(el('button', { class: 'soin-reset', type: 'button', text: 'Remettre à zéro', onclick: function () {
+        if (!window.confirm('Remettre toutes les cases de cette fiche à zéro ?')) return;
+        done = {}; acts = {}; persist(); go(0); paint();
+      } }));
+    }
+
+    function build() {
+      var s = E[cur], lab = stepLabel(s.titre, cur);
+      main.textContent = ''; rows = []; doneBox = null; stepBtn = null; countLbl = null;
+      var inner = el('div', { class: 'soin-in' });
+      if (s.cas) inner.appendChild(el('p', { class: 'soin-casline', text: s.cas }));
+      inner.appendChild(el('p', { class: 'soin-eyebrow', text: lab.kind ? lab.kind + ' ' + lab.n : 'Étape ' + lab.n }));
+      inner.appendChild(el('h2', { class: 'soin-h', text: lab.title }));
+      if (lab.note) inner.appendChild(el('p', { class: 'soin-note', text: lab.note.charAt(0).toUpperCase() + lab.note.slice(1) }));
+      if (nAct(cur)) {
+        countLbl = el('span', { class: 'soin-count' });
+        inner.appendChild(el('div', { class: 'soin-countrow' }, [el('span', { text: 'Actions' }), countLbl]));
+        var list = el('ul', { class: 'soin-acts' });
+        (s.details || []).forEach(function (t, j) {
+          var obj = t && typeof t === 'object', txt = obj ? t.t : t;
+          var txtBox = el('div', { class: 'txt' }, [el('div', { class: 'main' }, [rich(txt)])]);
+          if (obj && t.sub && t.sub.length) txtBox.appendChild(ul(t.sub));
+          var row = el('div', { class: 'soin-act', role: 'checkbox', tabindex: '0', 'aria-checked': 'false' }, [el('span', { class: 'box' }, [icon('check', 22, '3.2')]), txtBox]);
+          row.addEventListener('click', function (e) { if (e.target.closest('a')) return; toggleAct(j); });
+          row.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggleAct(j); } });
+          rows.push(row); list.appendChild(el('li', null, [row]));
+        });
+        inner.appendChild(list);
+      } else {
+        stepBtn = el('button', { class: 'soin-act soin-single', type: 'button', role: 'checkbox', 'aria-checked': 'false', onclick: toggleStep }, [el('span', { class: 'box' }, [icon('check', 22, '3.2')]), el('div', { class: 'txt' }, [el('div', { class: 'main' }, [document.createTextNode('Étape faite')])])]);
+        inner.appendChild(stepBtn);
+      }
+      if (s.materiel && s.materiel.length) {
+        var m = el('div', { class: 'soin-mat' }, [el('span', { class: 'lbl' }, [icon('box', 18, '2'), document.createTextNode('Matériel')])]);
+        s.materiel.forEach(function (x) { m.appendChild(el('span', { class: 'm' }, [rich(x)])); });
+        inner.appendChild(m);
+      }
+      if (s.validation) inner.appendChild(el('div', { class: 'soin-valid' }, [icon('check', 22, '2.6'), el('span', null, [el('strong', { text: 'À faire valider par l\'encadrant' }), document.createTextNode(typeof s.validation === 'string' ? ' : ' + s.validation : '')])]));
+      if (s.astuce) inner.appendChild(el('div', { class: 'soin-tip' }, [icon('bulb', 22, '2'), el('span', null, [el('strong', { text: 'À retenir : ' }), rich(s.astuce)])]));
+      doneBox = el('div', { class: 'soin-donebox', hidden: true }, [icon('check', 26, '3'), el('span', { text: cur >= E.length - 1 ? 'Dernière étape terminée' : 'Étape terminée' })]);
+      inner.appendChild(doneBox);
+      main.appendChild(inner);
+      prevB.textContent = ''; prevB.appendChild(arrow('l')); prevB.appendChild(el('span', { text: 'Précédent' }));
+      nextB.textContent = ''; nextB.appendChild(el('span', { text: cur >= E.length - 1 ? 'Terminer' : 'Étape suivante' })); if (cur < E.length - 1) nextB.appendChild(arrow('r'));
+      paint();
+    }
+
+    function openAnnexe(idx) {
+      var x = (p.annexes || [])[idx]; if (!x) return;
+      var sh = el('div', { class: 'soin-sheet', role: 'dialog', 'aria-modal': 'true', 'aria-label': x.titre }, [
+        el('div', { class: 'soin-sheet-in' }, [
+          el('div', { class: 'soin-sheet-head' }, [el('h2', { text: x.titre }), el('button', { class: 'soin-x', type: 'button', 'aria-label': 'Fermer', onclick: function () { sh.remove(); } }, [icon('close', 22)])]),
+          el('div', { class: 'soin-sheet-body' }, [annexeBody(x)])
+        ])
+      ]);
+      sh.addEventListener('click', function (e) { if (e.target === sh) sh.remove(); });
+      wrap.appendChild(sh);
+    }
+    wrap.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#annexe-"]'); if (!a) return;
+      e.preventDefault(); e.stopPropagation(); openAnnexe(parseInt(a.getAttribute('href').slice(8), 10));
+    });
+
+    function lock() {
+      if (!navigator.wakeLock || closed) return;
+      navigator.wakeLock.request('screen').then(function (l) { wake = l; l.addEventListener('release', function () { wake = null; }); }, function () {});
+    }
+    function onVis() { if (document.visibilityState === 'visible' && !wake) lock(); }
+    function onKey(e) {
+      var tag = document.activeElement && document.activeElement.tagName;
+      if (e.key === 'Escape') {
+        var sh = wrap.querySelector('.soin-sheet');
+        if (sh) sh.remove(); else if (wrap.classList.contains('side-open')) wrap.classList.remove('side-open'); else close();
+        return;
+      }
+      if (/INPUT|TEXTAREA/.test(tag)) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); if (cur < E.length - 1) go(cur + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+    }
+    function onPop() { close(true); }
+    function onHash() { close(true); }
+    function close(fromNav) {
+      if (closed) return; closed = true;
+      document.removeEventListener('keydown', onKey); document.removeEventListener('visibilitychange', onVis);
+      window.removeEventListener('popstate', onPop); window.removeEventListener('hashchange', onHash);
+      if (wake) { try { wake.release(); } catch (e) {} wake = null; }
+      wrap.remove(); document.body.classList.remove('no-scroll');
+      if (!fromNav) { try { if (history.state && history.state.soin) history.back(); } catch (e) {} }
+      if (o.onClose) o.onClose();
+      if (opener && opener.focus) try { opener.focus(); } catch (e) {}
+    }
+
+    var topbar = el('header', { class: 'soin-top' }, [
+      el('button', { class: 'soin-quit', type: 'button', onclick: function () { close(); } }, [icon('close', 20, '2.4'), el('span', { text: 'Quitter' })]),
+      el('div', { class: 'soin-title' }, [el('small', { text: 'Mode soin' }), el('strong', { text: p.titre })]),
+      el('button', { class: 'soin-listbtn', type: 'button', onclick: function () { wrap.classList.add('side-open'); } }, [icon('list', 20, '2'), el('span', { text: 'Étapes' })])
+    ]);
+    var prog = el('div', { class: 'soin-prog' }, [progLbl, el('div', { class: 'bar' }, [progBar])]);
+    var nav = el('footer', { class: 'soin-nav' }, [prevB, nextB]);
+    wrap.appendChild(topbar); wrap.appendChild(prog);
+    wrap.appendChild(el('div', { class: 'soin-body' }, [side, main]));
+    wrap.appendChild(nav); wrap.appendChild(scrim);
+    buildSide(); build();
+    document.body.appendChild(wrap); document.body.classList.add('no-scroll');
+    document.addEventListener('keydown', onKey); document.addEventListener('visibilitychange', onVis);
+    try { history.pushState({ soin: 1 }, '', location.href); } catch (e) {}
+    window.addEventListener('popstate', onPop); window.addEventListener('hashchange', onHash);
+    lock();
+    var f = wrap.querySelector('.soin-act'); if (f && f.focus) try { f.focus({ preventScroll: true }); } catch (e) {}
+  }
+
   function openPrep(d, p) {
     var key = 'prep:' + d.id + ':' + p.id;
     var checked = load(key, {});
