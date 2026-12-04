@@ -78,7 +78,7 @@ window.DISCIPLINES.push({
         "**Rincer à l'eau entre les irrigants** : l'EDTA fait perdre à l'hypochlorite son pouvoir de dissolution tissulaire ; **ne pas terminer par l'EDTA** (il continue à ramollir la dentine).",
         "**Respecter la longueur de travail** (mise en forme, irrigation, obturation) : éviter l'extrusion de débris, d'irrigant, de gutta-percha ou de ciment, principales causes de douleurs post-opératoires.",
         "Accident d'exposition à l'hypochlorite : antibiothérapie post-opératoire recommandée (amoxicilline 1 g × 2/j pendant 5 jours, HAS 2026).",
-        "Antibioprophylaxie non recommandée pour le traitement endodontique en population générale (HAS 2026).",
+        "Antibioprophylaxie non recommandée pour le traitement endodontique en population générale (HAS 2026). **Exception : patient à haut risque d'endocardite** (antécédent d'endocardite, prothèse ou réparation valvulaire, certaines cardiopathies congénitales) : amoxicilline 2 g par voie orale, 1 heure avant le geste (HAS 2024). Détail dans la [fiche Retraitement endodontique](#/endodontie/retraitement-endodontique).",
         "**Une séance ou deux ?** Au service, le traitement est **très souvent fait en une seule séance**. Une 2e séance avec hydroxyde de calcium est surtout envisagée pour une dent avec lésion péri-apicale, fistule ou exsudat, ou si le temps manque. **Au service : 2e séance en cas de manque de temps, de suintement ou de douleur.** Une méta-analyse de 2017 trouve plus de flare-ups après une séance unique (preuve faible), sans différence de complications ni de douleur."
       ],
       etapes: [
@@ -308,7 +308,11 @@ window.DISCIPLINES.push({
       ],
       contreIndications: [
         "Dent **non restaurable** ou fracture radiculaire verticale",
-        "Patient à haut risque d'ostéonécrose ou d'endocardite : mesures spécifiques avant tout geste (voir fiche antibiotiques)",
+        { t: "**Patient à haut risque d'endocardite** : le retraitement n'est **pas contre-indiqué** (HAS 2024)", sub: [
+          "Il est autorisé et recommandé, **avec antibioprophylaxie** (voir Points de vigilance)",
+          "Contre-indiqué seulement si : dent non restaurable, soutien parodontal insuffisant, patient non compliant",
+          "Contre-indiqué aussi sur une **dent symptomatique avec lésion péri-apicale** si le patient a eu un **remplacement valvulaire il y a moins d'un mois**"
+        ] },
         "Retraitement non indispensable si la dent est asymptomatique, sans lésion et correctement obturée"
       ],
       materiel: [
@@ -325,8 +329,17 @@ window.DISCIPLINES.push({
         "**Digue indispensable** ; reconstruire une paroi si nécessaire pour l'étanchéité.",
         "**Le retraitement est plus long et moins prévisible** qu'un traitement initial : informer le patient des douleurs post-opératoires fréquentes, des risques (perforation, fracture d'instrument, canal non négociable) et des alternatives.",
         "**Instruments fracturés** : l'échec de retrait est plus fréquent dans le **tiers apical (21 %)** que dans le tiers moyen ou coronaire (8,8 %) (méta-analyse 2024) ; ne pas forcer et demander l'avis du senior.",
-        "**Antibioprophylaxie** : non recommandée pour la reprise de traitement en population générale ; recommandée chez les patients à risque infectieux augmenté ; non recommandée chez les patients à haut risque d'ostéonécrose (HAS 2026, tableau 1).",
-        "**Rincer à l'eau entre les irrigants** ; **EDTA jamais en dernier** ; irrigation **sans pression**."
+        "**Antibioprophylaxie** : non recommandée pour la reprise de traitement en population générale (**sauf patient à haut risque d'endocardite** : voir plus bas) ; recommandée chez les patients à risque infectieux augmenté ; non recommandée chez les patients à haut risque d'ostéonécrose (HAS 2026, tableau 1).",
+        "**Rincer à l'eau entre les irrigants** ; **EDTA jamais en dernier** ; irrigation **sans pression**.",
+        { t: "**Patient à haut risque d'endocardite** (antécédent d'endocardite, prothèse ou réparation valvulaire, certaines cardiopathies congénitales, assistance ventriculaire) : HAS 2024", sub: [
+          "**Antibioprophylaxie obligatoire** : amoxicilline **2 g** par voie orale, **1 heure avant** le geste (allergie : voir le tableau HAS 2024)",
+          "Désinfecter la **digue et les dents isolées** avec une compresse imbibée d'hypochlorite de sodium",
+          "Aides optiques (loupes, microscope) ; mise en forme au **localisateur d'apex**, pour ne pas extruder de débris",
+          "**Désinfection complète du système canalaire dès la 1re séance** ; le moins de séances possible, avec hydroxyde de calcium entre les séances ; **obturation coronaire étanche** entre les séances",
+          "**Suivi radiologique à 1, 2 et 4 ans**",
+          "Patient à risque **intermédiaire** (valvulopathie, stimulateur à sonde…) : ni contre-indication, ni antibioprophylaxie",
+          "En cas de doute sur la cardiopathie : demander au cardiologue ou au médecin traitant"
+        ] }
       ],
       etapes: [
         { titre: "Temps 1 (séance 1, le plus souvent séance unique) – Évaluation et dépose", details: [
