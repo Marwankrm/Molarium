@@ -2,10 +2,14 @@
 
 Site statique (HTML/CSS/JS, aucune dépendance, aucun build).
 
+## Droits d'auteur
+
+© 2026 Dentadi. Tous droits réservés : voir le fichier `LICENSE`. Aucune copie, réutilisation ni redistribution sans autorisation écrite de l'auteur.
+
 ## Utilisation
 
 - En local : ouvrir `index.html` dans un navigateur.
-- En ligne : déposer le dossier tel quel sur n'importe quel hébergement statique (GitHub Pages, Netlify, serveur de l'établissement…).
+- En ligne : hébergement statique (GitHub Pages) par l'auteur. Toute autre mise en ligne suppose son accord écrit.
 
 ## Ajouter ou modifier un protocole
 
