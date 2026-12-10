@@ -163,15 +163,17 @@ window.DISCIPLINES.push({
         ] }
       ],
       contreIndications: [
-        "**Allergie à l'argent** ou à l'ammoniaque (et à l'iode si le produit comporte de l'iodure de potassium) : allergies décrites comme exceptionnelles",
-        "**Femme enceinte ou allaitante** (une recommandation, HAS 2025)",
+        "**Allergie à l'argent, au fluor, au potassium ou à l'iode** (et à l'ammoniaque pour un FDA ammoniacal) : allergies décrites comme exceptionnelles par la HAS",
+        "**Traitement de la thyroïde** : Riva Star Aqua à ne pas utiliser (notice SDI)",
+        "**Femme enceinte ou allaitante** (HAS 2025 ; notice Riva Star Aqua : ne pas répéter le traitement)",
         "**Dent avec signe ou symptôme pulpaire** : pulpite irréversible, nécrose, pathologie péri-radiculaire, abcès ou fistule",
         { t: "**Contre-indication relative** : muqueuse buccale inflammatoire, ulcérée ou desquamative", sub: ["Gingivite ou parodontite ulcéro-nécrotique, stomatite, ulcérations gingivales", "Le FDA peut aggraver l'inflammation : isoler très soigneusement la dent ou différer"] },
         "**Esthétique** : la lésion devient noire ; à discuter avec les parents et le patient avant une dent antérieure ou très visible"
       ],
       materiel: [
-        "**Solution de FDA à 38 %** (44 800 ppm de fluor) : produit du service [[à préciser]] ; voir Points de vigilance (statut en France)",
-        "Godet de type **Dappen** (un par produit) et **microbrosse** jetable (une par godet) ; **iodure de potassium** si le produit en comporte",
+        "**Riva Star Aqua (SDI), kit capsules** (produit à confirmer pour le service) : **Étape 1**, capsule bleu argent (fluorure d'argent en solution aqueuse, **sans ammoniaque**, 0,06 g/mL d'ions fluorure) et **Étape 2**, capsule verte (iodure de potassium) ; pinceaux fournis. Voir Points de vigilance",
+        "Autre produit possible : FDA à 38 % ammoniacal (44 800 ppm de fluor), cité par les recommandations [[à préciser]]",
+        "Avec un FDA en flacon : godet de type **Dappen** (un par produit) et **microbrosse** jetable (une par godet) ; avec les capsules Riva Star Aqua : pinceaux du kit",
         "**Vaseline** pour les lèvres et la gencive voisine ; protège-vêtements, lunettes de protection pour le patient",
         "Rouleaux de coton, aspiration, compresses, seringue à air",
         "Séparateurs orthodontiques pour les lésions proximales",
@@ -179,10 +181,11 @@ window.DISCIPLINES.push({
         "Feuille d'information et **consentement éclairé** [[à préciser]]"
       ],
       alertes: [
-        "**Statut en France** : selon la HAS (après vérification auprès de l'ANSM), aucun dispositif médical à base de FDA n'a de marquage CE pour l'arrêt des caries, et aucun médicament n'a cette indication. Le seul produit CE disponible (Riva Star, SDI) est destiné à l'**hypersensibilité dentinaire cervicale**. L'usage pour une carie est donc **hors indication** : décision et responsabilité du senior, information du patient.",
+        "**Statut en France et notice** : selon la HAS (après vérification auprès de l'ANSM), aucun dispositif médical à base de FDA n'a de marquage CE pour l'arrêt des caries, et aucun médicament n'a cette indication. **La notice de Riva Star Aqua (SDI) indique seulement la désensibilisation de l'hypersensibilité cervicale**, précise que « seules les dents à dentine et émail sains » doivent être traitées et de ne pas appliquer sur de la **dentine molle** (risque de tache). Utiliser Riva Star Aqua sur une carie est donc **hors indication et en dehors de la notice** : décision et responsabilité du senior, information du patient.",
+        "**Produit sans ammoniaque** : Riva Star Aqua est une solution aqueuse de fluorure d'argent, pas le FDA à 38 % ammoniacal étudié dans la plupart des études citées par la HAS. Je n'ai pas trouvé, dans les sources lues, de donnée prouvant la même efficacité d'arrêt des caries : à demander au senior.",
         "**Tache noire permanente** sur la lésion arrêtée : le dire avant, montrer des photos avant et après, obtenir le **consentement éclairé**.",
         "**Éviter tout contact** avec la peau, les lèvres et la gencive (vaseline) : tatouage transitoire (2 à 14 jours), blanchiment ou érythème de la gencive, goût métallique ; le produit **tache définitivement** les vêtements et les surfaces.",
-        "**Dose** : une goutte suffit pour une séance entière ; même dose à tout âge. Tenir compte de l'âge, du poids et du nombre de lésions. Une goutte tous les 6 mois semble sûre chez l'enfant de **10 kg ou plus** (INSPQ).",
+        "**Dose** : pour un FDA en flacon, une goutte suffit pour une séance entière, même dose à tout âge ; tenir compte de l'âge, du poids et du nombre de lésions ; une goutte tous les 6 mois semble sûre chez l'enfant de **10 kg ou plus** (INSPQ). **Riva Star Aqua (notice SDI)** : une capsule Étape 1 et une capsule Étape 2 par séance, **jusqu'à 5 dents** ; une 2e application possible après 1 semaine.",
         "**Le noircissement seul ne prouve pas l'arrêt** : la lésion doit aussi être **dure**.",
         "**Preuves limitées** : la revue Cochrane 2024 conclut à un niveau de preuve faible à très faible ; le FDA est surtout étayé en denture temporaire et pour les caries radiculaires du sujet âgé. Il **ne vaut pas une restauration** quand celle-ci est possible.",
         "**Ne remplace pas la prévention** : dentifrice fluoré, brossage et alimentation restent indispensables (voir [la séance de prévention](#/pedodontie/seance-prevention))."
@@ -204,7 +207,14 @@ window.DISCIPLINES.push({
         { titre: "Temps 3 – Application du FDA", details: [
           { t: "**Préparer le produit**", sub: ["Une goutte de FDA dans un godet Dappen (une goutte suffit pour la séance)", "Iodure de potassium dans un autre godet si le produit en comporte"] },
           { t: "**Appliquer** en petite quantité", sub: ["Microbrosse pliée, trempée, excès retiré sur le bord du godet", "Seulement sur la lésion (dentine atteinte)", "Pendant **1 minute** si possible (moins chez l'enfant qui a peur) : moins de temps, moins d'arrêt"] },
-          { t: "**Si iodure de potassium**", sub: ["Le déposer 5 à 10 secondes après le FDA"] },
+          { t: "**Si iodure de potassium (FDA en flacon)**", sub: ["Le déposer 5 à 10 secondes après le FDA"] },
+          { t: "**Avec Riva Star Aqua** (notice SDI)", sub: [
+            "**Étape 1** : percer la capsule bleu argent avec le pinceau argenté et appliquer la solution **uniquement sur le site à traiter**",
+            "**Étape 2, aussitôt après** : percer la capsule verte avec le pinceau vert et appliquer **généreusement** jusqu'à ce que le précipité **blanc crémeux devienne transparent** (sinon risque de tache)",
+            "Appliquer la solution de l'étape 2 sur toute autre surface dentaire touchée par l'étape 1",
+            "Sécher en tamponnant, retirer les protections, jeter capsules et pinceaux",
+            "La notice ne prévoit pas de temps d'une minute : le repère « 1 minute » vient des recommandations pour le FDA en flacon (à voir avec le senior)"
+          ] },
           { t: "**Retirer l'excès** à la compresse ou au coton", sub: ["Limite l'ingestion", "Sécher à l'air"] },
           { t: "**Laisser évaporer 5 minutes**", sub: ["Garder l'isolation de la dent"] },
           "Plusieurs dents peuvent être traitées dans la séance, selon l'âge, le poids et le nombre de lésions"
@@ -255,7 +265,8 @@ window.DISCIPLINES.push({
         "[HAS – Évaluation des stratégies de prévention de la carie dentaire (novembre 2026)](https://www.has-sante.fr/jcms/p_4607035/fr/evaluation-des-strategies-de-prevention-de-la-carie-dentaire-recommandation-sante-publique) : place du FDA, caries radiculaires du sujet âgé",
         "[AAPD – Chairside guide : silver diammine fluoride in the management of dental caries lesions](https://www.aapd.org/globalassets/media/policies_guidelines/r_chairside--guide26.pdf) ; [AAPD – Policy on the use of silver diammine fluoride](https://www.aapd.org/globalassets/media/policies_guidelines/p_silverdiamine26.pdf)",
         "Worthington et al., revue Cochrane 2024 (niveau de preuve faible à très faible), INSPQ 2019, ADA 2018 et OMS 2022 : cités par la HAS, non relus à la source.",
-        "Le produit et le formulaire de consentement du service restent à préciser."
+        "[SDI – Riva Star Aqua, mode d'emploi (capsules)](https://www.sdi.com.au/pdfs/instructions/au/riva%20star%20aqua%20Capsule_sdi_instructions_au.pdf) : indication, contre-indications, procédure, dose",
+        "Le produit du service (Riva Star Aqua, à confirmer) et le formulaire de consentement restent à préciser."
       ]
     },
     {
