@@ -18,7 +18,7 @@ window.DISCIPLINES.push({
   nom: "Odontologie pédiatrique",
   sigle: "PE",
   couleur: "#c2255c",
-  description: "Soins de l'enfant : prévention de la carie (séance de prévention, HAS 2026), carie profonde des dents temporaires (EAPD), pulpotomie, scellement de sillons.",
+  description: "Soins de l'enfant : prévention de la carie (séance de prévention, séance de prophylaxie, HAS 2026), carie profonde des dents temporaires (EAPD), pulpotomie, scellement de sillons.",
   protocoles: [
     {
       id: "seance-prevention",
@@ -135,6 +135,128 @@ window.DISCIPLINES.push({
         "[HAS – Caries dentaires : une prévention commune, à adapter aux réalités de chacun (communiqué, 23 novembre 2026)](https://www.has-sante.fr/jcms/p_4615813/fr/caries-dentaires-une-prevention-commune-a-adapter-aux-realites-de-chacun)",
         "Repères sur le vernis fluoré et le scellement (OMS 2022) et sur les concentrations de dentifrice (EAPD 2019) : cités par la HAS, non relus à la source.",
         "Le texte HAS 2026 était « en cours de relecture typographique » : le tableau 6 de la synthèse (concentrations par âge) est retenu ; un passage de l'argumentaire parle de « ≤ 1 000 ppm » pour les enfants."
+      ]
+    },
+    {
+      id: "seance-prophylaxie",
+      titre: "Séance de prophylaxie chez l'enfant : détartrage, polissage et vernis fluoré",
+      resume: "Séance préventive de l'enfant et de l'adolescent en trois gestes : détartrage supra-gingival, déplaquage et polissage, puis vernis fluoré quand le risque carieux le justifie, avec motivation à l'hygiène des parents et de l'enfant.",
+      duree: "1 séance",
+      niveau: "Étudiant encadré",
+      statut: "brouillon",
+      sourceType: "Recommandations HAS 2026 (prévention de la carie, antibiotiques) et HAS 2024 (endocardite) + guideline EFP S3 2020 + RCP Duraphat et notice Profluorid Varnish – à valider par le service",
+      maj: "2026-12",
+      indications: [
+        { t: "**Détartrage et polissage**", sub: ["Plaque et tartre supra-gingivaux, gingivite (fréquente autour des appareils orthodontiques)", "Contrôle professionnel de la plaque et motivation à l'hygiène chez l'enfant et l'adolescent"] },
+        { t: "**Vernis fluoré** : selon le risque carieux", sub: [
+          "Enfants et adolescents à **risque carieux élevé** ou à besoins particuliers : sur dents temporaires et permanentes, **2 à 4 fois par an**, à 3 à 6 mois d'intervalle (HAS 2026)",
+          "Prévention des caries récidivantes (marges de restaurations), des caries des sillons, de la décalcification autour des appareils orthodontiques",
+          "Hypersensibilité dentinaire (indication du vernis Duraphat)"
+        ] }
+      ],
+      contreIndications: [
+        "**Parodontite** (rare chez l'enfant) ou gingivite sévère : la séance de prophylaxie ne la remplace pas ; avis du senior (voir [l'examen parodontal](#/parodontologie/examen-parodontal))",
+        { t: "**Vernis fluoré** : contre-indications (RCP Duraphat, notice Profluorid Varnish)", sub: ["Hypersensibilité au fluorure de sodium ou à la **colophane**", "**Gingivite ulcérative**, **stomatite**, inflammation ulcérante de la muqueuse", "**Asthme bronchique** (contre-indication du Duraphat ; dyspnée rare chez l'enfant asthmatique avec des vernis comparables)", "Grossesse et allaitement : déconseillé pour le Duraphat (33,8 % d'éthanol)"] }
+      ],
+      materiel: [
+        "Détartreur ultrasonique **Satelec** (pièce à main **Newtron Slim**) et inserts ; curettes manuelles",
+        "**Révélateur de plaque**",
+        "Cupule ou brossette et **pâte à polir** : **CleanPolish (Kerr)**, pâte à polir à la pierre ponce (composition à confirmer sur la notice Kerr) ; bandelettes ou fil pour les faces proximales ; aéropolisseur si le service en dispose [[à préciser]]",
+        "**Vernis fluoré**, 5 % de fluorure de sodium (22 600 ppm de fluor) : **Duraphat 50 mg/mL (Colgate)** ou **Profluorid Varnish SingleDose 0,40 mL (VOCO)**  : les deux sont disponibles au service ; petit pinceau, sonde ou tampon, pompe à air ou coton",
+        "Brosse à dents, brossettes interdentaires ou fil pour la démonstration d'hygiène"
+      ],
+      alertes: [
+        { t: "**Antibioprophylaxie** : à vérifier à l'anamnèse avant le détartrage", sub: [
+          "**Population générale** : non recommandée pour le sondage et le détartrage (HAS 2026, grade AE)",
+          "**Patient à haut risque d'endocardite** : détartrage autorisé **avec antibioprophylaxie** (amoxicilline 2 g par voie orale, 1 heure avant le geste ; HAS 2024)",
+          "**Risque infectieux augmenté** : au cas par cas (voir [la fiche Détartrage et polissage](#/parodontologie/detartrage-polissage) et [la fiche Antibiotiques](#/tronc-commun/antibiotiques-has-2026))"
+        ] },
+        { t: "**Vernis fluoré** (Duraphat : RCP ; Profluorid Varnish : notice VOCO)", sub: [
+          "**Dose** (identique pour les deux) : environ **0,25 mL** en denture temporaire, **0,40 mL** en denture mixte ou permanente (Duraphat jusqu'à 0,75 mL en denture permanente) ; l'unidose Profluorid fait 0,40 mL",
+          "**Fine couche** : une couche épaisse se décolle sans bénéfice",
+          "**Sécher** avant d'appliquer (excès de plaque éliminé) ; le vernis tolère la salive et durcit à son contact ; **humecter** légèrement la surface traitée si besoin (Profluorid)",
+          "**4 heures après l'application** : pas de brossage, pas de fil dentaire, pas d'aliment à mastiquer (liquides possibles), et pas d'alcool (Profluorid)",
+          "**Le jour même** : aucun autre produit fluoré à forte concentration (gel) ; ensuite, pas de comprimés fluorés pendant plusieurs jours",
+          "**Contre-indications communes** : allergie à la **colophane**, inflammation ulcérante de la gencive ou de la muqueuse ; **asthme** (contre-indication du Duraphat ; dyspnée rare chez l'enfant asthmatique avec des vernis comparables)",
+          "La colophane peut gêner la **collage des composites** (Profluorid) : ne pas appliquer sur une surface à coller",
+          "Éviter de traiter toute la denture chez un sujet **à jeun** (Duraphat)"
+        ] },
+        { t: "**Indication selon la notice du produit**", sub: [
+          "**Duraphat** : prévention des caries (récidivantes, évolutives, sillons, décalcification autour des appareils d'orthodontie) et hypersensibilité dentinaire",
+          "**Profluorid Varnish** : la notice cite seulement le traitement des dents hypersensibles et le scellement des tubulis dentinaires",
+          "**Choix selon la notice** : prévention des caries : **Duraphat** ; hypersensibilité dentinaire : l'un ou l'autre. Utiliser Profluorid pour prévenir les caries est hors de sa notice : à voir avec le senior"
+        ] },
+        "**Le vernis ne remplace pas** le dentifrice fluoré ni l'hygiène quotidienne (voir [la séance de prévention de l'enfant](#/pedodontie/seance-prevention)).",
+        "**Insert, puissance et polissage adaptés** pour ne pas abîmer l'émail ni les restaurations."
+      ],
+      etapes: [
+        { titre: "Temps 1 – Accueil, anamnèse et évaluation", details: [
+          { t: "**Anamnèse médicale** (avec les parents)", sub: ["Cardiopathie à risque d'endocardite, immunodépression, traitements : décider de l'**antibioprophylaxie**", "Allergies (fluor, colophane), **asthme**, grossesse ou allaitement"] },
+          { t: "**Évaluer le risque carieux**", sub: ["Prises sucrées répétées, brossage, dentifrice fluoré, antécédents carieux, sécheresse buccale", "Il décide de l'application du vernis et du rythme des séances"] },
+          { t: "**Examiner**", sub: ["Indices de plaque et de saignement", "Gencive, tartre, lésions initiales, restaurations", "Sondage parodontal pour écarter une parodontite"] }
+        ], materiel: ["sonde parodontale"], validation: "l'indication et l'antibioprophylaxie" },
+        { titre: "Temps 2 – Révélation de la plaque et motivation", details: [
+          { t: "**Révéler la plaque**", sub: ["Appliquer le révélateur, montrer les zones colorées au patient (ou aux parents)"] },
+          { t: "**Enseigner l'hygiène**", sub: ["Brossage matin et soir avec un dentifrice fluoré adapté à l'âge (voir [la séance de prévention](#/pedodontie/seance-prevention)), démonstration puis geste fait par l'enfant et par le parent", "Jusqu'à 6 ans, brossage réalisé par un adulte et complété par l'enfant (HAS 2026)", "Nettoyage interdentaire adapté (voir [la fiche Motivation à l'hygiène](#/parodontologie/motivation-hygiene))"] }
+        ], materiel: ["révélateur de plaque", "brosse à dents", "brossettes ou fil"] },
+        { titre: "Temps 3 – Détartrage", details: [
+          { t: "**Détartrage supra-gingival aux ultrasons**", sub: ["Inserts et puissance adaptés, irrigation à l'eau", "Complété à la curette si besoin"] },
+          { t: "**Contrôler**", sub: ["Sonde et lumière : plus de tartre ni de dépôt rugueux", "Caries cervicales, débords et restaurations inadaptées : à corriger ou à planifier"] }
+        ], materiel: ["ultrasons et inserts", "curettes"] },
+        { titre: "Temps 4 – Déplaquage et polissage", details: [
+          { t: "**Polir les surfaces dentaires**", sub: ["Cupule ou brossette avec la pâte, en mouvements courts, sans échauffement", "Faces proximales : bandelettes ou fil"] },
+          { t: "**Vérifier**", sub: ["Rincer, puis repasser le révélateur : plus de plaque résiduelle", "Reprendre les zones colorées"] }
+        ], materiel: ["cupule ou brossette", "pâte à polir", "révélateur de plaque"], validation: "le résultat du détartrage et du polissage" },
+        { cas: "Si indiqué (risque carieux, orthodontie, hypersensibilité)", titre: "Temps 5 – Vernis fluoré", details: [
+          { t: "**Préparer**", sub: ["Éliminer l'excès de plaque, sécher les dents (pompe à air ou coton), un ou deux quadrants à la fois", "Commencer par la mandibule, avant que la salive ne gêne"] },
+          { t: "**Appliquer en fine couche**", sub: ["Pinceau, sonde ou tampon, par petites touches", "Sites les plus à risque : sillons, faces proximales, marges des restaurations, autour des brackets, collets sensibles", "Surfaces lisses si décalcification ou lésion évolutive ; faces linguales pas toujours nécessaires"] },
+          { t: "**Respecter la dose**", sub: ["Dents de lait environ 0,25 mL, denture mixte ou permanente environ 0,40 mL (unidose Profluorid : 0,40 mL)", "Duraphat : jusqu'à 0,75 mL en denture permanente"] },
+          "**Ne pas retirer** le film de vernis : il durcit au contact de la salive"
+        ], materiel: ["vernis fluoré", "pinceau ou sonde", "pompe à air ou coton"] },
+        { cas: "Pour terminer", titre: "Temps 6 – Consignes et suivi", details: [
+          { t: "**Consignes après le vernis**", sub: ["Pas de brossage ni d'aliments à mastiquer pendant 4 heures, liquides possibles", "Pas de gel fluoré fort ce jour-là, pas de compléments fluorés les jours suivants"] },
+          { t: "**Consignes générales**", sub: ["Brossage deux fois par jour avec un dentifrice fluoré, nettoyage interdentaire", "Limiter les prises sucrées et le grignotage"] },
+          { t: "**Planifier**", sub: ["Prochaine séance selon le risque : vernis tous les 3 à 6 mois si risque élevé", "Contrôle au moins annuel chez l'enfant et l'adolescent"] }
+        ] }
+      ],
+      suivi: [
+        "**Prochaine séance de prophylaxie** selon le risque carieux et parodontal ; **vernis tous les 3 à 6 mois** si le risque est élevé (HAS 2026)",
+        "**Contrôle au moins annuel** chez l'enfant et l'adolescent (« M'T dents tous les ans ! »)",
+        "Réévaluer le risque à chaque séance ; en cas de poches ou de saignement persistant, passer à la prise en charge parodontale"
+      ],
+      consignes: [
+        "**Après le vernis fluoré** : ne pas brosser les dents, ne pas passer de fil dentaire et ne pas mâcher d'aliments pendant **4 heures** ; boissons et aliments liquides possibles, sans alcool.",
+        "Les dents peuvent paraître jaunâtres tant que le film de vernis est en place : c'est normal ; après les 4 heures, le brossage l'élimine.",
+        "**Sensibilité** possible au froid quelques jours après le détartrage ; dentifrice pour dents sensibles si besoin.",
+        "**Saignement léger** possible le jour même.",
+        "**Brossage matin et soir** avec un dentifrice fluoré, nettoyage entre les dents tous les jours.",
+        "**Limiter** le grignotage et les boissons sucrées.",
+        "Pas de compléments fluorés ni de gel fluoré fort les jours qui suivent le vernis."
+      ],
+      complications: [
+        "**Sensibilité dentinaire** transitoire après le détartrage",
+        "**Saignement** gingival léger",
+        "**Réaction allergique** au vernis (colophane, fluor) ou **crise d'asthme** chez un asthmatique : motif de contre-indication",
+        "**Nausées** si une grande quantité de vernis est avalée, rarement : respecter la dose",
+        "Lésions de l'émail ou des restaurations par un insert ou une puissance inadaptés"
+      ],
+      erreurs: [
+        "Détartrer sans **vérifier l'antibioprophylaxie** chez un patient à risque",
+        "Faire une prophylaxie chez un patient qui a une **parodontite** non traitée",
+        "Appliquer le vernis chez un **asthmatique**, en cas de **stomatite** ou d'allergie à la colophane",
+        "Dépasser la **dose** de vernis, ou l'appliquer sur une dent **non séchée**, ou avec trop de plaque",
+        "Oublier de dire de **ne pas brosser ni mastiquer pendant 4 heures**",
+        "Détartrer sans **enseignement de l'hygiène**",
+        "Compter sur le vernis à la place du **dentifrice fluoré**"
+      ],
+      references: [
+        "[Sanz M. et al. EFP S3 guideline, J Clin Periodontol 2020 – étape 1 : contrôle professionnel de la plaque](https://pmc.ncbi.nlm.nih.gov/articles/PMC7891343/)",
+        "[HAS – Évaluation des stratégies de prévention de la carie dentaire (novembre 2026)](https://www.has-sante.fr/jcms/p_4607035/fr/evaluation-des-strategies-de-prevention-de-la-carie-dentaire-recommandation-sante-publique) : vernis fluoré",
+        "[HAS – Prise en charge bucco-dentaire des patients à risque d'endocardite infectieuse (2024)](https://www.has-sante.fr/jcms/p_3507982/fr/prise-en-charge-bucco-dentaire-des-patients-a-risque-d-endocardite-infectieuse-recommandations)",
+        "[HAS – Prescription des antibiotiques en pratique bucco-dentaire (2026)](https://has-sante.fr/jcms/p_3525810/fr/prescription-des-antibiotiques-en-pratique-bucco-dentaire)",
+        "[Base de données publique des médicaments – Duraphat 50 mg/mL, suspension dentaire (RCP)](https://base-donnees-publique.medicaments.gouv.fr/medicament/60681425/extrait) : doses, contre-indications, consignes",
+        "[VOCO – Profluorid Varnish, mode d'emploi (FR)](https://www.proclinic.es/media/proclinic-es/annexes/profluorid_varnish_ifu_es_en_de_fr_it.pdf) : indications, dose, consignes, précautions",
+        "La notice de la pâte CleanPolish (Kerr) n'a pas été trouvée : sa composition reste à confirmer. Les deux vernis (Duraphat et Profluorid Varnish) sont disponibles au service ; la fiche suit leurs notices."
       ]
     },
     {
