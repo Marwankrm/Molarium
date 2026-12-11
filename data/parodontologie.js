@@ -443,13 +443,13 @@ window.DISCIPLINES.push({
       ],
       contreIndications: [
         "**Parodontite** : la séance de prophylaxie ne la remplace pas (voir [l'examen parodontal](#/parodontologie/examen-parodontal) et les étapes du traitement)",
-        { t: "**Vernis fluoré** : contre-indications du vernis Duraphat (RCP)", sub: ["Hypersensibilité au fluorure de sodium ou à la **colophane**", "**Gingivite ulcérative**, **stomatite**", "**Asthme bronchique**", "Grossesse et allaitement : déconseillé (vernis contenant 33,8 % d'éthanol)"] }
+        { t: "**Vernis fluoré** : contre-indications (RCP Duraphat, notice Profluorid Varnish)", sub: ["Hypersensibilité au fluorure de sodium ou à la **colophane**", "**Gingivite ulcérative**, **stomatite**, inflammation ulcérante de la muqueuse", "**Asthme bronchique** (contre-indication du Duraphat ; dyspnée rare chez l'enfant asthmatique avec des vernis comparables)", "Grossesse et allaitement : déconseillé pour le Duraphat (33,8 % d'éthanol)"] }
       ],
       materiel: [
         "Détartreur ultrasonique **Satelec** (pièce à main **Newtron Slim**) et inserts ; curettes manuelles",
         "**Révélateur de plaque**",
         "Cupule ou brossette et **pâte à polir** : **CleanPolish (Kerr)**, pâte à polir à la pierre ponce (composition à confirmer sur la notice Kerr) ; bandelettes ou fil pour les faces proximales ; aéropolisseur si le service en dispose [[à préciser]]",
-        "**Vernis fluoré**, 5 % de fluorure de sodium (22 600 ppm de fluor) : **Duraphat 50 mg/mL (Colgate)** ou **Profluorid Varnish SingleDose 0,40 mL (VOCO)** : produit utilisé au service [[à confirmer]] ; petit pinceau, sonde ou tampon, pompe à air ou coton",
+        "**Vernis fluoré**, 5 % de fluorure de sodium (22 600 ppm de fluor) : **Duraphat 50 mg/mL (Colgate)** ou **Profluorid Varnish SingleDose 0,40 mL (VOCO)**  : les deux sont disponibles au service ; petit pinceau, sonde ou tampon, pompe à air ou coton",
         "Brosse à dents, brossettes interdentaires ou fil pour la démonstration d'hygiène"
       ],
       alertes: [
@@ -470,7 +470,8 @@ window.DISCIPLINES.push({
         ] },
         { t: "**Indication selon la notice du produit**", sub: [
           "**Duraphat** : prévention des caries (récidivantes, évolutives, sillons, décalcification autour des appareils d'orthodontie) et hypersensibilité dentinaire",
-          "**Profluorid Varnish** : la notice cite seulement le traitement des dents hypersensibles et le scellement des tubulis dentinaires. Pour la prévention des caries (HAS), le Duraphat a cette indication : à voir avec le senior pour le produit du service"
+          "**Profluorid Varnish** : la notice cite seulement le traitement des dents hypersensibles et le scellement des tubulis dentinaires",
+          "**Choix selon la notice** : prévention des caries : **Duraphat** ; hypersensibilité dentinaire : l'un ou l'autre. Utiliser Profluorid pour prévenir les caries est hors de sa notice : à voir avec le senior"
         ] },
         "**Le vernis ne remplace pas** le dentifrice fluoré ni l'hygiène quotidienne (voir [la séance de prévention de l'enfant](#/pedodontie/seance-prevention)).",
         "**Insert, puissance et polissage adaptés** pour ne pas abîmer l'émail ni les restaurations."
@@ -542,7 +543,7 @@ window.DISCIPLINES.push({
         "[HAS – Prescription des antibiotiques en pratique bucco-dentaire (2026)](https://has-sante.fr/jcms/p_3525810/fr/prescription-des-antibiotiques-en-pratique-bucco-dentaire)",
         "[Base de données publique des médicaments – Duraphat 50 mg/mL, suspension dentaire (RCP)](https://base-donnees-publique.medicaments.gouv.fr/medicament/60681425/extrait) : doses, contre-indications, consignes",
         "[VOCO – Profluorid Varnish, mode d'emploi (FR)](https://www.proclinic.es/media/proclinic-es/annexes/profluorid_varnish_ifu_es_en_de_fr_it.pdf) : indications, dose, consignes, précautions",
-        "La notice de la pâte CleanPolish (Kerr) n'a pas été trouvée : sa composition reste à confirmer. Le vernis utilisé au service (Duraphat ou Profluorid Varnish) reste à confirmer."
+        "La notice de la pâte CleanPolish (Kerr) n'a pas été trouvée : sa composition reste à confirmer. Les deux vernis (Duraphat et Profluorid Varnish) sont disponibles au service ; la fiche suit leurs notices."
       ]
     }
   ]
