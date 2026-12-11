@@ -7,7 +7,7 @@ var SEAL_CHOIX = {
     cols: ["Produit du service", "Type", "Pour le scellement de sillons"],
     rows: [
       ["**Tetric EvoFlow** (Ivoclar)", "Composite fluide", "**Retenu (option A)** : la notice de son successeur Evetric Flow cite le scellement étendu des sillons, **champ sec obligatoire** ; notice du Tetric EvoFlow du service à vérifier"],
-      ["**Fuji Triage** (GC), capsule", "Verre ionomère à prise rapide", "**Retenu (option B)** : « protection des sillons » dans ses indications ; tolère l'humidité ; teinte rose photopolymérisable"],
+      ["**Fuji Triage** (GC), capsule", "Verre ionomère à prise rapide", "**Retenu (option B)** : « protection des sillons » dans ses indications ; tolère l'humidité ; photopolymérisable"],
       ["SDR flow+ (Dentsply Sirona)", "Composite fluide bulk fill", "**Non adapté** : indiqué comme base en classes I et II, en couches de 4 mm à recouvrir"],
       ["EQUIA Forte HT Fil + Coat (GC)", "Verre hybride de restauration", "**Non prévu** : restauration des classes I, II et V"],
       ["Ionofil Molar AC (VOCO)", "Verre ionomère de restauration", "**Non prévu** : restauration (classe V, dents temporaires, classe II sans contrainte)"],
@@ -413,9 +413,9 @@ window.DISCIPLINES.push({
           { t: "**Conditionner** (facultatif, pour plus de rétention)", sub: ["GC Cavity Conditioner pendant 10 s, puis rinçage abondant"] },
           { t: "**Sécher sans dessécher**", sub: ["Tamponner au coton ou souffler doucement : la surface doit rester brillante, humide"] },
           { t: "**Préparer et appliquer** Fuji Triage", sub: ["Capsule : activer juste avant le mélange et utiliser aussitôt, selon la notice de la capsule", "Film mince étalé dans les puits et fissures au pinceau ou à l'applicateur, embout dans le matériau (pas de bulles)"] },
-          { t: "**Faire prendre**", sub: ["Teinte rose : photopolymériser 20 à 40 s (lampe de plus de 700 mW/cm²) ou laisser prendre environ 4 minutes", "Teinte blanche : prise chimique seulement"] },
+          { t: "**Photopolymériser**", sub: ["20 à 40 s, lampe de plus de 700 mW/cm²"] },
           { t: "**Protéger**", sub: ["Fuji Varnish (séché à l'air) ou Fuji Coat LC / G-Coat Plus (photopolymérisé), sur le scellement et ses bords"] },
-          { t: "**Finition** si besoin", sub: ["À partir de 4 minutes (photopolymérisé) ou 6 minutes (prise chimique), sous spray, fraise diamantée extra-fine ou pointe silicone", "Remettre le vernis de protection"] }
+          { t: "**Finition** si besoin", sub: ["À partir de 4 minutes, sous spray, fraise diamantée extra-fine ou pointe silicone", "Remettre le vernis de protection"] }
         ], materiel: ["Fuji Triage", "GC Cavity Conditioner", "Fuji Varnish ou Fuji Coat LC", "lampe à photopolymériser"], validation: "le scellement" },
         { cas: "Pour terminer", titre: "Temps 4 – Contrôle", details: [
           { t: "**Contrôler le scellement**", sub: ["À la sonde : sillons remplis, pas de bulle, pas de bord décollé", "Reprendre ou compléter si besoin"] },
