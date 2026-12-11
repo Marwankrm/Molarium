@@ -92,7 +92,7 @@ window.DISCIPLINES.push({
       ],
       indications: [
         { t: "**Coiffage indirect** (pulpe non exposée)", sub: ["Carie profonde sur dent permanente **sans symptôme ou avec une pulpite réversible**", "Curetage **sélectif** (ou en deux temps) pour éviter l'exposition de la pulpe"] },
-        { t: "**Coiffage direct** (pulpe exposée en cours de curetage)", sub: ["Dent permanente **sans symptôme ou avec une pulpite réversible**", "Alternative : **pulpotomie** partielle ou totale ([voir la fiche Pulpotomie](#/endodontie/pulpotomie-permanente))"] },
+        { t: "**Coiffage direct** (pulpe exposée en cours de curetage)", sub: ["Dent permanente **sans symptôme ou avec une pulpite réversible**", "Alternative : **pulpotomie** partielle ou totale"] },
         "**Pulpite irréversible** : la **pulpotomie** (partielle ou totale) est une alternative acceptable à la pulpectomie"
       ],
       contreIndications: [

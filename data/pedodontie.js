@@ -323,31 +323,117 @@ window.DISCIPLINES.push({
     {
       id: "pulpotomie-temporaire",
       titre: "Pulpotomie sur molaire temporaire",
-      resume: "Pulpotomie d'une molaire temporaire à pulpe vitale : indications, médicament, restauration étanche.",
+      resume: "Conserver une molaire temporaire à pulpe vitale après exposition carieuse : anesthésie, digue, amputation de la pulpe camérale, hémostase, Biodentine (ciment silicate de calcium) et restauration étanche. EAPD 2022, AAPD 2026 et Biodentine du service.",
       duree: "30 à 40 min",
       niveau: "Étudiant encadré",
       statut: "brouillon",
-      sourceType: "Guidance EAPD 2022 + recommandation HAS 2026",
-      maj: "2026-11",
-      indications: ["Carie profonde avec exposition pulpaire sur dent temporaire", "Pulpe coronaire inflammatoire, pulpe radiculaire saine"],
-      contreIndications: ["Abcès, fistule, mobilité pathologique", "Résorption radiculaire avancée", "Lésion de la furcation", "Enfant à risque d'endocardite : prise en charge selon la recommandation dédiée"],
+      sourceType: "Guidance EAPD 2022 + guideline AAPD 2026 (pulp therapy) + HAS 2024 (endocardite) et HAS 2026 (antibiotiques) + notice Biodentine – à valider par le service",
+      maj: "2026-12",
+      hopital: [
+        "**Biodentine** (Septodont) : très utilisée au service pour la **pulpotomie** et le coiffage, chez l'enfant et chez l'adulte",
+        "**Validation par l'encadrant** : avant de placer le médicament sur la pulpe radiculaire"
+      ],
+      indications: [
+        { t: "**Exposition pulpaire pendant le curetage** d'une carie profonde sur **molaire temporaire**", sub: [
+          "Pulpe **normale ou pulpite réversible**, sans signe radiographique d'infection ni de résorption pathologique",
+          "Exposition **traumatique** de la pulpe, sans signe d'infection (AAPD 2026)"
+        ] },
+        { t: "**Pulpite irréversible** de dent temporaire : possible avec un ciment silicate de calcium", sub: [
+          "Douleur spontanée, **sans signe clinique ni radiographique d'infection** (AAPD 2026, recommandation conditionnelle) : à décider avec le senior"
+        ] },
+        "**Pulpotomie plutôt que pulpectomie** en première intention : technique plus conservatrice, aux succès élevés (EAPD 2022)"
+      ],
+      contreIndications: [
+        { t: "**Signes d'atteinte de la pulpe radiculaire**", sub: ["Suppuration, pus, nécrose", "**Hémorragie excessive** qui ne s'arrête pas à la boulette de coton après plusieurs minutes", "Alors : pulpectomie ou avulsion (pas de pulpectomie chez l'enfant à haut risque d'endocardite : avulsion)"] },
+        "**Abcès, fistule**, mobilité pathologique",
+        "**Lésion de la furcation** ou **péri-apicale** à la radiographie, **résorption radiculaire** interne ou externe avancée",
+        "**Dent proche de l'exfoliation** ou non restaurable",
+        "**Impossibilité** d'anesthésier correctement ou de poser la digue : voir le senior",
+        "**Allergie** à un constituant du matériau"
+      ],
+      materiel: [
+        "**Anesthésie locale** adaptée à l'enfant ; **digue**, clamp et cadre",
+        "Fraises (boule diamantée, fraise de dégagement) et **curettes** stériles ; boulettes de coton stériles humides",
+        "**Médicament** : **Biodentine** (Septodont), capsule et vibreur",
+        "Restauration étanche : **couronne préformée métallique** ou composite, compomère ou verre ionomère",
+        "Radiographies rétro-alvéolaires"
+      ],
       alertes: [
-        "**Pas d'antibioprophylaxie en population générale** pour la pulpotomie de dent temporaire (HAS 2026, accord d'experts) ; recommandée au cas par cas chez l'enfant à risque infectieux augmenté.",
-        "Médicament : **Biodentine** au service (très utilisée) ; recommandations : **MTA ou sulfate ferrique** (résultats comparables) ; **ne pas utiliser le formocrésol** (toxicité) ni l'hydroxyde de calcium (moins bons résultats).",
+        "**Hémostase indispensable** avant d'appliquer le médicament : si le saignement n'est pas contrôlé en quelques minutes, la pulpe radiculaire est trop atteinte (pulpectomie ou avulsion).",
+        "**Restauration étanche** : un bon scellement coronaire est **essentiel** au succès (EAPD 2022).",
+        "**Médicament** : ciments silicate de calcium (**MTA, Biodentine**) ou sulfate ferrique ; **ne pas utiliser le formocrésol** (toxicité) ni l'**hydroxyde de calcium** (le moins bon taux de succès).",
+        "**Biodentine** : placée **sans compression** sur la pulpe ; éviter l'eau et les fluides pendant la prise initiale (**12 minutes**).",
+        "**Jugement du succès** : se fier d'abord à la **clinique** ; ne pas réintervenir sur un seul échec radiographique (EAPD 2022).",
+        { t: "**Antibioprophylaxie**", sub: [
+          "**Population générale** : non recommandée pour la pulpotomie de dent temporaire (HAS 2026, accord d'experts)",
+          "**Enfant à haut risque d'endocardite** : pulpotomie des dents temporaires **autorisée avec antibioprophylaxie** : amoxicilline 50 mg/kg par voie orale, dans l'heure qui précède (HAS 2024) ; la pulpectomie des dents temporaires est **contre-indiquée** chez ces enfants",
+          "**Enfant à risque infectieux augmenté** : au cas par cas (HAS 2026)"
+        ] },
         "**Consentement des représentants légaux.**"
       ],
-      materiel: ["Digue", "Fraises, curette", "Médicament de pulpotomie : **Biodentine** (MTA ou sulfate ferrique selon les recommandations)", "Matériau de restauration étanche : couronne préformée ou composite/compomère"],
       etapes: [
-        { titre: "Évaluation et accord", details: ["Radiographie, évaluation du comportement", "Information et consentement des parents"] },
-        { titre: "Anesthésie et isolation", details: ["Anesthésie locale adaptée à l'enfant", "Digue"] },
-        { titre: "Exérèse de la pulpe coronaire", details: ["Ouverture de la chambre", "Amputation de la pulpe coronaire (curette ou fraise)", "Hémostase par compression"], astuce: "Une hémostase non obtenue rapidement oriente vers une pulpectomie ou une avulsion." },
-        { titre: "Application du médicament", details: ["**Hémostase** d'abord : indispensable avant d'appliquer la Biodentine", "Placer la **Biodentine** directement dans la chambre pulpaire, bien adaptée aux parois (mélange en capsule : voir la page Matériaux)", "Obturer la chambre"] },
-        { titre: "Restauration définitive", details: ["Étanchéité immédiate : couronne préformée ou restauration adhésive", "Contrôle radiographique"] }
+        { titre: "Temps 1 – Évaluation et accord", details: [
+          { t: "**Anamnèse**", sub: ["Maladie cardiaque (risque d'endocardite), allergies, médicaments", "Comportement et coopération de l'enfant"] },
+          { t: "**Diagnostic**", sub: ["Douleur provoquée brève ou spontanée ; test de sensibilité adapté à l'âge", "Gencive : pas de fistule ni de tuméfaction"] },
+          { t: "**Radiographie rétro-alvéolaire**", sub: ["Profondeur de la carie, furcation et zone péri-apicale", "Résorption radiculaire, germe de la dent permanente"] },
+          { t: "**Informer** et recueillir le **consentement** des parents", sub: ["Alternatives : traitement indirect, pulpectomie, avulsion", "Possibilité d'échec"] }
+        ], materiel: ["radiographies"], validation: "l'indication" },
+        { titre: "Temps 2 – Anesthésie et isolation", details: [
+          { t: "**Anesthésie locale profonde**", sub: ["Une anesthésie insuffisante compromet la pulpotomie"] },
+          { t: "**Digue**", sub: ["Isolation de la dent et protection de l'enfant", "Référence pour les soins pulpaires (AAPD 2026)"] }
+        ], materiel: ["anesthésique", "digue, cadre, clamp"] },
+        { titre: "Temps 3 – Exérèse de la pulpe camérale", details: [
+          { t: "**Éliminer toute la carie**", sub: ["Jusqu'à la dentine saine sur le pourtour"] },
+          { t: "**Ouvrir la chambre pulpaire**", sub: ["Retirer tout le toit, sans toucher le plancher"] },
+          { t: "**Amputer la pulpe camérale**", sub: ["Curette ou fraise ronde stérile, jusqu'aux orifices des canaux", "Rincer et retirer les débris"] },
+          { t: "**Hémostase**", sub: ["Boulette de coton stérile humide appliquée sur les moignons pulpaires, quelques minutes", "Saignement arrêté : pulpe radiculaire jugée vitale", "Saignement persistant, pus : pas de pulpotomie"] }
+        ], materiel: ["fraises", "curettes", "boulettes stériles"], astuce: "Une hémostase non obtenue en quelques minutes oriente vers une pulpectomie ou une avulsion.", validation: "l'hémostase avant de placer le médicament" },
+        { titre: "Temps 4 – Médicament : Biodentine", details: [
+          { t: "**Préparer la Biodentine** en capsule", sub: ["5 gouttes de la monodose, vibreur 4 000 à 4 200 oscillations/min pendant 30 s"] },
+          { t: "**La placer dans la chambre pulpaire**", sub: ["Sur les orifices, **sans compression**", "Bien adaptée aux parois, en remplissant la chambre"] },
+          { t: "**Respecter la prise**", sub: ["Éviter l'eau et les fluides pendant 12 minutes"] }
+        ], materiel: ["Biodentine (capsule et vibreur)"], validation: "le médicament en place" },
+        { titre: "Temps 5 – Restauration étanche immédiate", details: [
+          { t: "**Étanchéité coronaire dans la même séance**", sub: ["**Couronne préformée métallique** (recommandée sur les molaires temporaires traitées)", "Ou restauration adhésive étanche : composite, compomère, verre ionomère"] },
+          { t: "**Contrôler**", sub: ["Occlusion", "**Radiographie post-opératoire**"] }
+        ], materiel: ["couronne préformée", "ciment ou composite"] }
       ],
-      suivi: ["Évaluation **clinique** à 6 mois puis annuelle", "Surveillance jusqu'à l'exfoliation"],
+      suivi: [
+        "**Évaluation clinique à 6 mois**, puis **annuelle** jusqu'à l'exfoliation (à confirmer avec l'encadrant)",
+        "**Succès** : dent asymptomatique, sans fistule ni mobilité, sans résorption pathologique ni lésion de la furcation ou péri-apicale ; une résorption interne stable peut être surveillée",
+        "**Échec** : douleur, fistule, abcès, lésion radiographique : pulpectomie ou avulsion selon le cas",
+        "Se fier à la **clinique** plutôt qu'à un seul échec radiographique (EAPD 2022)"
+      ],
+      consignes: [
+        "**Douleur légère** possible quelques jours : paracétamol seulement si besoin.",
+        "**Anesthésie** : surveiller que l'enfant ne **mordille pas** sa lèvre ou sa joue.",
+        "**Brossage** matin et soir avec un dentifrice fluoré ; limiter les sucres.",
+        "**Consulter** en cas de douleur, de gonflement ou de bouton sur la gencive.",
+        "**Venir aux contrôles** prévus."
+      ],
+      complications: [
+        "**Échec** : pulpite persistante, nécrose de la pulpe radiculaire, abcès ou fistule",
+        "**Résorption radiculaire** interne ou externe pathologique",
+        "**Perte de l'étanchéité** de la restauration, infiltration",
+        "**Morsure** de la lèvre ou de la joue sous anesthésie"
+      ],
+      erreurs: [
+        "Appliquer le médicament **sans hémostase**",
+        "Travailler **sans digue** ou avec une anesthésie insuffisante",
+        "Utiliser le **formocrésol** ou l'**hydroxyde de calcium**",
+        "**Comprimer** la Biodentine sur la pulpe",
+        "**Oublier la restauration étanche** dans la même séance",
+        "Poser l'indication malgré des **signes d'infection** radiographiques ou une hémorragie incontrôlée",
+        "Juger un échec sur **la seule radiographie**"
+      ],
       references: [
-        "[EAPD – Best clinical practice guidance for deep carious lesions in primary teeth (2022)](https://pmc.ncbi.nlm.nih.gov/articles/PMC9637614/)",
-        "[HAS – Prescription des antibiotiques en pratique bucco-dentaire (2026) – tableau 1](https://has-sante.fr/jcms/p_3525810/fr/prescription-des-antibiotiques-en-pratique-bucco-dentaire)"
+        "[EAPD – Best clinical practice guidance for treating deep carious lesions in primary teeth (2022)](https://pmc.ncbi.nlm.nih.gov/articles/PMC9637614/) : pulpotomie, médicaments, scellement coronaire, critères de succès",
+        "[AAPD – Pulp therapy for primary and immature permanent teeth: indications and objectives (2026)](https://www.aapd.org/globalassets/media/policies_guidelines/bp_pulptherapy26.pdf) : indications, hémostase, ciments silicate de calcium, pulpite irréversible de dent temporaire",
+        "[Notice Biodentine capsules (Septodont), copie d'un distributeur](https://www.proclinic.es/media/proclinic-es/annexes/19062_biodentine.pdf) : préparation, pulpotomie, prise",
+        "[HAS – Prise en charge bucco-dentaire des patients à risque d'endocardite infectieuse (2024)](https://www.has-sante.fr/jcms/p_3507982/fr/prise-en-charge-bucco-dentaire-des-patients-a-risque-d-endocardite-infectieuse-recommandations)",
+        "[HAS – Prescription des antibiotiques en pratique bucco-dentaire (2026) – tableau 1](https://has-sante.fr/jcms/p_3525810/fr/prescription-des-antibiotiques-en-pratique-bucco-dentaire)",
+        "Dent permanente : voir [la fiche Coiffage pulpaire](#/dre/coiffage-pulpaire).",
+        "Le rythme de suivi, l'instrument d'amputation et le type de restauration sont à confirmer avec l'encadrant."
       ]
     },
     {
