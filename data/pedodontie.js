@@ -353,7 +353,7 @@ window.DISCIPLINES.push({
     {
       id: "scellement-sillons",
       titre: "Scellement de sillons (composite fluide ou CVI)",
-      resume: "Barrière physique sur les sillons des molaires permanentes, sous digue : composite fluide (Tetric EvoFlow) quand l'isolation est sèche, verre ionomère (Fuji Triage) quand elle est difficile, avec les produits du service.",
+      resume: "Barrière physique sur les sillons des molaires permanentes : composite fluide (Tetric EvoFlow) sous digue quand l'isolation est sèche, verre ionomère (Fuji Triage) en isolation relative quand elle est difficile, avec les produits du service.",
       duree: "Selon le nombre de dents",
       niveau: "Étudiant encadré",
       statut: "brouillon",
@@ -369,20 +369,21 @@ window.DISCIPLINES.push({
         "**Lésion cavitaire** ou carie dentinaire : restauration ou soin adapté, pas de scellement simple",
         "**Signe pulpaire**, douleur, fistule",
         "**Allergie** aux méthacrylates (composite) ou au verre ionomère (CVI)",
-        "**Isolation impossible** : ne pas poser un composite ; voir l'option CVI et le senior"
+        "**Digue impossible** : ne pas poser un composite ; voir l'option CVI et le senior"
       ],
       materiel: [
-        "**Digue** : cadre, clamp adapté à la molaire (parfois clamp pour molaire en éruption), pince porte-clamp",
+        "**Option A (composite)** : **digue**, cadre, clamp adapté à la molaire (parfois clamp pour molaire en éruption), pince porte-clamp",
+        "**Option B (CVI)** : isolation relative, **rouleaux de coton** et aspiration",
         "Brossette ou cupule avec de la **ponce et de l'eau** ; sonde exploratrice ; aspiration, seringue à air",
         "**Option A** : composite fluide **Tetric EvoFlow** (Ivoclar), mordançage **Etch Gel** 37 % (Henry Schein) et adhésif **G-Premio Bond** (GC), lampe à photopolymériser",
         "**Option B** : verre ionomère **Fuji Triage** en capsule (GC), **GC Cavity Conditioner** (facultatif), vernis de protection (**Fuji Varnish**, **Fuji Coat LC** ou **G-Coat Plus**), lampe à photopolymériser",
         "Papier d'occlusion, fraise diamantée extra-fine ou pointe silicone pour la finition"
       ],
       alertes: [
-        "**Digue systématique** : elle isole la dent, protège le patient du mordançage et améliore la rétention. Le composite **ne se pose pas sans champ sec**.",
+        "**Digue pour le composite** : elle isole la dent, protège le patient du mordançage et améliore la rétention. Le composite **ne se pose pas sans champ sec**. **Pour le verre ionomère**, la digue n'est pas exigée : isolation relative aux rouleaux de coton et à l'aspiration.",
         { t: "**Choix du matériau** (voir [l'annexe](#annexe-0))", sub: [
-          "**Composite fluide** si la dent est entièrement sortie et que le champ reste sec : meilleure rétention",
-          "**Verre ionomère (Fuji Triage)** si l'isolation est difficile (dent en éruption, gencive qui recouvre le sillon) : il supporte l'humidité",
+          "**Composite fluide**, **sous digue**, si la dent est entièrement sortie et que le champ reste sec : meilleure rétention",
+          "**Verre ionomère (Fuji Triage)**, **sans digue** (cotons et aspiration), si l'isolation est difficile (dent en éruption, gencive qui recouvre le sillon) : il supporte l'humidité",
           "Aucun matériau n'est supérieur sur le plan de la prévention de la carie (ADA/AAPD 2016, preuves de très faible qualité) ; le **verre ionomère se perd plus souvent** que la résine : prévoir les contrôles"
         ] },
         "**Ne pas utiliser** pour sceller : SDR flow+ (base), EQUIA Forte, Ionofil Molar AC, Fuji II LC (matériaux de restauration).",
@@ -393,14 +394,15 @@ window.DISCIPLINES.push({
       etapes: [
         { cas: "Pour toutes les dents", titre: "Temps 1 – Sélection de la dent et choix du matériau", details: [
           { t: "**Vérifier l'indication**", sub: ["Molaire permanente, sillons profonds, risque carieux", "Pas de cavité, pas de douleur, radiographie si doute"] },
-          { t: "**Choisir le matériau** (voir [l'annexe](#annexe-0))", sub: ["Dent entièrement sortie, champ sec possible : option A, composite fluide", "Dent en éruption, isolation difficile : option B, verre ionomère Fuji Triage"] },
+          { t: "**Choisir le matériau** (voir [l'annexe](#annexe-0))", sub: ["Dent entièrement sortie, digue possible : option A, composite fluide sous digue", "Dent en éruption, digue difficile : option B, verre ionomère Fuji Triage en isolation relative"] },
           "**Informer** l'enfant et les parents, obtenir leur accord"
         ], validation: "l'indication et le choix du matériau" },
-        { cas: "Pour toutes les dents", titre: "Temps 2 – Nettoyage et pose de la digue", details: [
+        { cas: "Pour toutes les dents", titre: "Temps 2 – Nettoyage et isolation", details: [
           { t: "**Nettoyer les sillons**", sub: ["Brossette ou cupule avec de la ponce et de l'eau, sonde pour dégager les sillons", "Rincer abondamment"] },
-          { t: "**Poser la digue**", sub: ["Clamp sur la molaire à sceller, digue isolant la dent et les dents voisines", "Vérifier l'étanchéité autour de la dent"] },
-          "**Sécher** la surface occlusale"
-        ], materiel: ["digue, cadre, clamp", "brossette ou cupule", "ponce", "sonde"] },
+          { t: "**Option A, composite : poser la digue**", sub: ["Clamp sur la molaire à sceller, digue isolant la dent et les dents voisines", "Vérifier l'étanchéité autour de la dent"] },
+          { t: "**Option B, verre ionomère : isoler sans digue**", sub: ["Rouleaux de coton et aspiration", "Garder la surface propre, humide mais sans salive abondante"] },
+          "**Sécher** la surface occlusale (pour le verre ionomère : sans dessécher)"
+        ], materiel: ["digue, cadre, clamp (composite)", "rouleaux de coton, aspiration (verre ionomère)", "brossette ou cupule", "ponce", "sonde"] },
         { cas: "Option A – Composite fluide (Tetric EvoFlow)", titre: "Temps 3 – Mordançage, adhésif et composite", details: [
           { t: "**Mordancer l'émail** avec l'Etch Gel 37 %", sub: ["Sur toute la surface à sceller", "10 à 15 s dans la pratique du service pour le G-Premio Bond ; vérifier la notice de la seringue", "Rincer, puis sécher : l'émail doit être mat, crayeux"] },
           { t: "**Adhésif G-Premio Bond**", sub: ["Appliquer et photopolymériser comme pour une restauration (pratique du service) [[à confirmer avec l'encadrant pour le scellement]]"] },
@@ -417,7 +419,7 @@ window.DISCIPLINES.push({
         ], materiel: ["Fuji Triage", "GC Cavity Conditioner", "Fuji Varnish ou Fuji Coat LC", "lampe à photopolymériser"], validation: "le scellement" },
         { cas: "Pour terminer", titre: "Temps 4 – Contrôle", details: [
           { t: "**Contrôler le scellement**", sub: ["À la sonde : sillons remplis, pas de bulle, pas de bord décollé", "Reprendre ou compléter si besoin"] },
-          { t: "**Retirer la digue**, puis contrôler l'occlusion", sub: ["Papier d'occlusion, retouche d'un excès éventuel"] },
+          { t: "**Retirer la digue ou les cotons**, puis contrôler l'occlusion", sub: ["Papier d'occlusion, retouche d'un excès éventuel"] },
           { t: "**Planifier le suivi**", sub: ["Contrôle de la rétention à chaque visite", "Refaire le scellement s'il est perdu"] }
         ], validation: "le contrôle final" }
       ],
@@ -441,7 +443,7 @@ window.DISCIPLINES.push({
         "**Réaction allergique** aux méthacrylates (rare)"
       ],
       erreurs: [
-        "Sceller **sans digue** ou avec un champ humide en composite",
+        "Poser un composite **sans digue** ou sur un champ humide",
         "**Contaminer l'émail** après le mordançage sans le refaire",
         "Sceller une **lésion cavitaire**",
         "Utiliser **SDR flow+, EQUIA Forte, Ionofil ou Fuji II LC** comme matériau de scellement",
