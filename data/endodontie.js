@@ -36,7 +36,7 @@ window.DISCIPLINES.push({
   nom: "Endodontie",
   sigle: "EN",
   couleur: "#b3262e",
-  description: "Traitement endodontique, retraitement, reconstitution pré-endodontique (RCPE) et urgences pulpaires et péri-apicales : irrigation, médication intracanalaire, obturation.",
+  description: "Traitement endodontique, pulpotomie, retraitement, reconstitution pré-endodontique (RCPE) et urgences pulpaires et péri-apicales : irrigation, médication intracanalaire, obturation.",
   protocoles: [
     {
       id: "traitement-endodontique",
@@ -277,6 +277,122 @@ window.DISCIPLINES.push({
       references: [
         "[Gavriil D, Kakka A, Myers P, O'Connor CJ. Pre-endodontic restoration of structurally compromised teeth: current concepts. Br Dent J 2021;231(6):343-349](https://pmc.ncbi.nlm.nih.gov/articles/PMC8463293) – revue narrative ; les auteurs notent que les données de haute qualité restent limitées",
         "Les produits du service et la place exacte dans la séquence du service restent à confirmer avec l'encadrant."
+      ]
+    },
+    {
+      id: "pulpotomie-permanente",
+      titre: "Pulpotomie sur dent permanente (partielle ou totale)",
+      resume: "Conserver la vitalité d'une dent permanente à pulpe exposée par la carie : retrait de 2 à 3 mm de pulpe (partielle) ou de toute la pulpe camérale (totale), hémostase, ciment silicate de calcium (Biodentine) et restauration étanche. Dents temporaires : voir la fiche pédodontie.",
+      duree: "45 à 60 min",
+      niveau: "Étudiant encadré",
+      statut: "brouillon",
+      sourceType: "Guideline S3 EFCD-ESE-ORCA 2026 (prise en charge de la carie profonde) + notice Biodentine + pratique du service + HAS 2024 et 2026 (antibiotiques) – à valider par le service",
+      maj: "2026-12",
+      hopital: [
+        "**Biodentine** (Septodont) : très utilisée au service pour la **pulpotomie** et le coiffage, chez l'enfant et chez l'adulte",
+        "**Hémostase par compression** à l'hypochlorite de sodium **1 à 6 %** (fiche Septodont reçue du service)",
+        "**Validation par l'encadrant** : avant de placer le matériau sur la pulpe"
+      ],
+      indications: [
+        { t: "**Pulpe exposée pendant le curetage d'une carie profonde** (dent permanente)", sub: [
+          "**Sans symptôme ou pulpite réversible** : coiffage direct **ou** pulpotomie partielle ou totale (grade B, S3 2026)",
+          "**Pulpite irréversible** : pulpotomie **partielle ou totale** (grade B, S3 2026), alternative moins invasive que la pulpectomie ; preuves de faible niveau"
+        ] },
+        "Le choix entre coiffage direct, pulpotomie partielle et totale **repose sur les signes pendant l'intervention** (hémostase, état de la pulpe), pas sur un seul critère",
+        "Dent mature ou immature : les études ne montrent pas de différence nette"
+      ],
+      contreIndications: [
+        "**Nécrose pulpaire**, lésion péri-apicale d'origine endodontique, abcès, fistule : traitement endodontique",
+        "**Saignement impossible à contrôler** malgré une pulpotomie totale : pulpectomie",
+        "**Dent non restaurable**, ou **isolation à la digue impossible**",
+        "**Allergie** à un constituant du matériau",
+        "**Secteur antérieur** : les ciments silicate de calcium peuvent colorer la dent ; en informer le patient",
+        "**Pulpite irréversible** : la notice de la Biodentine demande d'évaluer d'abord la vitalité pulpaire, alors que le guideline S3 2026 admet la pulpotomie : décision avec le senior"
+      ],
+      materiel: [
+        "**Digue**, **loupes** (grossissement), anesthésie locale",
+        "Fraises diamantées stériles, curettes, boulettes de coton stériles",
+        "**Hypochlorite de sodium** à 1 à 6 % pour l'hémostase et le lavage",
+        "**Biodentine** (Septodont), capsule et vibreur",
+        "Restauration : **G-Premio Bond**, **Etch Gel 37 %**, composite (voir la fiche composite postérieure)",
+        "Test de sensibilité, radiographies"
+      ],
+      alertes: [
+        "**Protocole renforcé obligatoire** : **digue**, **lavage antimicrobien**, **grossissement** et **matériau adapté**. Sans lui, le succès peut baisser nettement (S3 2026).",
+        "**Hémostase indispensable** avant de placer la Biodentine : un saignement qui ne s'arrête pas en quelques minutes impose d'aller plus profond (pulpotomie totale), puis, si besoin, de passer à la pulpectomie.",
+        "**Ciment silicate de calcium** (Biodentine) à préférer à l'**hydroxyde de calcium** pour la pulpotomie (grade B, S3 2026) ; Biodentine et MTA donnent des résultats comparables.",
+        "**Taux de succès** : environ **87 %** en moyenne pour la pulpotomie de dent permanente (méta-analyse citée par le S3 2026), soit **92 %** si la pulpe est saine ou réversible et **82 %** en pulpite irréversible : prévenir le patient de l'échec possible.",
+        { t: "**Antibioprophylaxie**", sub: [
+          "**Population générale** : non recommandée pour l'endodontie, pulpotomie comprise (HAS 2026)",
+          "**Patient à haut risque d'endocardite** : pulpotomie d'une dent permanente mature **autorisée avec antibioprophylaxie** (amoxicilline 2 g par voie orale, 1 heure avant ; HAS 2024) ; chez l'enfant, la pulpotomie des dents permanentes immatures aussi"
+        ] },
+        "**Biodentine** : placée **sans compression** sur la pulpe ; éviter l'eau et les fluides pendant la prise initiale (**12 minutes**)."
+      ],
+      etapes: [
+        { cas: "Pour toutes les pulpotomies", titre: "Temps 1 – Diagnostic, indication et accord", details: [
+          { t: "**Symptômes**", sub: ["Douleur provoquée brève : plutôt pulpite réversible", "Douleur spontanée ou prolongée : pulpite irréversible"] },
+          { t: "**Examen**", sub: ["Test de sensibilité au froid (spray CryoPulp), percussion, palpation", "Radiographie rétro-alvéolaire : profondeur de la carie, zone péri-apicale, stade de la racine"] },
+          { t: "**Vérifier qu'il n'y a pas de nécrose** ni de lésion péri-apicale", sub: ["Sinon : traitement endodontique"] },
+          { t: "**Informer** le patient", sub: ["Taux de succès, possibilité d'échec et de traitement endodontique ensuite", "Coloration possible de la dent (surtout antérieure)", "Alternative : pulpectomie"] }
+        ], materiel: ["test de sensibilité", "radiographies"], validation: "le diagnostic et l'indication" },
+        { cas: "Pour toutes les pulpotomies", titre: "Temps 2 – Anesthésie, isolation et accès à la pulpe", details: [
+          "**Anesthésie locale**",
+          { t: "**Protocole renforcé**", sub: ["**Digue** : isolation indispensable", "**Grossissement** : loupes si disponibles", "Désinfecter le champ et la dent à l'hypochlorite"] },
+          { t: "**Éliminer toute la carie** (curetage non sélectif) quand la pulpe est exposée", sub: ["Jusqu'à la dentine dure sur tout le pourtour", "Rincer à l'hypochlorite"] }
+        ], materiel: ["anesthésie locale", "digue", "loupes", "fraises et curettes", "hypochlorite"] },
+        { cas: "Pulpotomie partielle", titre: "Temps 3 – Retrait de 2 à 3 mm de pulpe", details: [
+          { t: "**Retirer la couche superficielle de la pulpe**", sub: ["2 à 3 mm de pulpe exposée, après la préparation de la cavité", "Fraise diamantée stérile ou curette, sous irrigation"] },
+          { t: "**Hémostase par compression**", sub: ["Boulette stérile imbibée d'hypochlorite à 1 à 6 %, appliquée sur la pulpe", "Le saignement doit s'arrêter en quelques minutes"] },
+          { t: "**Si le saignement persiste**", sub: ["Passer à la pulpotomie totale (étape suivante)"] }
+        ], materiel: ["fraise diamantée", "boulettes stériles", "hypochlorite 1 à 6 %"], validation: "l'hémostase avant de placer le matériau" },
+        { cas: "Pulpotomie totale", titre: "Temps 3 – Retrait de toute la pulpe camérale", details: [
+          { t: "**Enlever toute la pulpe de la chambre**", sub: ["Jusqu'aux orifices des canaux ; la pulpe radiculaire est conservée", "Fraise diamantée stérile ou curette, sous irrigation"] },
+          { t: "**Hémostase par compression**", sub: ["Boulette stérile imbibée d'hypochlorite à 1 à 6 %", "Le saignement doit s'arrêter en quelques minutes"] },
+          { t: "**Si le saignement ne s'arrête pas**", sub: ["Le tissu restant est trop inflammé : **pulpectomie** (traitement endodontique)"] }
+        ], materiel: ["fraise diamantée", "boulettes stériles", "hypochlorite 1 à 6 %"], validation: "l'hémostase avant de placer le matériau" },
+        { cas: "Pour toutes les pulpotomies", titre: "Temps 4 – Biodentine", details: [
+          { t: "**Préparer la Biodentine** en capsule", sub: ["5 gouttes de la monodose, vibreur 4 000 à 4 200 oscillations/min pendant 30 s", "Vérifier la consistance, récupérer avec la spatule du coffret"] },
+          { t: "**La placer sur la pulpe** (chambre pulpaire)", sub: ["Directement sur le tissu, **sans compression**", "Bien adaptée aux parois, en remontant dans la cavité"] },
+          { t: "**Respecter la prise**", sub: ["Éviter l'eau et les fluides pendant 12 minutes", "Pression occlusale minimale pendant le durcissement"] }
+        ], materiel: ["Biodentine (capsule et vibreur)", "spatule du coffret"], validation: "le matériau sur la pulpe" },
+        { cas: "Pour toutes les pulpotomies", titre: "Temps 5 – Restauration étanche et radiographie", details: [
+          { t: "**Fin de la 1re séance**", sub: ["Biodentine jusqu'en haut de la cavité, en **sous-occlusion**", "Vérifier l'occlusion", "**Radiographie post-opératoire**"] },
+          { t: "**Restauration définitive**", sub: ["Soit **2e séance 6 semaines plus tard** (évaluer la vitalité, retirer 2 mm de Biodentine, mordançage et adhésif, composite)", "Soit **restauration étanche dans la même séance** au composite sous digue (G-Premio Bond)"] }
+        ], materiel: ["radiographies", "papier à articuler", "G-Premio Bond", "Etch Gel 37 %", "composite"] }
+      ],
+      suivi: [
+        "**Évaluer la vitalité pulpaire** à la 2e séance (6 semaines) si la restauration est différée",
+        "**Contrôle clinique et radiographique** à planifier avec l'encadrant : rythme non précisé par les sources lues",
+        "**Échec** (douleur, fistule, lésion péri-apicale, perte de sensibilité) : traitement endodontique",
+        "Succès jugé sur la **clinique** et la **radiographie** (absence de symptôme et de lésion)"
+      ],
+      consignes: [
+        "**Douleur légère** possible quelques jours : paracétamol seulement si besoin.",
+        "**Éviter de mâcher** sur la dent jusqu'à la restauration définitive.",
+        "**Venir au rendez-vous** de restauration définitive et aux contrôles.",
+        "**Consulter** en cas de douleur spontanée, de gonflement ou de bouton sur la gencive."
+      ],
+      complications: [
+        "**Douleur post-opératoire**",
+        "**Échec** : pulpite persistante, nécrose, lésion péri-apicale",
+        "**Coloration** de la dent par le ciment silicate de calcium",
+        "**Infiltration** si la restauration est défectueuse"
+      ],
+      erreurs: [
+        "Travailler **sans digue** ou sans protocole renforcé",
+        "Placer le matériau **sans hémostase**",
+        "Utiliser de l'**hydroxyde de calcium** à la place d'un ciment silicate de calcium",
+        "**Comprimer** la Biodentine sur la pulpe",
+        "**Laisser un saignement** non contrôlé au lieu de passer à la pulpectomie",
+        "Oublier la **restauration étanche** et la **radiographie** post-opératoire"
+      ],
+      references: [
+        "[Deep caries management: EFCD-ESE-ORCA S3-level clinical practice guideline. Caries Res 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13102370/) : recommandations R3.1, R3.2a, R3.2b, énoncé S3.3 et R4",
+        "[Notice Biodentine capsules (Septodont), copie d'un distributeur](https://www.proclinic.es/media/proclinic-es/annexes/19062_biodentine.pdf)",
+        "[HAS – Prise en charge bucco-dentaire des patients à risque d'endocardite infectieuse (2024)](https://www.has-sante.fr/jcms/p_3507982/fr/prise-en-charge-bucco-dentaire-des-patients-a-risque-d-endocardite-infectieuse-recommandations)",
+        "[HAS – Prescription des antibiotiques en pratique bucco-dentaire (2026)](https://has-sante.fr/jcms/p_3525810/fr/prescription-des-antibiotiques-en-pratique-bucco-dentaire)",
+        "Dent temporaire : voir [la fiche Pulpotomie sur molaire temporaire](#/pedodontie/pulpotomie-temporaire) ; coiffage direct : voir [la fiche Coiffage pulpaire](#/dre/coiffage-pulpaire).",
+        "Le rythme de suivi, les temps d'hémostase et l'instrument de pulpotomie ne sont pas précisés par les sources lues : à confirmer avec l'encadrant."
       ]
     },
     {
