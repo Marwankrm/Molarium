@@ -448,8 +448,8 @@ window.DISCIPLINES.push({
       materiel: [
         "Détartreur ultrasonique **Satelec** (pièce à main **Newtron Slim**) et inserts ; curettes manuelles",
         "**Révélateur de plaque**",
-        "Cupule ou brossette et **pâte à polir** ; bandelettes ou fil pour les faces proximales ; aéropolisseur si le service en dispose [[à préciser]]",
-        "**Vernis fluoré** (par exemple Duraphat, 22 600 ppm de fluor) : produit du service [[à préciser]] ; petit pinceau, sonde ou tampon, pompe à air ou coton",
+        "Cupule ou brossette et **pâte à polir** : **CleanPolish (Kerr)**, pâte à polir à la pierre ponce (composition à confirmer sur la notice Kerr) ; bandelettes ou fil pour les faces proximales ; aéropolisseur si le service en dispose [[à préciser]]",
+        "**Vernis fluoré**, 5 % de fluorure de sodium (22 600 ppm de fluor) : **Duraphat 50 mg/mL (Colgate)** ou **Profluorid Varnish SingleDose 0,40 mL (VOCO)** : produit utilisé au service [[à confirmer]] ; petit pinceau, sonde ou tampon, pompe à air ou coton",
         "Brosse à dents, brossettes interdentaires ou fil pour la démonstration d'hygiène"
       ],
       alertes: [
@@ -458,12 +458,19 @@ window.DISCIPLINES.push({
           "**Patient à haut risque d'endocardite** : détartrage autorisé **avec antibioprophylaxie** (amoxicilline 2 g par voie orale, 1 heure avant le geste ; HAS 2024)",
           "**Risque infectieux augmenté** : au cas par cas (voir [la fiche Détartrage et polissage](#/parodontologie/detartrage-polissage) et [la fiche Antibiotiques](#/tronc-commun/antibiotiques-has-2026))"
         ] },
-        { t: "**Vernis fluoré (Duraphat, RCP)**", sub: [
-          "Dose maximale par application : **0,25 mL** (dents de lait), **0,40 mL** (denture mixte), **0,75 mL** (denture définitive)",
-          "**Éliminer l'excès de plaque et sécher** avant d'appliquer, en **fine couche** ; le vernis s'applique en présence de salive",
-          "**Ne pas brosser ni mastiquer pendant 4 heures** après l'application (aliments liquides et boissons possibles)",
-          "**Le jour de l'application** : pas de gel fluoré à forte concentration ; ensuite, s'abstenir de compléments fluorés (comprimés, gouttes) pendant plusieurs jours",
-          "Éviter de traiter toute la denture chez un sujet **à jeun**"
+        { t: "**Vernis fluoré** (Duraphat : RCP ; Profluorid Varnish : notice VOCO)", sub: [
+          "**Dose** (identique pour les deux) : environ **0,25 mL** en denture temporaire, **0,40 mL** en denture mixte ou permanente (Duraphat jusqu'à 0,75 mL en denture permanente) ; l'unidose Profluorid fait 0,40 mL",
+          "**Fine couche** : une couche épaisse se décolle sans bénéfice",
+          "**Sécher** avant d'appliquer (excès de plaque éliminé) ; le vernis tolère la salive et durcit à son contact ; **humecter** légèrement la surface traitée si besoin (Profluorid)",
+          "**4 heures après l'application** : pas de brossage, pas de fil dentaire, pas d'aliment à mastiquer (liquides possibles), et pas d'alcool (Profluorid)",
+          "**Le jour même** : aucun autre produit fluoré à forte concentration (gel) ; ensuite, pas de comprimés fluorés pendant plusieurs jours",
+          "**Contre-indications communes** : allergie à la **colophane**, inflammation ulcérante de la gencive ou de la muqueuse ; **asthme** (contre-indication du Duraphat ; dyspnée rare chez l'enfant asthmatique avec des vernis comparables)",
+          "La colophane peut gêner la **collage des composites** (Profluorid) : ne pas appliquer sur une surface à coller",
+          "Éviter de traiter toute la denture chez un sujet **à jeun** (Duraphat)"
+        ] },
+        { t: "**Indication selon la notice du produit**", sub: [
+          "**Duraphat** : prévention des caries (récidivantes, évolutives, sillons, décalcification autour des appareils d'orthodontie) et hypersensibilité dentinaire",
+          "**Profluorid Varnish** : la notice cite seulement le traitement des dents hypersensibles et le scellement des tubulis dentinaires. Pour la prévention des caries (HAS), le Duraphat a cette indication : à voir avec le senior pour le produit du service"
         ] },
         "**Le vernis ne remplace pas** le dentifrice fluoré ni l'hygiène quotidienne (voir [la séance de prévention de l'enfant](#/pedodontie/seance-prevention)).",
         "**Insert, puissance et polissage adaptés** pour ne pas abîmer l'émail ni les restaurations."
@@ -489,7 +496,7 @@ window.DISCIPLINES.push({
         { cas: "Si indiqué (risque carieux, orthodontie, hypersensibilité)", titre: "Temps 5 – Vernis fluoré", details: [
           { t: "**Préparer**", sub: ["Éliminer l'excès de plaque, sécher les dents (pompe à air ou coton), un ou deux quadrants à la fois", "Commencer par la mandibule, avant que la salive ne gêne"] },
           { t: "**Appliquer en fine couche**", sub: ["Pinceau, sonde ou tampon, par petites touches", "Sites les plus à risque : sillons, faces proximales, marges des restaurations, autour des brackets, collets sensibles", "Surfaces lisses si décalcification ou lésion évolutive ; faces linguales pas toujours nécessaires"] },
-          { t: "**Respecter la dose**", sub: ["Dents de lait jusqu'à 0,25 mL, denture mixte 0,40 mL, denture définitive 0,75 mL"] },
+          { t: "**Respecter la dose**", sub: ["Dents de lait environ 0,25 mL, denture mixte ou permanente environ 0,40 mL (unidose Profluorid : 0,40 mL)", "Duraphat : jusqu'à 0,75 mL en denture permanente"] },
           "**Ne pas retirer** le film de vernis : il durcit au contact de la salive"
         ], materiel: ["vernis fluoré", "pinceau ou sonde", "pompe à air ou coton"] },
         { cas: "Pour terminer", titre: "Temps 6 – Consignes et suivi", details: [
@@ -504,7 +511,7 @@ window.DISCIPLINES.push({
         "Réévaluer le risque à chaque séance ; en cas de poches ou de saignement persistant, passer à la prise en charge parodontale"
       ],
       consignes: [
-        "**Après le vernis fluoré** : ne pas brosser les dents ni mâcher d'aliments pendant **4 heures** ; boissons et aliments liquides possibles.",
+        "**Après le vernis fluoré** : ne pas brosser les dents, ne pas passer de fil dentaire et ne pas mâcher d'aliments pendant **4 heures** ; boissons et aliments liquides possibles, sans alcool.",
         "Les dents peuvent paraître jaunâtres tant que le film de vernis est en place : c'est normal ; après les 4 heures, le brossage l'élimine.",
         "**Sensibilité** possible au froid quelques jours après le détartrage ; dentifrice pour dents sensibles si besoin.",
         "**Saignement léger** possible le jour même.",
@@ -534,7 +541,8 @@ window.DISCIPLINES.push({
         "[HAS – Prise en charge bucco-dentaire des patients à risque d'endocardite infectieuse (2024)](https://www.has-sante.fr/jcms/p_3507982/fr/prise-en-charge-bucco-dentaire-des-patients-a-risque-d-endocardite-infectieuse-recommandations)",
         "[HAS – Prescription des antibiotiques en pratique bucco-dentaire (2026)](https://has-sante.fr/jcms/p_3525810/fr/prescription-des-antibiotiques-en-pratique-bucco-dentaire)",
         "[Base de données publique des médicaments – Duraphat 50 mg/mL, suspension dentaire (RCP)](https://base-donnees-publique.medicaments.gouv.fr/medicament/60681425/extrait) : doses, contre-indications, consignes",
-        "Le vernis fluoré et la pâte à polir utilisés au service restent à préciser ; les doses données sont celles du vernis Duraphat."
+        "[VOCO – Profluorid Varnish, mode d'emploi (FR)](https://www.proclinic.es/media/proclinic-es/annexes/profluorid_varnish_ifu_es_en_de_fr_it.pdf) : indications, dose, consignes, précautions",
+        "La notice de la pâte CleanPolish (Kerr) n'a pas été trouvée : sa composition reste à confirmer. Le vernis utilisé au service (Duraphat ou Profluorid Varnish) reste à confirmer."
       ]
     }
   ]
