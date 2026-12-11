@@ -322,7 +322,7 @@ window.DISCIPLINES.push({
     },
     {
       id: "pulpotomie-temporaire",
-      titre: "Pulpotomie sur molaire temporaire",
+      titre: "Pulpotomie sur dent temporaire",
       resume: "Conserver une molaire temporaire à pulpe vitale après exposition carieuse : anesthésie, digue, amputation de la pulpe camérale, hémostase, Biodentine (ciment silicate de calcium) et restauration étanche. EAPD 2022, AAPD 2026 et Biodentine du service.",
       duree: "30 à 40 min",
       niveau: "Étudiant encadré",
