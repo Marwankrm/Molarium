@@ -51,7 +51,7 @@ window.DISCIPLINES.push({
         "Brosse à dents adaptée à l'âge (manuelle ou électrique), mâchoire ou typodont pour la démonstration",
         "Échantillons ou exemples de dentifrices fluorés (1 000 ppm et 1 450 ppm)",
         "Support écrit pour les parents (alimentation, brossage, dentifrice) et carnet ou invitation M'T dents",
-        "Si risque élevé : **vernis fluoré** et matériel de scellement : produits du service [[à préciser]]",
+        "Si risque élevé : **vernis fluoré** ([Duraphat](#/materiaux/duraphat-colgate), indiqué pour la prévention des caries) et matériel de scellement [[à préciser]]",
         "Révélateur de plaque si le service en dispose [[à préciser]]"
       ],
       alertes: [
@@ -90,11 +90,11 @@ window.DISCIPLINES.push({
           { t: "**Dentifrice sans fluor**", sub: ["Non recommandé comme substitut"] }
         ] },
         { cas: "Si risque carieux élevé ou besoins particuliers", titre: "Temps 5 – Mesures professionnelles selon le risque", details: [
-          { t: "**Vernis fluoré**", sub: ["Dents temporaires et permanentes", "2 à 4 fois par an, à 3 à 6 mois d'intervalle, en complément du dentifrice"] },
+          { t: "**Vernis fluoré**", sub: ["Dents temporaires et permanentes", "2 à 4 fois par an, à 3 à 6 mois d'intervalle, en complément du dentifrice", "Produit pour la prévention des caries : Duraphat (voir [la séance de prophylaxie](#/pedodontie/seance-prophylaxie))"] },
           { t: "**Gel fluoré ou bain de bouche**", sub: ["À partir de 6 ans seulement, selon le risque", "Capacité à recracher nécessaire (gel déconseillé avant 6 ans)"] },
           { t: "**Scellement des sillons** (résine) des molaires permanentes", sub: ["Autour de 6 et 12 ans, à l'éruption des molaires ; en priorité si risque élevé", "Peut être associé au vernis fluoré (voir [la fiche Scellement de sillons](#/pedodontie/scellement-sillons))"] },
           { t: "**Lésions actives difficiles à soigner**", sub: ["Fluorure diamine d'argent, technique de Hall sur molaires temporaires (voir [la fiche Carie profonde](#/pedodontie/carie-profonde-temporaire))", "Informer de la coloration noire due au fluorure diamine d'argent"] }
-        ], materiel: ["vernis fluoré", "matériel de scellement"] },
+        ], materiel: ["vernis fluoré Duraphat", "matériel de scellement"] },
         { cas: "Pour terminer (tous les enfants)", titre: "Temps 6 – Conclure et organiser le suivi", details: [
           { t: "**Rappeler les trois messages**", sub: ["Se brosser les dents deux fois par jour, dont le soir", "Utiliser un dentifrice fluoré adapté à l'âge", "Limiter les aliments sucrés et le grignotage"] },
           { t: "**Vérifier la compréhension**", sub: ["Faire reformuler les messages aux parents et à l'enfant"] },
@@ -161,8 +161,8 @@ window.DISCIPLINES.push({
       materiel: [
         "Détartreur ultrasonique **Satelec** (pièce à main **Newtron Slim**) et inserts ; curettes manuelles",
         "**Révélateur de plaque**",
-        "Cupule ou brossette et **pâte à polir** : **CleanPolish (Kerr)**, pâte à polir à la pierre ponce (composition à confirmer sur la notice Kerr) ; bandelettes ou fil pour les faces proximales ; aéropolisseur si le service en dispose [[à préciser]]",
-        "**Vernis fluoré**, 5 % de fluorure de sodium (22 600 ppm de fluor) : **Duraphat 50 mg/mL (Colgate)** ou **Profluorid Varnish SingleDose 0,40 mL (VOCO)**  : les deux sont disponibles au service ; petit pinceau, sonde ou tampon, pompe à air ou coton",
+        "Cupule ou brossette et **pâte à polir** : [CleanPolish (Kerr)](#/materiaux/cleanpolish-kerr), pâte à polir à la pierre ponce (composition à confirmer sur la notice Kerr) ; bandelettes ou fil pour les faces proximales ; aéropolisseur si le service en dispose [[à préciser]]",
+        "**Vernis fluoré**, 5 % de fluorure de sodium (22 600 ppm de fluor) : [Duraphat 50 mg/mL (Colgate)](#/materiaux/duraphat-colgate) ou [Profluorid Varnish SingleDose 0,40 mL (VOCO)](#/materiaux/profluorid-varnish-voco) : les deux sont disponibles au service ; petit pinceau, sonde ou tampon, pompe à air ou coton",
         "Brosse à dents, brossettes interdentaires ou fil pour la démonstration d'hygiène"
       ],
       alertes: [
@@ -204,15 +204,16 @@ window.DISCIPLINES.push({
           { t: "**Contrôler**", sub: ["Sonde et lumière : plus de tartre ni de dépôt rugueux", "Caries cervicales, débords et restaurations inadaptées : à corriger ou à planifier"] }
         ], materiel: ["ultrasons et inserts", "curettes"] },
         { titre: "Temps 4 – Déplaquage et polissage", details: [
-          { t: "**Polir les surfaces dentaires**", sub: ["Cupule ou brossette avec la pâte, en mouvements courts, sans échauffement", "Faces proximales : bandelettes ou fil"] },
+          { t: "**Polir les surfaces dentaires**", sub: ["Cupule ou brossette avec la pâte CleanPolish, en mouvements courts, sans échauffement", "Faces proximales : bandelettes ou fil"] },
           { t: "**Vérifier**", sub: ["Rincer, puis repasser le révélateur : plus de plaque résiduelle", "Reprendre les zones colorées"] }
-        ], materiel: ["cupule ou brossette", "pâte à polir", "révélateur de plaque"], validation: "le résultat du détartrage et du polissage" },
+        ], materiel: ["cupule ou brossette", "pâte CleanPolish", "révélateur de plaque"], validation: "le résultat du détartrage et du polissage" },
         { cas: "Si indiqué (risque carieux, orthodontie, hypersensibilité)", titre: "Temps 5 – Vernis fluoré", details: [
+          { t: "**Choisir le vernis**", sub: ["Prévention des caries : Duraphat (c'est son indication)", "Hypersensibilité dentinaire : Duraphat ou Profluorid Varnish"] },
           { t: "**Préparer**", sub: ["Éliminer l'excès de plaque, sécher les dents (pompe à air ou coton), un ou deux quadrants à la fois", "Commencer par la mandibule, avant que la salive ne gêne"] },
           { t: "**Appliquer en fine couche**", sub: ["Pinceau, sonde ou tampon, par petites touches", "Sites les plus à risque : sillons, faces proximales, marges des restaurations, autour des brackets, collets sensibles", "Surfaces lisses si décalcification ou lésion évolutive ; faces linguales pas toujours nécessaires"] },
           { t: "**Respecter la dose**", sub: ["Dents de lait environ 0,25 mL, denture mixte ou permanente environ 0,40 mL (unidose Profluorid : 0,40 mL)", "Duraphat : jusqu'à 0,75 mL en denture permanente"] },
           "**Ne pas retirer** le film de vernis : il durcit au contact de la salive"
-        ], materiel: ["vernis fluoré", "pinceau ou sonde", "pompe à air ou coton"] },
+        ], materiel: ["Duraphat ou Profluorid Varnish", "pinceau ou sonde", "pompe à air ou coton"] },
         { cas: "Pour terminer", titre: "Temps 6 – Consignes et suivi", details: [
           { t: "**Consignes après le vernis**", sub: ["Pas de brossage ni d'aliments à mastiquer pendant 4 heures, liquides possibles", "Pas de gel fluoré fort ce jour-là, pas de compléments fluorés les jours suivants"] },
           { t: "**Consignes générales**", sub: ["Brossage deux fois par jour avec un dentifrice fluoré, nettoyage interdentaire", "Limiter les prises sucrées et le grignotage"] },

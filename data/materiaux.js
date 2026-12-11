@@ -1609,9 +1609,128 @@ window.MATERIAUX = {
      ]
     }
    ]
+  },
+  {
+   "id": "prevention",
+   "titre": "Prévention et prophylaxie : vernis fluorés et pâte à polir",
+   "produits": [
+    {
+     "id": "duraphat-colgate",
+     "nom": "Duraphat 50 mg/mL (Colgate)",
+     "type": "Vernis fluoré : suspension dentaire de fluorure de sodium à 5 % (22 600 ppm de fluor), médicament",
+     "statut": "lue",
+     "ind": [
+      "**Prévention des caries** de l'adulte et de l'enfant : caries récidivantes (marges), évolution du processus carieux, **caries des puits et sillons**, décalcification autour des appareils orthodontiques",
+      "**Hypersensibilité dentinaire** (2 à 3 applications en quelques jours)"
+     ],
+     "ci": [
+      "Allergie au **fluorure de sodium** ou à la **colophane**",
+      "**Gingivite ulcérative**, **stomatite**, **asthme bronchique**",
+      "**Grossesse et allaitement** : déconseillé (33,8 % d'éthanol)",
+      "Tubes : contiennent du **latex** (allergie)",
+      "Éviter de traiter toute la denture chez un sujet **à jeun** ; le jour de l'application, pas de gel fluoré à forte concentration ; pas de compléments fluorés pendant plusieurs jours"
+     ],
+     "met": [
+      "**Dose par application** : **0,25 mL** (dents de lait, 5,65 mg de fluor), **0,40 mL** (denture mixte, 9,04 mg), **0,75 mL** (denture définitive, 16,95 mg)",
+      "**Éliminer l'excès de plaque et sécher** ; appliquer en **fine couche**, par petites touches, au pinceau, à la sonde ou au tampon, **en présence de salive** possible",
+      "Commencer par la **mandibule**, avant que la salive ne gêne ; la face linguale n'est pas toujours nécessaire",
+      "**Sillons** : une goutte le long de la fissure avec la canule ; **faces proximales** : canule entre les dents, sur les deux faces et l'occlusale ; marges de restaurations et autour des brackets possibles",
+      "Renouveler **tous les 6 mois**, ou **tous les 3 mois** si besoin",
+      "**4 heures** sans brossage ni mastication (liquides possibles) ; le film ne doit pas être enlevé trop tôt ; si besoin il s'enlève au brossage et au rinçage"
+     ],
+     "ret": [
+      "La **couleur jaune** aide à contrôler l'application",
+      "Les instruments et vêtements souillés se nettoient à l'**alcool**"
+     ],
+     "src": [
+      {
+       "t": "RCP Duraphat 50 mg/mL, suspension dentaire (base de données publique des médicaments)",
+       "u": "https://base-donnees-publique.medicaments.gouv.fr/medicament/60681425/extrait"
+      }
+     ],
+     "alias": [
+      "Duraphat"
+     ]
+    },
+    {
+     "id": "profluorid-varnish-voco",
+     "nom": "Profluorid Varnish SingleDose 0,40 mL (VOCO)",
+     "type": "Vernis fluoré : suspension éthanolique de fluorure de sodium à 5 % (22,6 mg de fluor par mL), unidose de 0,40 mL, marqué CE",
+     "statut": "lue",
+     "ind": [
+      "Traitement des **dents hypersensibles**",
+      "**Scellement des tubulis dentinaires** dans les cavités préparées ou sur les surfaces radiculaires sensibles",
+      "La notice ne cite **pas** la prévention des caries (c'est l'indication du Duraphat)"
+     ],
+     "ci": [
+      "Allergie connue à la **colophane** (colophonium)",
+      "**Inflammation ulcérante** de la gencive ou de la muqueuse buccale",
+      "**Dyspnée** rare chez des enfants asthmatiques avec des produits comparables ; œdèmes rares, **nausées** après un traitement intensif",
+      "Pas d'autre produit fluoré le même jour ; pas de comprimés fluorés pendant quelques jours ; **ne pas avaler**",
+      "La colophane peut gêner la **polymérisation et l'adhésion des composites**"
+     ],
+     "met": [
+      "**Dose** : environ **0,25 mL** en denture temporaire, environ **0,40 mL** en denture mixte ou permanente ; une denture complète demande 0,25 à 0,40 mL",
+      "**Nettoyer** les surfaces, **éliminer le tartre**, **enlever l'humidité et la salive**",
+      "Appliquer en **fine couche** (une couche épaisse se décolle sans bénéfice), puis **humecter** légèrement (rinçage léger ou salive) pour la prise",
+      "**4 heures** sans aliment solide, sans alcool, sans brossage ni fil dentaire",
+      "Hypersensibilité : le vernis peut être retiré avec une brossette souple ou du fil, puis rinçage à l'eau chaude (notice)",
+      "Arômes de l'unidose : caramel, cerise, menthe, melon ; stockage entre 4 et 23 °C"
+     ],
+     "ret": [
+      "Consistance **collante**, normale pour son indication",
+      "Pour la **prévention des caries**, le **Duraphat** a cette indication ; utiliser Profluorid pour cela sort de sa notice : à voir avec le senior"
+     ],
+     "src": [
+      {
+       "t": "Mode d'emploi VOCO Profluorid Varnish (multilingue, français inclus)",
+       "u": "https://www.proclinic.es/media/proclinic-es/annexes/profluorid_varnish_ifu_es_en_de_fr_it.pdf"
+      }
+     ],
+     "alias": [
+      "Profluorid Varnish",
+      "Profluorid"
+     ]
+    },
+    {
+     "id": "cleanpolish-kerr",
+     "nom": "CleanPolish (Kerr)",
+     "type": "Pâte à polir de prophylaxie, à la pierre ponce (tube de 45 à 50 g selon les revendeurs)",
+     "statut": "abs",
+     "ind": [
+      "Nettoyage et polissage des **dents naturelles** et des obturations (métal, amalgame, or, plastique), d'après les fiches de revendeurs",
+      "Premier temps de polissage ; la pâte **SuperPolish** (Kerr) donne ensuite plus de brillant"
+     ],
+     "ci": [
+      "Non trouvées (notice Kerr non lue)"
+     ],
+     "met": [
+      "En cupule ou brossette, mouvements courts, sans échauffer la dent",
+      "Un revendeur la décrit **sans fluor** et à l'anis : à confirmer sur la boîte"
+     ],
+     "ret": [
+      "**Notice officielle non trouvée** : composition exacte (fluor, taille des grains de pierre ponce) à confirmer sur la boîte du service",
+      "Rincer et sécher avant d'appliquer un **vernis fluoré**"
+     ],
+     "src": [
+      {
+       "t": "Fiche revendeur (non officielle) : CleanPolish 50 g",
+       "u": "https://edenta.eu/pastes/cleanpolish-50g"
+      }
+     ],
+     "alias": [
+      "CleanPolish",
+      "Clean Polish"
+     ]
+    }
+   ]
   }
  ],
  "choix": [
+  {
+   "t": "Séance de prophylaxie : vernis fluoré",
+   "x": "**Duraphat** pour la **prévention des caries** (sillons, marges, appareils orthodontiques), dose 0,25 mL en denture temporaire, 0,40 mL en mixte, jusqu'à 0,75 mL en définitive ; **Profluorid Varnish** (notice : hypersensibilité). Polissage avant le vernis avec **CleanPolish**. 4 heures sans brosser ni mastiquer après le vernis."
+  },
   {
    "t": "Provisoire d'un accès endodontique",
    "x": "**IRM** ou **CVI photopolymérisable** (choix du service). Lire les limites : l'IRM contient de l'**eugénol** (le retirer avant un composite ou un ciment résine) ; en laboratoire, aucun matériau n'est parfait et une **double couche** améliore l'étanchéité. Pas d'essai clinique trouvé comparant IRM et CVI."
