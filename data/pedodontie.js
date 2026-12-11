@@ -1,4 +1,20 @@
 window.DISCIPLINES = window.DISCIPLINES || [];
+// Choix du matériau de scellement parmi les produits du service.
+var SEAL_CHOIX = {
+  titre: "Quel matériau de scellement parmi ceux du service ?", court: "Choix du matériau", icone: "tooth",
+  intro: "Les produits du service ne sont **pas tous prévus pour sceller des sillons**. Seuls **Tetric EvoFlow** (composite fluide) et **Fuji Triage** (verre ionomère) sont retenus.",
+  table: {
+    cols: ["Produit du service", "Type", "Pour le scellement de sillons"],
+    rows: [
+      ["**Tetric EvoFlow** (Ivoclar)", "Composite fluide", "**Retenu (option A)** : la notice de son successeur Evetric Flow cite le scellement étendu des sillons, **champ sec obligatoire** ; notice du Tetric EvoFlow du service à vérifier"],
+      ["**Fuji Triage** (GC), capsule", "Verre ionomère à prise rapide", "**Retenu (option B)** : « protection des sillons » dans ses indications ; tolère l'humidité ; teinte rose photopolymérisable"],
+      ["SDR flow+ (Dentsply Sirona)", "Composite fluide bulk fill", "**Non adapté** : indiqué comme base en classes I et II, en couches de 4 mm à recouvrir"],
+      ["EQUIA Forte HT Fil + Coat (GC)", "Verre hybride de restauration", "**Non prévu** : restauration des classes I, II et V"],
+      ["Ionofil Molar AC (VOCO)", "Verre ionomère de restauration", "**Non prévu** : restauration (classe V, dents temporaires, classe II sans contrainte)"],
+      ["Fuji II LC (GC)", "Verre ionomère modifié par résine", "**Non prévu** : restauration des classes III et V"]
+    ]
+  }
+};
 // Repères d'usage du dentifrice fluoré : HAS, novembre 2026 (tableau 6 de la synthèse et §5.5.1 de l'argumentaire).
 var PREV_DENTIFRICE = {
   titre: "Dentifrice fluoré : concentration et quantité (HAS 2026)", court: "Dentifrice fluoré par âge", icone: "tooth",
@@ -336,22 +352,110 @@ window.DISCIPLINES.push({
     },
     {
       id: "scellement-sillons",
-      titre: "Scellement de sillons",
-      resume: "Mesure préventive sur molaires définitives à risque : sélection, isolation, collage, contrôle.",
-      duree: "15 à 20 min / dent",
-      niveau: "Étudiant",
+      titre: "Scellement de sillons (composite fluide ou CVI)",
+      resume: "Barrière physique sur les sillons des molaires permanentes, sous digue : composite fluide (Tetric EvoFlow) quand l'isolation est sèche, verre ionomère (Fuji Triage) quand elle est difficile, avec les produits du service.",
+      duree: "Selon le nombre de dents",
+      niveau: "Étudiant encadré",
       statut: "brouillon",
-      sourceType: "À compléter par le service",
-      maj: "2026-11",
-      indications: ["Molaires permanentes à sillons profonds chez un enfant à risque carieux", "Dents récemment sorties"],
-      contreIndications: ["Lésion carieuse cavitaire (restauration nécessaire)", "Isolation impossible"],
-      etapes: [
-        { titre: "Sélection et nettoyage", details: ["Évaluer le risque carieux", "Nettoyage des sillons et rinçage"] },
-        { titre: "Isolation", details: ["Digue ou cotons et aspiration continue", "Séchage soigneux"] },
-        { titre: "Mordançage et collage", details: ["Mordançage / adhésif selon le produit", "Application du **composite fluide** ; photopolymérisation"] },
-        { titre: "Contrôle", details: ["Rétention et occlusion", "Contrôle à chaque visite"] }
+      annexes: [SEAL_CHOIX],
+      sourceType: "Recommandation HAS 2026 (prévention de la carie) + guideline ADA/AAPD 2016 + Cochrane 2017 + notices GC (Fuji Triage) et Ivoclar (Evetric Flow) + pratique du service (mordançage, adhésif) – à valider par le service",
+      maj: "2026-12",
+      indications: [
+        { t: "**Molaires permanentes**", sub: ["**Premières molaires vers 6 ans**, **deuxièmes molaires vers 11-13 ans**, à l'éruption", "**Proposé en priorité aux enfants à risque carieux élevé** (HAS 2026)", "Sillons profonds ou difficiles à nettoyer"] },
+        { t: "**Surfaces concernées**", sub: ["Surface occlusale **saine** ou avec une **lésion non cavitaire** (ADA/AAPD 2016 : recommandation forte pour les molaires permanentes)", "Molaires temporaires : possible (ADA/AAPD 2016)"] },
+        "Le scellement peut être associé à un **vernis fluoré** selon le risque (HAS 2026)"
       ],
-      references: ["Aucune source externe n'a encore été intégrée à cette fiche : protocole et matériaux du service à renseigner."]
+      contreIndications: [
+        "**Lésion cavitaire** ou carie dentinaire : restauration ou soin adapté, pas de scellement simple",
+        "**Signe pulpaire**, douleur, fistule",
+        "**Allergie** aux méthacrylates (composite) ou au verre ionomère (CVI)",
+        "**Isolation impossible** : ne pas poser un composite ; voir l'option CVI et le senior"
+      ],
+      materiel: [
+        "**Digue** : cadre, clamp adapté à la molaire (parfois clamp pour molaire en éruption), pince porte-clamp",
+        "Brossette ou cupule avec de la **ponce et de l'eau** ; sonde exploratrice ; aspiration, seringue à air",
+        "**Option A** : composite fluide **Tetric EvoFlow** (Ivoclar), mordançage **Etch Gel** 37 % (Henry Schein) et adhésif **G-Premio Bond** (GC), lampe à photopolymériser",
+        "**Option B** : verre ionomère **Fuji Triage** en capsule (GC), **GC Cavity Conditioner** (facultatif), vernis de protection (**Fuji Varnish**, **Fuji Coat LC** ou **G-Coat Plus**), lampe à photopolymériser",
+        "Papier d'occlusion, fraise diamantée extra-fine ou pointe silicone pour la finition"
+      ],
+      alertes: [
+        "**Digue systématique** : elle isole la dent, protège le patient du mordançage et améliore la rétention. Le composite **ne se pose pas sans champ sec**.",
+        { t: "**Choix du matériau** (voir [l'annexe](#annexe-0))", sub: [
+          "**Composite fluide** si la dent est entièrement sortie et que le champ reste sec : meilleure rétention",
+          "**Verre ionomère (Fuji Triage)** si l'isolation est difficile (dent en éruption, gencive qui recouvre le sillon) : il supporte l'humidité",
+          "Aucun matériau n'est supérieur sur le plan de la prévention de la carie (ADA/AAPD 2016, preuves de très faible qualité) ; le **verre ionomère se perd plus souvent** que la résine : prévoir les contrôles"
+        ] },
+        "**Ne pas utiliser** pour sceller : SDR flow+ (base), EQUIA Forte, Ionofil Molar AC, Fuji II LC (matériaux de restauration).",
+        "**Mordançage de l'émail obligatoire avant une résine** ; si la salive touche l'émail mordancé, **refaire le mordançage**.",
+        "**Surfaces à vérifier avant de sceller** : une carie cavitaire ne se scelle pas ; en cas de doute, radiographie et avis du senior.",
+        "**Tetric EvoFlow du service** : la notice lue est partielle. L'Evetric Flow, son successeur, impose un **champ sec** et des couches de **2 mm au plus** : vérifier la notice de la seringue."
+      ],
+      etapes: [
+        { cas: "Pour toutes les dents", titre: "Temps 1 – Sélection de la dent et choix du matériau", details: [
+          { t: "**Vérifier l'indication**", sub: ["Molaire permanente, sillons profonds, risque carieux", "Pas de cavité, pas de douleur, radiographie si doute"] },
+          { t: "**Choisir le matériau** (voir [l'annexe](#annexe-0))", sub: ["Dent entièrement sortie, champ sec possible : option A, composite fluide", "Dent en éruption, isolation difficile : option B, verre ionomère Fuji Triage"] },
+          "**Informer** l'enfant et les parents, obtenir leur accord"
+        ], validation: "l'indication et le choix du matériau" },
+        { cas: "Pour toutes les dents", titre: "Temps 2 – Nettoyage et pose de la digue", details: [
+          { t: "**Nettoyer les sillons**", sub: ["Brossette ou cupule avec de la ponce et de l'eau, sonde pour dégager les sillons", "Rincer abondamment"] },
+          { t: "**Poser la digue**", sub: ["Clamp sur la molaire à sceller, digue isolant la dent et les dents voisines", "Vérifier l'étanchéité autour de la dent"] },
+          "**Sécher** la surface occlusale"
+        ], materiel: ["digue, cadre, clamp", "brossette ou cupule", "ponce", "sonde"] },
+        { cas: "Option A – Composite fluide (Tetric EvoFlow)", titre: "Temps 3 – Mordançage, adhésif et composite", details: [
+          { t: "**Mordancer l'émail** avec l'Etch Gel 37 %", sub: ["Sur toute la surface à sceller", "10 à 15 s dans la pratique du service pour le G-Premio Bond ; vérifier la notice de la seringue", "Rincer, puis sécher : l'émail doit être mat, crayeux"] },
+          { t: "**Adhésif G-Premio Bond**", sub: ["Appliquer et photopolymériser comme pour une restauration (pratique du service) [[à confirmer avec l'encadrant pour le scellement]]"] },
+          { t: "**Appliquer le composite fluide**", sub: ["Embout de la seringue plongé dans le matériau pour éviter les bulles", "Remplir les sillons en couche mince (2 mm au plus), sans déborder des sillons", "Chasser les bulles avec la sonde"] },
+          { t: "**Photopolymériser**", sub: ["20 s à 500-900 mW/cm² (notice du successeur Evetric Flow) ; vérifier la notice de la seringue"] }
+        ], materiel: ["Etch Gel 37 %", "G-Premio Bond", "Tetric EvoFlow", "lampe à photopolymériser"], validation: "le mordançage et le composite" },
+        { cas: "Option B – Verre ionomère (Fuji Triage)", titre: "Temps 3 – Verre ionomère Fuji Triage", details: [
+          { t: "**Conditionner** (facultatif, pour plus de rétention)", sub: ["GC Cavity Conditioner pendant 10 s, puis rinçage abondant"] },
+          { t: "**Sécher sans dessécher**", sub: ["Tamponner au coton ou souffler doucement : la surface doit rester brillante, humide"] },
+          { t: "**Préparer et appliquer** Fuji Triage", sub: ["Capsule : activer juste avant le mélange et utiliser aussitôt, selon la notice de la capsule", "Film mince étalé dans les puits et fissures au pinceau ou à l'applicateur, embout dans le matériau (pas de bulles)"] },
+          { t: "**Faire prendre**", sub: ["Teinte rose : photopolymériser 20 à 40 s (lampe de plus de 700 mW/cm²) ou laisser prendre environ 4 minutes", "Teinte blanche : prise chimique seulement"] },
+          { t: "**Protéger**", sub: ["Fuji Varnish (séché à l'air) ou Fuji Coat LC / G-Coat Plus (photopolymérisé), sur le scellement et ses bords"] },
+          { t: "**Finition** si besoin", sub: ["À partir de 4 minutes (photopolymérisé) ou 6 minutes (prise chimique), sous spray, fraise diamantée extra-fine ou pointe silicone", "Remettre le vernis de protection"] }
+        ], materiel: ["Fuji Triage", "GC Cavity Conditioner", "Fuji Varnish ou Fuji Coat LC", "lampe à photopolymériser"], validation: "le scellement" },
+        { cas: "Pour terminer", titre: "Temps 4 – Contrôle", details: [
+          { t: "**Contrôler le scellement**", sub: ["À la sonde : sillons remplis, pas de bulle, pas de bord décollé", "Reprendre ou compléter si besoin"] },
+          { t: "**Retirer la digue**, puis contrôler l'occlusion", sub: ["Papier d'occlusion, retouche d'un excès éventuel"] },
+          { t: "**Planifier le suivi**", sub: ["Contrôle de la rétention à chaque visite", "Refaire le scellement s'il est perdu"] }
+        ], validation: "le contrôle final" }
+      ],
+      suivi: [
+        "**Contrôler la rétention à chaque visite** et refaire le scellement perdu ; une surveillance régulière est nécessaire (HAS 2026)",
+        "**Verre ionomère** : contrôles plus rapprochés, car il se perd plus vite que la résine ; envisager de le remplacer par un composite quand la dent est sortie",
+        "**Carie sous un scellement** : dépister à la radiographie et à l'examen, traiter la lésion",
+        "Associer **dentifrice fluoré**, hygiène et conseils alimentaires (voir [la séance de prévention](#/pedodontie/seance-prevention))"
+      ],
+      consignes: [
+        "Le scellement protège les **sillons**, il ne remplace pas le brossage : **dentifrice fluoré matin et soir**.",
+        "**Éviter de mordre** des aliments très durs ou collants.",
+        "**Revenir au contrôle** : le scellement doit être vérifié à chaque visite.",
+        "**Prévenir** si le scellement se détache ou si la dent fait mal."
+      ],
+      complications: [
+        "**Perte du scellement**, plus fréquente avec le verre ionomère (risque de perte environ 5 fois supérieur à celui de la résine sur 2 à 3 ans ; preuves de très faible qualité, ADA/AAPD 2016)",
+        "**Bulle ou défaut** de remplissage laissant un sillon exposé",
+        "**Excès occlusal** : gêne, surocclusion",
+        "**Carie sous le scellement** si une lésion n'avait pas été vue",
+        "**Réaction allergique** aux méthacrylates (rare)"
+      ],
+      erreurs: [
+        "Sceller **sans digue** ou avec un champ humide en composite",
+        "**Contaminer l'émail** après le mordançage sans le refaire",
+        "Sceller une **lésion cavitaire**",
+        "Utiliser **SDR flow+, EQUIA Forte, Ionofil ou Fuji II LC** comme matériau de scellement",
+        "**Oublier le contrôle** de l'occlusion et de la rétention",
+        "Ne pas **revoir** l'enfant ni refaire un scellement perdu"
+      ],
+      references: [
+        "[HAS – Évaluation des stratégies de prévention de la carie dentaire (novembre 2026)](https://www.has-sante.fr/jcms/p_4607035/fr/evaluation-des-strategies-de-prevention-de-la-carie-dentaire-recommandation-sante-publique) : scellement des molaires permanentes, vers 6 et 12 ans, en priorité si risque élevé",
+        "[Wright JT et al. Evidence-based clinical practice guideline for the use of pit-and-fissure sealants. JADA / Pediatr Dent 2016](https://www.aapd.org/globalassets/assets/piis0002817716304731-sealants-cpg.pdf) : matériaux, rétention, isolation",
+        "[Cochrane – Ahovuo-Saloranta A et al. Pit and fissure sealants for preventing dental decay in permanent teeth (2017)](https://www.cochrane.org/CD001830)",
+        "[GC – Fuji Triage, mode d'emploi](https://gc.dental/europe/sites/europe.gc.dental/files/products/downloads/fujitriage/ifu/22211_IFU_Fuji_Triage_W.pdf) : version poudre-liquide ; la capsule du service suit sa notice",
+        "[Ivoclar – Evetric Flow, mode d'emploi (successeur du Tetric EvoFlow)](https://dentstore.ro/img/cms/EvetricFlow_eIFU_16spr_REV0%20(1).pdf) : scellement étendu des sillons, champ sec, temps de photopolymérisation",
+        "Les notices de la capsule Fuji Triage et du Tetric EvoFlow du service, ainsi que les temps de mordançage, restent à confirmer avec l'encadrant."
+      ]
     }
   ]
 });
