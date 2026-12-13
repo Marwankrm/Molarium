@@ -34,7 +34,7 @@ window.DISCIPLINES.push({
   nom: "Odontologie pédiatrique",
   sigle: "PE",
   couleur: "#c2255c",
-  description: "Soins de l'enfant : prévention de la carie (séance de prévention, séance de prophylaxie, HAS 2026), carie profonde des dents temporaires (EAPD), pulpotomie, scellement de sillons.",
+  description: "Soins de l'enfant : prévention de la carie (séance de prévention, séance de prophylaxie, HAS 2026), MEOPA, carie profonde des dents temporaires (EAPD), pulpotomie, scellement de sillons.",
   protocoles: [
     {
       id: "seance-prevention",
@@ -274,6 +274,123 @@ window.DISCIPLINES.push({
         "[Base de données publique des médicaments – Duraphat 50 mg/mL, suspension dentaire (RCP)](https://base-donnees-publique.medicaments.gouv.fr/medicament/60681425/extrait) : doses, contre-indications, consignes",
         "[VOCO – Profluorid Varnish, mode d'emploi (FR)](https://www.proclinic.es/media/proclinic-es/annexes/profluorid_varnish_ifu_es_en_de_fr_it.pdf) : indications, dose, consignes, précautions",
         "La notice de la pâte CleanPolish (Kerr) n'a pas été trouvée : sa composition reste à confirmer. Les deux vernis (Duraphat et Profluorid Varnish) sont disponibles au service ; la fiche suit leurs notices."
+      ]
+    },
+    {
+      id: "meopa",
+      titre: "MEOPA : sédation consciente au fauteuil",
+      resume: "Mélange équimolaire oxygène et protoxyde d'azote (Kalinox 50 %/50 %) inhalé au masque pour détendre l'enfant, l'adolescent ou le patient anxieux ou handicapé pendant les soins : indications, contre-indications, préparation, déroulement, surveillance, sécurité.",
+      duree: "Au moins 3 minutes d'inhalation avant le soin ; 60 minutes au plus en continu par jour",
+      niveau: "Praticien formé au MEOPA ; étudiant sous sa supervision",
+      statut: "brouillon",
+      sourceType: "RCP Kalinox 50 %/50 % (base de données publique des médicaments, 2026) + information MACSF sur la formation – à valider par le service",
+      maj: "2026-12",
+      indications: [
+        { t: "**Sédation pour les soins dentaires** (RCP)", sub: ["**Nourrissons, enfants et adolescents**", "**Patients anxieux**", "**Patients handicapés**"] },
+        "**Analgésie de courte durée** pour un acte douloureux ou une douleur légère à modérée, chez l'adulte et l'enfant de plus d'un mois",
+        "**Moins efficace avant 3 ans** : la concentration nécessaire est plus élevée chez le très jeune enfant (RCP)",
+        "**Ce n'est pas une anesthésie** : à 50 %, il n'y a aucun effet anesthésique (RCP) ; l'anesthésie locale reste prévue pour les soins qui l'exigent"
+      ],
+      contreIndications: [
+        "**Patient nécessitant une ventilation à l'oxygène pur**",
+        "**Hypertension intracrânienne** ; anomalie neurologique récente et inexpliquée",
+        "**Altération de la conscience** empêchant la coopération",
+        { t: "**Air piégé dans le corps** (le protoxyde d'azote diffuse dans les cavités gazeuses)", sub: ["Traumatisme crânien ou maxillo-facial, pneumothorax, bulles d'emphysème, embolie gazeuse", "Plongée sous-marine récente, accident de décompression", "Chirurgie de l'oreille moyenne, de l'oreille interne ou des sinus", "Distension gazeuse abdominale", "Gaz oculaire récent (SF6, C3F8, C2F6) : au moins 3 mois et tant qu'une bulle persiste"] },
+        "**Carence connue en vitamine B12 ou en folates**, non supplémentée"
+      ],
+      materiel: [
+        "**Bouteille de MEOPA 50 %/50 %** (Kalinox) : produit et conditionnement du service [[à préciser]]",
+        "**Manodétendeur-débitmètre** spécifique du mélange, à 170 bar",
+        "**Masque nasal** (soins dentaires, débit continu) ou **masque naso-buccal avec valve à la demande** ; **ballon réservoir** en débit contrôlé",
+        "**Système de récupération des gaz usagés** ou ventilation du local",
+        "Moyens de **surveillance** et d'**urgence** du service (oxygène, aspiration) [[à préciser]]",
+        "**Aide opératoire formée** : une tierce personne est recommandée"
+      ],
+      alertes: [
+        { t: "**Prérequis (France)**", sub: [
+          "**Formation spécifique** au MEOPA reconnue par l'Ordre des chirurgiens-dentistes, puis demande d'**aptitude** (attestation de formation et formation aux gestes d'urgence de moins de 5 ans)",
+          "**Locaux adaptés** et personnel formé dont les connaissances sont réévaluées",
+          "Le Kalinox est un **médicament** : prescription et délivrance réglementées"
+        ] },
+        "**Arrêter l'administration dès la perte du contact verbal** : retirer le masque et attendre le retour du contact (RCP).",
+        "**Surveillance continue** du patient pendant toute l'administration ; le patient doit rester détendu, respirer normalement et répondre à des ordres simples.",
+        "**Auto-administration à privilégier** : avec une valve à la demande, le patient lâche le masque s'il est trop sédaté. Le **débit continu** expose à une sédation profonde : réservé à une personne formée.",
+        "**Médicaments dépresseurs du système nerveux central** (morphiniques, benzodiazépines) : risque de sédation profonde, de désaturation, de vomissements : **surveillance renforcée**.",
+        "**Éviter l'hyperventilation** (mouvements anormaux).",
+        "**Stockage** : jamais en dessous de 0 °C (séparation des gaz et risque d'hypoxie) ; ne pas utiliser une bouteille suspecte d'avoir gelé ; **FiO2 jamais inférieure à 21 %**.",
+        "**Comburant** : aucun corps gras ni huile sur le matériel, à l'écart de toute flamme ou source d'ignition.",
+        "**Protéger l'équipe** : récupération des gaz usagés ou ventilation, pour rester sous les limites d'exposition professionnelle.",
+        "**Mésusage** : le protoxyde d'azote est recherché à des fins récréatives ; une administration prolongée ou répétée peut entraîner abus ou dépendance."
+      ],
+      etapes: [
+        { titre: "Temps 1 – Évaluation et information", details: [
+          { t: "**Vérifier l'indication**", sub: ["Anxiété, comportement, handicap ; âge du patient", "Soin prévu : le MEOPA est-il la meilleure option ?"] },
+          { t: "**Rechercher les contre-indications** à l'anamnèse", sub: ["Air piégé : traumatisme, plongée récente, chirurgie de l'oreille ou des sinus, gaz oculaire", "Atteinte neurologique récente, hypertension intracrânienne", "Carence en vitamine B12 ou facteurs de risque : régime végétarien, alcool, anémie, gastrite atrophique, méthotrexate"] },
+          { t: "**Médicaments**", sub: ["Morphiniques, benzodiazépines : surveillance renforcée"] },
+          { t: "**Expliquer** au patient et aux parents le but, l'effet et le mode d'administration", sub: ["Respirer normalement par le nez", "Sensations possibles : fourmillements, détente, euphorie, somnolence"] },
+          "**Recueillir l'accord** des parents ou du patient"
+        ], validation: "l'indication et l'absence de contre-indication" },
+        { titre: "Temps 2 – Préparation du matériel et du local", details: [
+          { t: "**Bouteille**", sub: ["Stockée à plus de 0 °C ; bouteille pleine laissée 48 heures à l'horizontale entre 10 et 30 °C avant usage", "Fixée et arrimée, robinet fermé tant qu'on n'utilise pas"] },
+          { t: "**Circuit**", sub: ["Manodétendeur-débitmètre adapté, état du joint vérifié", "Masque à la bonne taille ; valve à la demande ou ballon réservoir"] },
+          { t: "**Local et équipe**", sub: ["Récupération des gaz usagés ou ventilation en marche", "Aide opératoire formée présente", "Matériel d'urgence à portée"] }
+        ], materiel: ["bouteille de MEOPA", "manodétendeur-débitmètre", "masque et valve", "récupération des gaz"] },
+        { titre: "Temps 3 – Familiarisation et début de l'inhalation", details: [
+          { t: "**Présenter le masque** à l'enfant", sub: ["Le laisser le toucher, le tenir lui-même si possible"] },
+          { t: "**Installer le masque** sur le nez", sub: ["Masque nasal pour les soins dentaires", "Régler le débit selon la ventilation du patient (ballon réservoir en débit contrôlé)"] },
+          { t: "**Faire respirer normalement**", sub: ["Rester en contact verbal avec le patient", "Éviter l'hyperventilation"] }
+        ], materiel: ["masque nasal", "ballon réservoir"] },
+        { titre: "Temps 4 – Attendre l'effet (au moins 3 minutes)", details: [
+          { t: "**Au moins 3 minutes d'inhalation** avant de commencer le soin", sub: ["L'efficacité n'est complète qu'après ce délai"] },
+          { t: "**Vérifier l'état**", sub: ["Patient détendu, respiration normale, répond aux ordres simples"] }
+        ], validation: "le patient prêt à recevoir le soin" },
+        { titre: "Temps 5 – Pendant le soin", details: [
+          { t: "**Faire le soin** en continuant l'inhalation", sub: ["Masque nasal : administration en continu", "Masque naso-buccal : périodes de 20 à 30 s, masque remonté sur le nez pendant ces périodes"] },
+          { t: "**Surveiller sans arrêt**", sub: ["Respiration, couleur, réponse aux ordres simples", "Perte du contact verbal : retirer le masque jusqu'à la reprise du contact", "Cyanose : arrêter immédiatement et appeler à l'aide"] },
+          { t: "**Aide opératoire**", sub: ["Surveille le patient et maintient le masque si le patient ne peut pas le tenir, sans contrainte physique forte"] }
+        ], materiel: ["matériel du soin", "surveillance"], astuce: "Une anesthésie locale reste nécessaire pour les actes douloureux : le MEOPA seul n'anesthésie pas." },
+        { titre: "Temps 6 – Fin de l'inhalation et récupération", details: [
+          { t: "**Retirer le masque** et fermer l'arrivée du gaz", sub: ["Le retour à l'état initial est rapide, sans effet qui persiste"] },
+          { t: "**Repos de 5 minutes sur le fauteuil**", sub: ["Surveiller jusqu'au retour de l'état normal"] },
+          { t: "**Rechercher les effets indésirables**", sub: ["Nausées, vomissements, vertiges, maux de tête, douleur d'oreille"] },
+          { t: "**Noter dans le dossier**", sub: ["Durée d'inhalation, débit, déroulement, effets éventuels"] }
+        ] }
+      ],
+      suivi: [
+        "**Repos de 5 minutes** après l'arrêt, puis retour à l'état de vigilance d'avant avant de quitter le cabinet ; un patient qui doit conduire reste surveillé jusqu'à la disparition des effets (RCP)",
+        "**Durée** : 60 minutes au plus en continu par jour ; en cas de répétition, pas plus de 15 jours de suite (RCP)",
+        "**Administration répétée ou prolongée** : penser à la vitamine B12 (supplémentation recommandée par le RCP)",
+        "**Déclarer** tout effet indésirable grave (pharmacovigilance)"
+      ],
+      consignes: [
+        "**Rester au calme** quelques minutes après le soin, le temps que les effets disparaissent.",
+        "**Nausées ou vertiges** passagers possibles : le dire à l'équipe.",
+        "**Après un MEOPA**, ne pas conduire ni utiliser de machines tant que la vigilance n'est pas revenue.",
+        "**Signaler** une douleur d'oreille, un mal de tête ou toute sensation anormale persistante."
+      ],
+      complications: [
+        "**Nausées, vomissements** (fréquents)",
+        "**Agitation, angoisse, euphorie, rêves, hallucinations, fourmillements, sédation excessive** (peu fréquents)",
+        "**Vertiges, maux de tête, douleur d'oreille** si la trompe d'Eustache est bouchée",
+        "**Dépression respiratoire** chez le jeune enfant (rare)",
+        "**Hypoxie** si le mélange s'est séparé (bouteille exposée au froid) : cyanose, arrêt de l'administration, ventilation à l'air ambiant ou à l'oxygène",
+        "**Troubles liés à la vitamine B12** après une exposition prolongée ou répétée : anémie, atteinte neurologique"
+      ],
+      erreurs: [
+        "Utiliser le MEOPA **sans formation** ni **locaux adaptés**",
+        "Ne pas rechercher les **contre-indications** (air piégé, plongée récente, gaz oculaire, atteinte neurologique)",
+        "Commencer le soin **avant 3 minutes** d'inhalation",
+        "**Laisser le masque** malgré la perte du contact verbal",
+        "Travailler **sans récupération** des gaz usagés ni ventilation",
+        "Utiliser une bouteille **gelée** ou mal stockée",
+        "Oublier l'**anesthésie locale** pour un acte douloureux",
+        "**Dépasser 60 minutes** en continu par jour"
+      ],
+      references: [
+        "[Base de données publique des médicaments – KALINOX 50 %/50 %, gaz médicinal comprimé (RCP, mis à jour 2026)](https://base-donnees-publique.medicaments.gouv.fr/medicament/67577233/extrait) : indications, posologie, contre-indications, précautions, stockage",
+        "[MACSF – MEOPA au cabinet dentaire : prescription et délivrance régulées](https://www.macsf.fr/responsabilite-professionnelle/actes-de-soins-et-technique-medicale/sedation-consciente-utilisation-meopa-cabinet-dentaire) : formation, aptitude, locaux",
+        "Les règles du service (jeûne, surveillance par oxymètre, matériel, dossier) ne figurent pas dans le RCP : à confirmer avec l'encadrant.",
+        "Le RCP ne parle pas de jeûne avant l'administration."
       ]
     },
     {
