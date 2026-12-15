@@ -474,7 +474,7 @@ window.DISCIPLINES.push({
         { t: "**Restauration de la cavité sous la couronne** : verre ionomère **Fuji II LC** (GC) ou **Ionofil Molar AC** (VOCO), composite fluide **Tetric EvoFlow** (Ivoclar)", v: ["conventionnelle", "zircone"] },
         { t: "**Scellement de toutes les couronnes** (métallique conventionnelle, technique de Hall, zircone) : **Fuji PLUS** (GC), ciment verre ionomère modifié par résine en capsule, avec son **Conditioner**", soin: "**Scellement** : **Fuji PLUS** (GC), ciment verre ionomère modifié par résine en capsule, avec son **Conditioner**" },
         { t: "Conventionnelle et zircone : **anesthésie locale**, digue ou isolation, fraises diamantées de réduction, sonde", v: ["conventionnelle", "zircone"], soin: "**Anesthésie locale**, digue ou isolation, fraises diamantées de réduction, sonde" },
-        { t: "Technique de Hall : **séparateurs orthodontiques** ou fil dentaire, compas d'épaisseur", v: "hall", soin: "**Séparateurs orthodontiques** ou fil dentaire, compas d'épaisseur" },
+        { t: "Technique de Hall : **séparateurs orthodontiques** ou fil dentaire", v: "hall", soin: "**Séparateurs orthodontiques** ou fil dentaire" },
         "Papier d'occlusion, radiographies rétro-alvéolaires"
       ],
       alertes: [
@@ -509,7 +509,7 @@ window.DISCIPLINES.push({
           { t: "**Pas d'anesthésie, pas de curetage, pas de préparation**", sub: ["La carie est **scellée** sous la couronne et isolée de la bouche"] },
           { t: "**Séparer les dents si les contacts sont serrés**", sub: ["Séparateur orthodontique ou fil dentaire, laissé environ **5 jours**", "Poser la couronne à un autre rendez-vous"] },
           { t: "**Choisir la couronne**", sub: ["Elle recouvre **toutes les cuspides**", "Sensation de **rebond** jusqu'aux contacts, sans les dépasser"] }
-        ], materiel: ["couronnes métalliques", "séparateurs orthodontiques", "compas"], validation: "la taille de la couronne" },
+        ], materiel: ["couronnes métalliques", "séparateurs orthodontiques"], validation: "la taille de la couronne" },
         { cas: "Couronne métallique : technique de Hall", titre: "Temps 3 – Scellement par pression", details: [
           { t: "**Remplir** la couronne de Fuji PLUS", sub: ["Capsule activée 2 s et mélangée 10 s, extrudée dans la couronne", "Si la cavité est large, un peu de ciment au fond de la cavité"] },
           { t: "**Placer** la couronne régulièrement sur la dent", sub: ["Faire **mordre fermement** l'enfant pour l'enfoncer", "Sinon, **pression du doigt**"] },
