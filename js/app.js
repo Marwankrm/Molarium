@@ -154,9 +154,9 @@
   DISCIPLINES.forEach(function (d) {
     d.protocoles.forEach(function (p) {
       p._d = d; p._key = d.id + '/' + p.id;
-      var parts = [d.nom, p.titre, p.resume, flatItems(p.indications).join(' '), (p.materiel || []).join(' '), flatItems(p.alertes).join(' '), (p.consignes || []).join(' ')];
+      var parts = [d.nom, p.titre, p.resume, flatItems(p.indications).join(' '), (p.materiel || []).map(matT).join(' '), flatItems(p.alertes).join(' '), (p.consignes || []).join(' ')];
       (p.annexes || []).forEach(function (x) { parts.push(x.titre, x.intro || ''); (x.table ? x.table.rows : []).forEach(function (r) { parts.push(r.join(' ')); }); (x.sections || []).forEach(function (z) { parts.push(z.titre, z.texte || '', (z.items || []).join(' ')); }); });
-      (p.etapes || []).forEach(function (s) { parts.push(s.titre, flatItems(s.details).join(' '), (s.materiel || []).join(' '), s.astuce || ''); });
+      (p.etapes || []).forEach(function (s) { parts.push(s.titre, flatItems(s.details).join(' '), (s.materiel || []).map(matT).join(' '), s.astuce || ''); });
       p._hay = norm(plain(parts.join(' ')));
       ALL.push(p);
     });
@@ -545,7 +545,7 @@
         if (s.details && s.details.length) body.appendChild(ul(s.details));
         if (s.materiel && s.materiel.length) {
           var m = el('div', { class: 'mat' }, [el('span', { class: 'lbl' }, [icon('box', 15, '2'), document.createTextNode('Matériel')])]);
-          s.materiel.forEach(function (x) { m.appendChild(el('span', { class: 'm' }, [rich(x)])); }); body.appendChild(m);
+          s.materiel.forEach(function (x) { m.appendChild(el('span', { class: 'm' }, [rich(matT(x))])); }); body.appendChild(m);
         }
         if (s.validation) body.appendChild(el('div', { class: 'valid' }, [icon('check', 18, '2.6'), el('span', null, [el('strong', { text: 'À faire valider par l\'encadrant' }), document.createTextNode(typeof s.validation === 'string' ? ' : ' + s.validation : '')])]));
         if (s.astuce) body.appendChild(el('div', { class: 'tip' }, [icon('bulb', 18, '2'), el('span', null, [el('strong', { text: 'À retenir : ' }), rich(s.astuce)])]));
@@ -615,6 +615,36 @@
 
   // --- liste de matériel (« Préparer la séance ») ---
   // ---------- mode soin : plein écran, préparation du matériel, une étape à la fois, minuteurs ----------
+  // ---------- options d'une fiche (techniques ou matériaux alternatifs) ----------
+  function varOpts(p) { return p.variantes && p.variantes.options && p.variantes.options.length > 1 ? p.variantes.options : null; }
+  function varKey(d, p) { return 'var:' + d.id + ':' + p.id; }
+  function varMatch(v, c) { if (v == null || !c) return true; return Array.isArray(v) ? v.indexOf(c) >= 0 : v === c; }
+  function varText(it, c) {
+    if (it && typeof it === 'object') { var sn = it.soin; if (c && sn) return typeof sn === 'object' ? (sn[c] || it.t) : sn; return it.t; }
+    return it;
+  }
+  function varList(items, c) {
+    var out = [];
+    (items || []).forEach(function (it) {
+      if (it && typeof it === 'object') {
+        if (!varMatch(it.v, c)) return;
+        var o = { t: varText(it, c) }; if (it.sub) o.sub = varList(it.sub, c); out.push(o);
+      } else out.push(it);
+    });
+    return out;
+  }
+  function mats(items, c) {
+    var out = [];
+    (items || []).forEach(function (x) { if (x && typeof x === 'object' && !varMatch(x.v, c)) return; out.push(varText(x, c)); });
+    return out;
+  }
+  function matT(x) { return x && typeof x === 'object' ? x.t : x; }
+  function stepIn(p, st, c) {
+    var o = varOpts(p); if (!o || !c || !st.cas) return true;
+    for (var i = 0; i < o.length; i++) if ((o[i].cas || []).indexOf(st.cas) >= 0) return o[i].id === c;
+    return true;
+  }
+
   var DUR_SKIP = /\/\s*min\b|mW|par jour|en continu|au plus|au maximum|maximum|séance|\bmL\b|×|jours?\b|semaines?|mois\b|\bans\b|°/i;
   function parseDurs(raw) {
     var t = String(raw || '').replace(/[\d\s]+(?:à\s*[\d\s]+)?oscillations\s*\/\s*min/i, ' ');
@@ -646,31 +676,59 @@
     var E = p.etapes || [];
     var opener = document.activeElement, closed = false, wake = null;
 
+    // options (techniques ou matériaux alternatifs) : le matériel et les étapes ne montrent que l'option choisie
+    var opts = varOpts(p), varKeyS = varKey(d, p), choice = null;
+    if (opts) { choice = load(varKeyS, null); var okc = false; opts.forEach(function (x) { if (x.id === choice) okc = true; }); if (!okc) choice = null; }
+    var vis = [];
+    function computeVis() { vis = []; E.forEach(function (s, i) { if (stepIn(p, s, choice)) vis.push(i); }); }
+    computeVis();
+    function dets(i) {
+      var out = [];
+      (E[i].details || []).forEach(function (t, j) {
+        if (t && typeof t === 'object' && !varMatch(t.v, choice)) return;
+        out.push({ j: j, item: varList([t], choice)[0] });
+      });
+      return out;
+    }
+    function posOf(i) { return vis.indexOf(i); }
+    function nextOf(i) { if (i === -2) return null; if (i === -1) return vis.length ? vis[0] : null; var q = posOf(i); return q >= 0 && q < vis.length - 1 ? vis[q + 1] : null; }
+    function prevOf(i) { if (i <= -1) return null; var q = posOf(i); if (q > 0) return vis[q - 1]; return hasPrep ? -1 : null; }
+    function isLast(i) { return i >= 0 && nextOf(i) === null; }
+
     // matériel à préparer : liste générale, puis matériel propre à chaque étape (sans doublon)
-    var prepGroups = [], prepTotal = 0;
-    (function () {
-      var seen = {};
+    var prepGroups = [], prepTotal = 0, hasPrep = false;
+    function computePrep() {
+      prepGroups = []; prepTotal = 0;
+      var seen = [];
       function add(title, items) {
         var out = [];
-        (items || []).forEach(function (t) { var kk = norm(plain(t)); if (!seen[kk]) { seen[kk] = 1; out.push({ t: t, k: kk }); } });
+        mats(items, choice).forEach(function (t) {
+          var kk = norm(plain(t)), dup = false;
+          var toks = kk.split(/[^a-z0-9]+/).filter(function (w) { return w.length >= 4; });
+          seen.forEach(function (x) { if (x.indexOf(kk) >= 0 || (toks.length && toks.every(function (w) { return x.indexOf(w) >= 0; }))) dup = true; });
+          if (!dup) { seen.push(kk); out.push({ t: t, k: kk }); }
+        });
         if (out.length) { prepGroups.push({ title: title, items: out }); prepTotal += out.length; }
       }
       add(p.materiel && p.materiel.length ? 'Pour toute la séance' : null, p.materiel);
-      E.forEach(function (s, i) { var lab = stepLabel(s.titre, i); add((lab.kind ? lab.kind + ' ' + lab.n + ' · ' : '') + lab.title, s.materiel); });
-    })();
-    var hasPrep = prepTotal > 0, FIRST = hasPrep ? -1 : 0;
+      E.forEach(function (s, i) { if (vis.indexOf(i) < 0) return; var lab = stepLabel(s.titre, i); add((lab.kind ? lab.kind + ' ' + lab.n + ' · ' : '') + lab.title, s.materiel); });
+      hasPrep = prepTotal > 0;
+    }
+    computePrep();
+    function firstPos() { return opts && !choice ? -2 : (hasPrep ? -1 : (vis.length ? vis[0] : 0)); }
+    var FIRST = firstPos();
 
-    function nAct(i) { return (E[i].details || []).length; }
-    function nChecked(i) { var c = 0; for (var j = 0; j < nAct(i); j++) if (acts[i + '.' + j]) c++; return c; }
+    function nAct(i) { return dets(i).length; }
+    function nChecked(i) { var c = 0; dets(i).forEach(function (x) { if (acts[i + '.' + x.j]) c++; }); return c; }
     function isDone(i) { return !!done[i]; }
     function persist() { save(storeKey, done); save(actsKey, acts); }
-    function nDone() { var c = 0; for (var i = 0; i < E.length; i++) if (isDone(i)) c++; return c; }
+    function nDone() { var c = 0; vis.forEach(function (i) { if (isDone(i)) c++; }); return c; }
     function nPrep() { var c = 0; prepGroups.forEach(function (g) { g.items.forEach(function (x) { if (prepChecked[x.k]) c++; }); }); return c; }
     var cur = FIRST;
-    if (o.start != null) cur = o.start;
-    else {
-      var started = false; for (var s0 = 0; s0 < E.length; s0++) if (isDone(s0) || nChecked(s0)) started = true;
-      if (started || !hasPrep) { cur = 0; for (var s1 = 0; s1 < E.length; s1++) if (!isDone(s1)) { cur = s1; break; } }
+    if (o.start != null && (!opts || choice)) cur = o.start;
+    else if (!opts || choice) {
+      var started = false; vis.forEach(function (i) { if (isDone(i) || nChecked(i)) started = true; });
+      if (started || !hasPrep) { cur = vis.length ? vis[0] : 0; for (var s1 = 0; s1 < vis.length; s1++) if (!isDone(vis[s1])) { cur = vis[s1]; break; } }
     }
 
     var wrap = el('div', { class: 'soin', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Mode soin' });
@@ -678,21 +736,24 @@
     var side = el('aside', { class: 'soin-side', 'aria-label': 'Liste des étapes' });
     var main = el('main', { class: 'soin-main' });
     var progLbl = el('span', { class: 'l' }), progRight = el('span', { class: 'r' }), segsBox = el('div', { class: 'soin-segs', role: 'presentation' });
-    var prevB = el('button', { class: 'soin-btn soin-prev', type: 'button', 'aria-label': 'Étape précédente', onclick: function () { go(cur - 1); } });
-    var nextB = el('button', { class: 'soin-btn primary', type: 'button', onclick: function () { if (cur >= E.length - 1) close(); else go(cur + 1); } });
+    var prevB = el('button', { class: 'soin-btn soin-prev', type: 'button', 'aria-label': 'Étape précédente', onclick: function () { var q = prevOf(cur); if (q != null) go(q); } });
+    var nextB = el('button', { class: 'soin-btn primary', type: 'button', onclick: function () { if (cur === -2) return; var q = nextOf(cur); if (q == null) close(); else go(q); } });
+    var varBar = el('div', { class: 'soin-var', hidden: true });
     var rows = [], sideItems = [], segs = [], doneBox = null, stepBtn = null, countLbl = null, prepRows = [], prepAllB = null, prepCount = null;
 
     function arrow(dir) { return el('span', { class: 'soin-arr ' + dir }, [icon('chev', 22, '2.6')]); }
 
     function go(i) {
-      if (i < FIRST || i >= E.length) return;
+      if (i === -2) { if (!opts) return; }
+      else if (i === -1) { if (!hasPrep) return; }
+      else if (vis.indexOf(i) < 0) return;
       var dir = i > cur ? 'next' : 'prev';
       cur = i; wrap.classList.remove('side-open'); build(dir); main.scrollTop = 0;
     }
 
     function replay(node, cls) { if (!node) return; node.classList.remove(cls); void node.offsetWidth; node.classList.add(cls); }
     function toggleAct(j) {
-      var k = cur + '.' + j, was = !!done[cur];
+      var dj = dets(cur)[j], k = cur + '.' + dj.j, was = !!done[cur];
       if (acts[k]) delete acts[k]; else acts[k] = true;
       if (nAct(cur) && nChecked(cur) === nAct(cur)) done[cur] = true; else delete done[cur];
       try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) {}
@@ -722,8 +783,13 @@
     }
 
     function paint() {
-      var total = E.length, n = nDone();
-      if (cur === -1) {
+      var total = vis.length, n = nDone();
+      varBar.hidden = !(opts && choice && cur !== -2);
+      if (cur === -2) {
+        progLbl.textContent = 'Choix de l\'option'; progRight.textContent = '';
+        nextB.classList.remove('ready'); nextB.disabled = true;
+      } else if (cur === -1) {
+        nextB.disabled = false;
         progLbl.textContent = 'Préparation du matériel';
         progRight.textContent = nPrep() + ' / ' + prepTotal + ' prêts';
         prepRows.forEach(function (r) {
@@ -736,13 +802,15 @@
         if (doneBox) doneBox.hidden = !all;
         nextB.classList.toggle('ready', all);
       } else {
-        progLbl.textContent = 'Étape ' + (cur + 1) + ' sur ' + total;
+        nextB.disabled = false;
+        progLbl.textContent = 'Étape ' + (posOf(cur) + 1) + ' sur ' + total;
         progRight.textContent = n + ' terminée' + (n > 1 ? 's' : '');
+        var dd = dets(cur);
         rows.forEach(function (r, j) {
-          var on = !!acts[cur + '.' + j];
+          var on = !!(dd[j] && acts[cur + '.' + dd[j].j]);
           r.classList.toggle('on', on); r.setAttribute('aria-checked', on ? 'true' : 'false');
         });
-        var firstOpen = -1; rows.forEach(function (r, j) { if (firstOpen < 0 && !acts[cur + '.' + j]) firstOpen = j; });
+        var firstOpen = -1; rows.forEach(function (r, j) { if (firstOpen < 0 && !(dd[j] && acts[cur + '.' + dd[j].j])) firstOpen = j; });
         rows.forEach(function (r, j) { r.classList.toggle('next', j === firstOpen); });
         if (countLbl) countLbl.textContent = nChecked(cur) + ' / ' + nAct(cur);
         if (doneBox) doneBox.hidden = !isDone(cur);
@@ -762,23 +830,32 @@
         it.c.textContent = txt;
         if (i === cur) it.b.setAttribute('aria-current', 'step'); else it.b.removeAttribute('aria-current');
       });
-      prevB.disabled = cur <= FIRST;
+      prevB.disabled = prevOf(cur) == null;
+      if (opts && choice) { varBar.textContent = ''; varBar.appendChild(el('span', { class: 'vl', text: optOf(choice).titre })); varBar.appendChild(el('button', { type: 'button', class: 'vc', onclick: function () { go(-2); } }, [document.createTextNode('Changer')])); }
     }
+    function optOf(id) { var r = null; (opts || []).forEach(function (x) { if (x.id === id) r = x; }); return r || { titre: '' }; }
 
     function buildSegs() {
       segsBox.textContent = ''; segs = [];
-      for (var i = FIRST; i < E.length; i++) {
-        (function (i) {
-          var b = el('button', { class: 'seg', type: 'button', 'aria-label': i === -1 ? 'Préparation du matériel' : 'Aller à l\'étape ' + (i + 1), onclick: function () { go(i); } }, [el('i')]);
-          segsBox.appendChild(b); segs.push({ i: i, b: b });
-        })(i);
-      }
+      var seq2 = []; if (hasPrep) seq2.push(-1); vis.forEach(function (i) { seq2.push(i); });
+      seq2.forEach(function (i) {
+        var b = el('button', { class: 'seg', type: 'button', 'aria-label': i === -1 ? 'Préparation du matériel' : 'Aller à l\'étape ' + (posOf(i) + 1), onclick: function () { go(i); } }, [el('i')]);
+        segsBox.appendChild(b); segs.push({ i: i, b: b });
+      });
     }
 
     function buildSide() {
       side.textContent = ''; sideItems = [];
       side.appendChild(el('div', { class: 'soin-side-head' }, [el('h2', { text: 'Étapes' }), el('button', { class: 'soin-x', type: 'button', 'aria-label': 'Fermer la liste', onclick: function () { wrap.classList.remove('side-open'); } }, [icon('close', 20)])]));
       var list = el('ol', { class: 'soin-steps' });
+      if (opts) {
+        var b00 = el('button', { type: 'button', class: 'prep', onclick: function () { go(-2); } }, [
+          el('span', { class: 'dot' }, [icon('list', 15, '2.4')]),
+          el('span', { class: 'ttl' }, [el('small', { text: 'Option choisie' }), document.createTextNode(choice ? optOf(choice).titre : 'Choisir l\'option')]),
+          el('span', { class: 'cnt', text: choice ? 'changer' : '' })
+        ]);
+        list.appendChild(el('li', null, [b00]));
+      }
       if (hasPrep) {
         var c0 = el('span', { class: 'cnt' });
         var b0 = el('button', { type: 'button', class: 'prep', onclick: function () { go(-1); } }, [
@@ -788,9 +865,11 @@
         ]);
         list.appendChild(el('li', null, [b0])); sideItems.push({ i: -1, b: b0, c: c0 });
       }
-      E.forEach(function (s, i) {
-        var lab = stepLabel(s.titre, i);
-        if (s.cas && (i === 0 || E[i - 1].cas !== s.cas)) list.appendChild(el('li', { class: 'soin-cas', text: s.cas }));
+      var lastCas = null;
+      vis.forEach(function (i) {
+        var s = E[i], lab = stepLabel(s.titre, i);
+        if (s.cas && s.cas !== lastCas) list.appendChild(el('li', { class: 'soin-cas', text: s.cas }));
+        lastCas = s.cas || null;
         var c = el('span', { class: 'cnt' });
         var b = el('button', { type: 'button', onclick: function () { go(i); } }, [
           el('span', { class: 'dot' }, [icon('check', 14, '3')]),
@@ -802,7 +881,9 @@
       side.appendChild(list);
       side.appendChild(el('button', { class: 'soin-reset', type: 'button', text: 'Remettre à zéro', onclick: function () {
         if (!window.confirm('Remettre toutes les cases de cette fiche à zéro ?')) return;
-        done = {}; acts = {}; prepChecked = {}; persist(); save(prepKey, prepChecked); go(FIRST); paint();
+        done = {}; acts = {}; prepChecked = {}; persist(); save(prepKey, prepChecked);
+        if (opts) { choice = null; save(varKeyS, null); }
+        rebuildAll(); go(FIRST);
       } }));
     }
 
@@ -908,14 +989,44 @@
       main.textContent = ''; rows = []; doneBox = null; stepBtn = null; countLbl = null; prepRows = []; prepAllB = null; prepCount = null;
       closePop();
       var inner = el('div', { class: 'soin-in' });
-      if (cur === -1) buildPrep(inner); else buildStep(inner);
+      if (cur === -2) buildChoice(inner); else if (cur === -1) buildPrep(inner); else buildStep(inner);
       if (dir) inner.classList.add('enter-' + dir);
       main.appendChild(inner);
       prevB.textContent = ''; prevB.appendChild(arrow('l'));
       nextB.textContent = '';
-      if (cur === -1) { nextB.appendChild(el('span', { text: 'Commencer le soin' })); nextB.appendChild(arrow('r')); }
-      else { nextB.appendChild(el('span', { text: cur >= E.length - 1 ? 'Terminer' : 'Étape suivante' })); if (cur < E.length - 1) nextB.appendChild(arrow('r')); }
+      if (cur === -2) { nextB.appendChild(el('span', { text: 'Choisissez une option' })); }
+      else if (cur === -1) { nextB.appendChild(el('span', { text: 'Commencer le soin' })); nextB.appendChild(arrow('r')); }
+      else { nextB.appendChild(el('span', { text: isLast(cur) ? 'Terminer' : 'Étape suivante' })); if (!isLast(cur)) nextB.appendChild(arrow('r')); }
       paint();
+    }
+
+    // choix de l'option : le matériel et les étapes s'adaptent
+    function choose(id) {
+      choice = id; save(varKeyS, id);
+      rebuildAll();
+      var first = hasPrep ? -1 : (vis.length ? vis[0] : 0);
+      cur = -99; go(first);
+    }
+    function rebuildAll() { computeVis(); computePrep(); FIRST = firstPos(); buildSegs(); buildSide(); }
+    function buildChoice(inner) {
+      var V = p.variantes;
+      inner.appendChild(el('div', { class: 'soin-head' }, [
+        el('span', { class: 'soin-num prep' }, [icon('list', 26, '2.1')]),
+        el('div', { class: 'soin-head-t' }, [el('p', { class: 'soin-eyebrow', text: 'Avant de commencer' }), el('h2', { class: 'soin-h', text: V.question || 'Quelle option ?' })])
+      ]));
+      if (V.aide) inner.appendChild(el('p', { class: 'soin-note', text: V.aide }));
+      var list = el('ul', { class: 'soin-opts' });
+      opts.forEach(function (x) {
+        var card = el('button', { class: 'soin-opt' + (choice === x.id ? ' on' : ''), type: 'button', onclick: function () { choose(x.id); } }, [
+          el('span', { class: 'ot' }, [el('strong', { text: x.titre }), x.sous ? el('small', { text: x.sous }) : null]),
+          el('span', { class: 'oc' }, [icon('chev', 22, '2.6')])
+        ]);
+        list.appendChild(el('li', null, [card]));
+      });
+      inner.appendChild(list);
+      if (V.annexe != null && (p.annexes || [])[V.annexe]) {
+        inner.appendChild(el('button', { class: 'soin-optinfo', type: 'button', onclick: function () { openAnnexe(V.annexe); } }, [icon('book', 18, '2'), el('span', { text: 'Comment choisir ? Voir le tableau' })]));
+      }
     }
 
     function buildPrep(inner) {
@@ -957,8 +1068,8 @@
         countLbl = el('span', { class: 'soin-count' });
         inner.appendChild(el('div', { class: 'soin-countrow' }, [el('span', { text: 'Actions' }), countLbl]));
         var list = el('ul', { class: 'soin-acts' });
-        (s.details || []).forEach(function (t, j) {
-          var obj = t && typeof t === 'object', txt = obj ? t.t : t;
+        dets(cur).forEach(function (dj, j) {
+          var t = dj.item, obj = t && typeof t === 'object', txt = obj ? t.t : t;
           var txtBox = el('div', { class: 'txt' }, [el('div', { class: 'main' }, [rich(txt)])]);
           if (obj && t.sub && t.sub.length) txtBox.appendChild(ul(t.sub));
           addChips(txtBox, plain(txt).replace(/\s+/g, ' ').trim());
@@ -974,12 +1085,12 @@
       }
       if (s.materiel && s.materiel.length) {
         var m = el('div', { class: 'soin-mat' }, [el('span', { class: 'lbl' }, [icon('box', 18, '2'), document.createTextNode('Matériel')])]);
-        s.materiel.forEach(function (x) { m.appendChild(el('span', { class: 'm' }, [rich(x)])); });
-        inner.appendChild(m);
+        mats(s.materiel, choice).forEach(function (x) { m.appendChild(el('span', { class: 'm' }, [rich(x)])); });
+        if (m.children.length > 1) inner.appendChild(m);
       }
       if (s.validation) inner.appendChild(el('div', { class: 'soin-valid' }, [el('span', { class: 'ic' }, [icon('check', 20, '2.8')]), el('span', null, [el('strong', { text: 'À faire valider par l\'encadrant' }), document.createTextNode(typeof s.validation === 'string' ? ' : ' + s.validation : '')])]));
       if (s.astuce) inner.appendChild(el('div', { class: 'soin-tip' }, [el('span', { class: 'ic' }, [icon('bulb', 20, '2.2')]), el('span', null, [el('strong', { text: 'À retenir : ' }), rich(s.astuce)])]));
-      doneBox = el('div', { class: 'soin-donebox', hidden: true }, [icon('check', 26, '3'), el('span', { text: cur >= E.length - 1 ? 'Dernière étape terminée' : 'Étape terminée' })]);
+      doneBox = el('div', { class: 'soin-donebox', hidden: true }, [icon('check', 26, '3'), el('span', { text: isLast(cur) ? 'Dernière étape terminée' : 'Étape terminée' })]);
       inner.appendChild(doneBox);
     }
 
@@ -1012,8 +1123,8 @@
         return;
       }
       if (/INPUT|TEXTAREA/.test(tag)) return;
-      if (e.key === 'ArrowRight') { e.preventDefault(); if (cur < E.length - 1) go(cur + 1); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); var qn = nextOf(cur); if (qn != null) go(qn); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); var qp = prevOf(cur); if (qp != null) go(qp); }
     }
     function onPop() { close(true); }
     function onHash() { close(true); }
@@ -1036,7 +1147,7 @@
       addB,
       el('button', { class: 'soin-listbtn', type: 'button', onclick: function () { wrap.classList.add('side-open'); } }, [icon('list', 20, '2'), el('span', { text: 'Étapes' })])
     ]);
-    var prog = el('div', { class: 'soin-prog' }, [segsBox, el('div', { class: 'soin-proglbl' }, [progLbl, progRight])]);
+    var prog = el('div', { class: 'soin-prog' }, [segsBox, el('div', { class: 'soin-proglbl' }, [progLbl, progRight]), varBar]);
     var nav = el('footer', { class: 'soin-nav' }, [prevB, nextB]);
     wrap.appendChild(topbar); wrap.appendChild(prog);
     wrap.appendChild(el('div', { class: 'soin-body' }, [side, main]));
@@ -1054,8 +1165,9 @@
   function openPrep(d, p) {
     var key = 'prep:' + d.id + ':' + p.id;
     var checked = load(key, {});
-    var stepsWith = (p.etapes || []).map(function (st, i) { return { i: i, lab: stepLabel(st.titre, i), items: st.materiel || [] }; }).filter(function (x) { return x.items.length; });
-    var general = p.materiel || [];
+    var ch = varOpts(p) ? load(varKey(d, p), null) : null;
+    var stepsWith = (p.etapes || []).map(function (st, i) { return { i: i, lab: stepLabel(st.titre, i), items: stepIn(p, st, ch) ? mats(st.materiel, ch) : [] }; }).filter(function (x) { return x.items.length; });
+    var general = mats(p.materiel, ch);
     var mode = stepsWith.length ? 'steps' : 'gen', sel = null;
     var opener = document.activeElement;
     var wrap = el('div', { class: 'sheet-wrap' });

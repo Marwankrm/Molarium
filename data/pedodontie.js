@@ -440,6 +440,11 @@ window.DISCIPLINES.push({
       niveau: "Étudiant encadré",
       statut: "brouillon",
       annexes: [CPP_CHOIX],
+      variantes: { question: "Quelle couronne et quelle technique ?", aide: "Le matériel et les étapes affichés s'adaptent à votre choix.", annexe: 0, options: [
+        { id: "conventionnelle", titre: "Métallique · technique conventionnelle", sous: "Anesthésie, carie retirée, dent préparée, couronne adaptée", cas: ["Couronne métallique : technique conventionnelle"] },
+        { id: "hall", titre: "Métallique · technique de Hall", sous: "Sans anesthésie ni préparation, carie laissée en place", cas: ["Couronne métallique : technique de Hall"] },
+        { id: "zircone", titre: "Couronne en zircone", sous: "Esthétique, préparation plus importante, aucune retouche", cas: ["Couronne en zircone"] }
+      ] },
       sourceType: "Guidance EAPD 2022 + revues sur les couronnes pédiatriques préformées (Materials 2022) et sur les couronnes en zircone (IJERPH 2022) + essai de la technique de Hall (BMC Oral Health 2007) + HAS 2026 – à valider par le service",
       maj: "2026-12",
       indications: [
@@ -464,12 +469,13 @@ window.DISCIPLINES.push({
         { t: "**Technique de Hall** : pas dans ces cas", sub: ["Pulpite irréversible, exposition pulpaire, infection de la pulpe", "Pas de bande de dentine visible au-dessus de la pulpe à la radiographie", "Pathologie péri-radiculaire (abcès, fistule, lésion de la furcation)", "Couronne dentaire extrêmement détruite"] }
       ],
       materiel: [
-        "**Assortiment de couronnes métalliques** pour molaires temporaires (acier inoxydable) : marque du service [[à préciser]]",
-        "**Assortiment de couronnes en zircone** (par exemple NuSmile ZR, EZ-Pedo, Kinder Krowns) : marque du service [[à préciser]]",
-        "**Restauration de la cavité sous la couronne** : verre ionomère **Fuji II LC** (GC) ou **Ionofil Molar AC** (VOCO), composite fluide **Tetric EvoFlow** (Ivoclar)",
-        "**Scellement de toutes les couronnes** (métallique conventionnelle, technique de Hall, zircone) : **Fuji PLUS** (GC), ciment verre ionomère modifié par résine en capsule, avec son **Conditioner**",
-        "Conventionnelle et zircone : **anesthésie locale**, digue ou isolation, fraises diamantées de réduction, sonde ; ciseaux à couronnes, pince à sertir, pierre blanche et polissage (métallique)",
-        "Technique de Hall : **séparateurs orthodontiques** ou fil dentaire, compas d'épaisseur",
+        { t: "**Assortiment de couronnes métalliques** pour molaires temporaires (acier inoxydable) : marque du service [[à préciser]]", v: ["conventionnelle", "hall"] },
+        { t: "**Assortiment de couronnes en zircone** (par exemple NuSmile ZR, EZ-Pedo, Kinder Krowns) : marque du service [[à préciser]]", v: "zircone" },
+        { t: "**Restauration de la cavité sous la couronne** : verre ionomère **Fuji II LC** (GC) ou **Ionofil Molar AC** (VOCO), composite fluide **Tetric EvoFlow** (Ivoclar)", v: ["conventionnelle", "zircone"] },
+        { t: "**Scellement de toutes les couronnes** (métallique conventionnelle, technique de Hall, zircone) : **Fuji PLUS** (GC), ciment verre ionomère modifié par résine en capsule, avec son **Conditioner**", soin: "**Scellement** : **Fuji PLUS** (GC), ciment verre ionomère modifié par résine en capsule, avec son **Conditioner**" },
+        { t: "Conventionnelle et zircone : **anesthésie locale**, digue ou isolation, fraises diamantées de réduction, sonde", v: ["conventionnelle", "zircone"], soin: "**Anesthésie locale**, digue ou isolation, fraises diamantées de réduction, sonde" },
+        { t: "Couronne métallique conventionnelle : ciseaux à couronnes, pince à sertir, pierre blanche et polissage", v: "conventionnelle", soin: "Ciseaux à couronnes, pince à sertir, pierre blanche et polissage" },
+        { t: "Technique de Hall : **séparateurs orthodontiques** ou fil dentaire, compas d'épaisseur", v: "hall", soin: "**Séparateurs orthodontiques** ou fil dentaire, compas d'épaisseur" },
         "Papier d'occlusion, radiographies rétro-alvéolaires"
       ],
       alertes: [
@@ -523,7 +529,7 @@ window.DISCIPLINES.push({
         ], materiel: ["couronne en zircone", "Fuji PLUS (capsule)", "GC Fuji PLUS Conditioner"], validation: "le scellement" },
         { cas: "Pour toutes les couronnes", titre: "Temps 4 – Contrôle et consignes", details: [
           { t: "**Contrôler** à la fin de la séance", sub: ["Occlusion et contacts", "Marges de la couronne : pas de débord, pas de ciment résiduel"] },
-          { t: "**Consignes** aux parents et à l'enfant", sub: ["Gêne et sensibilité possibles quelques jours ; après Hall, la dent paraît haute puis s'ajuste", "Brossage soigneux de la gencive autour de la couronne"] },
+          { t: "**Consignes** aux parents et à l'enfant", sub: [{ t: "Gêne et sensibilité possibles quelques jours ; après Hall, la dent paraît haute puis s'ajuste", soin: { conventionnelle: "Gêne et sensibilité possibles quelques jours", zircone: "Gêne et sensibilité possibles quelques jours", hall: "Gêne et sensibilité possibles quelques jours ; la dent paraît haute puis s'ajuste" } }, "Brossage soigneux de la gencive autour de la couronne"] },
           { t: "**Planifier le suivi**", sub: ["Contrôle clinique à chaque visite, radiographie selon le risque"] }
         ], materiel: ["radiographies"] }
       ],
@@ -693,6 +699,10 @@ window.DISCIPLINES.push({
       niveau: "Étudiant encadré",
       statut: "brouillon",
       annexes: [SEAL_CHOIX],
+      variantes: { question: "Quelle option de scellement ?", aide: "Le matériel et les étapes affichés s'adaptent à votre choix.", annexe: 0, options: [
+        { id: "composite", titre: "Option A · Composite fluide", sous: "Tetric EvoFlow, sous digue : dent entièrement sortie, champ sec", cas: ["Option A – Composite fluide (Tetric EvoFlow)"] },
+        { id: "cvi", titre: "Option B · Verre ionomère", sous: "Fuji Triage, sans digue : dent en éruption, isolation difficile", cas: ["Option B – Verre ionomère (Fuji Triage)"] }
+      ] },
       sourceType: "Recommandation HAS 2026 (prévention de la carie) + guideline ADA/AAPD 2016 + Cochrane 2017 + notices GC (Fuji Triage) et Ivoclar (Evetric Flow) + pratique du service (mordançage, adhésif) – à valider par le service",
       maj: "2026-12",
       indications: [
@@ -707,11 +717,11 @@ window.DISCIPLINES.push({
         "**Digue impossible** : ne pas poser un composite ; voir l'option CVI et le senior"
       ],
       materiel: [
-        "**Option A (composite)** : **digue**, cadre, clamp adapté à la molaire (parfois clamp pour molaire en éruption), pince porte-clamp",
-        "**Option B (CVI)** : isolation relative, **rouleaux de coton** et aspiration",
+        { t: "**Option A (composite)** : **digue**, cadre, clamp adapté à la molaire (parfois clamp pour molaire en éruption), pince porte-clamp", v: "composite", soin: "**Digue**, cadre, clamp adapté à la molaire (parfois clamp pour molaire en éruption), pince porte-clamp" },
+        { t: "**Option B (CVI)** : isolation relative, **rouleaux de coton** et aspiration", v: "cvi", soin: "Isolation relative, **rouleaux de coton** et aspiration" },
         "Brossette ou cupule avec de la **ponce et de l'eau** ; sonde exploratrice ; aspiration, seringue à air",
-        "**Option A** : composite fluide **Tetric EvoFlow** (Ivoclar), mordançage **Etch Gel** 37 % (Henry Schein) et adhésif **G-Premio Bond** (GC), lampe à photopolymériser",
-        "**Option B** : verre ionomère **Fuji Triage** en capsule (GC), **GC Cavity Conditioner** (facultatif), vernis de protection (**Fuji Varnish**, **Fuji Coat LC** ou **G-Coat Plus**), lampe à photopolymériser",
+        { t: "**Option A** : composite fluide **Tetric EvoFlow** (Ivoclar), mordançage **Etch Gel** 37 % (Henry Schein) et adhésif **G-Premio Bond** (GC), lampe à photopolymériser", v: "composite", soin: "Composite fluide **Tetric EvoFlow** (Ivoclar), mordançage **Etch Gel** 37 % (Henry Schein) et adhésif **G-Premio Bond** (GC), lampe à photopolymériser" },
+        { t: "**Option B** : verre ionomère **Fuji Triage** en capsule (GC), **GC Cavity Conditioner** (facultatif), vernis de protection (**Fuji Varnish**, **Fuji Coat LC** ou **G-Coat Plus**), lampe à photopolymériser", v: "cvi", soin: "Verre ionomère **Fuji Triage** en capsule (GC), **GC Cavity Conditioner** (facultatif), vernis de protection (**Fuji Varnish**, **Fuji Coat LC** ou **G-Coat Plus**), lampe à photopolymériser" },
         "Papier d'occlusion, fraise diamantée extra-fine ou pointe silicone pour la finition"
       ],
       alertes: [
@@ -729,15 +739,15 @@ window.DISCIPLINES.push({
       etapes: [
         { cas: "Pour toutes les dents", titre: "Temps 1 – Sélection de la dent et choix du matériau", details: [
           { t: "**Vérifier l'indication**", sub: ["Molaire permanente, sillons profonds, risque carieux", "Pas de cavité, pas de douleur, radiographie si doute"] },
-          { t: "**Choisir le matériau** (voir [l'annexe](#annexe-0))", sub: ["Dent entièrement sortie, digue possible : option A, composite fluide sous digue", "Dent en éruption, digue difficile : option B, verre ionomère Fuji Triage en isolation relative"] },
+          { t: "**Choisir le matériau** (voir [l'annexe](#annexe-0))", sub: [{ t: "Dent entièrement sortie, digue possible : option A, composite fluide sous digue", v: "composite" }, { t: "Dent en éruption, digue difficile : option B, verre ionomère Fuji Triage en isolation relative", v: "cvi" }] },
           "**Informer** l'enfant et les parents, obtenir leur accord"
         ], validation: "l'indication et le choix du matériau" },
         { cas: "Pour toutes les dents", titre: "Temps 2 – Nettoyage et isolation", details: [
           { t: "**Nettoyer les sillons**", sub: ["Brossette ou cupule avec de la ponce et de l'eau, sonde pour dégager les sillons", "Rincer abondamment"] },
-          { t: "**Option A, composite : poser la digue**", sub: ["Clamp sur la molaire à sceller, digue isolant la dent et les dents voisines", "Vérifier l'étanchéité autour de la dent"] },
-          { t: "**Option B, verre ionomère : isoler sans digue**", sub: ["Rouleaux de coton et aspiration", "Garder la surface propre, humide mais sans salive abondante"] },
-          "**Sécher** la surface occlusale (pour le verre ionomère : sans dessécher)"
-        ], materiel: ["digue, cadre, clamp (composite)", "rouleaux de coton, aspiration (verre ionomère)", "brossette ou cupule", "ponce", "sonde"] },
+          { t: "**Option A, composite : poser la digue**", v: "composite", soin: "**Poser la digue**", sub: ["Clamp sur la molaire à sceller, digue isolant la dent et les dents voisines", "Vérifier l'étanchéité autour de la dent"] },
+          { t: "**Option B, verre ionomère : isoler sans digue**", v: "cvi", soin: "**Isoler sans digue**", sub: ["Rouleaux de coton et aspiration", "Garder la surface propre, humide mais sans salive abondante"] },
+          { t: "**Sécher** la surface occlusale (pour le verre ionomère : sans dessécher)", soin: { composite: "**Sécher** la surface occlusale", cvi: "**Sécher** la surface occlusale, sans la dessécher" } }
+        ], materiel: [{ t: "digue, cadre, clamp (composite)", v: "composite", soin: "digue, cadre, clamp" }, { t: "rouleaux de coton, aspiration (verre ionomère)", v: "cvi", soin: "rouleaux de coton, aspiration" }, "brossette ou cupule", "ponce", "sonde"] },
         { cas: "Option A – Composite fluide (Tetric EvoFlow)", titre: "Temps 3 – Mordançage, adhésif et composite", details: [
           { t: "**Mordancer l'émail** avec l'Etch Gel 37 %", sub: ["Sur toute la surface à sceller", "10 à 15 s dans la pratique du service pour le G-Premio Bond ; vérifier la notice de la seringue", "Rincer, puis sécher : l'émail doit être mat, crayeux"] },
           { t: "**Adhésif G-Premio Bond**", sub: ["Appliquer et photopolymériser comme pour une restauration (pratique du service) [[à confirmer avec l'encadrant pour le scellement]]"] },
@@ -804,6 +814,10 @@ window.DISCIPLINES.push({
       sourceType: "Recommandations IADT 2020 (dentition temporaire, fractures et luxations, avulsion) – à valider par le service",
       maj: "2026-12",
       annexes: [TRAUMA_SUIVI],
+      variantes: { question: "Quelle dent est traumatisée ?", aide: "Les étapes affichées s'adaptent à votre choix.", options: [
+        { id: "temporaire", titre: "Dent temporaire", sous: "Observer le plus souvent, ne jamais réimplanter, protéger le germe", cas: ["Dent temporaire"] },
+        { id: "permanente", titre: "Dent permanente immature", sous: "Apex ouvert : préserver la pulpe, réimplanter l'avulsée sans attendre", cas: ["Dent permanente immature (apex ouvert)"] }
+      ] },
       hopital: [
         "**Contention souple** : fil passif de 0,4 mm au plus collé au composite, ou fil de nylon : produits du service [[à préciser]]",
         "**Biodentine** (Septodont) : coiffage ou pulpotomie partielle d'une dent permanente immature (l'IADT cite les silicates de calcium non colorants)",
@@ -826,7 +840,7 @@ window.DISCIPLINES.push({
       materiel: [
         "Gants, aspiration, sérum physiologique",
         "**Radiographies** : capteur de taille 0 (ou film occlusal), tablier plombé, collier thyroïdien",
-        "**Test de sensibilité** au froid",
+        { t: "**Test de sensibilité** au froid", v: "permanente" },
         "**Anesthésie locale** (sans vasoconstricteur pour une réimplantation)",
         "**Contention souple** : fil passif de 0,4 mm au plus ou fil de nylon, mordançage, adhésif et composite",
         "Sutures, ciseaux, pince",
@@ -858,14 +872,14 @@ window.DISCIPLINES.push({
           { t: "**Examen extra-oral et intra-oral**", sub: [
             "Plaies de la lèvre, de la joue, de la gencive (**fragment dentaire possiblement inclus**)",
             "Occlusion, mobilité, position et couleur des dents, douleur à la percussion, saignement du sulcus",
-            "**Dent permanente** : test de sensibilité au froid, pour avoir un état de référence ; l'absence de réponse au début est fréquente après un traumatisme et ne prouve pas la nécrose"
+            { t: "**Dent permanente** : test de sensibilité au froid, pour avoir un état de référence ; l'absence de réponse au début est fréquente après un traumatisme et ne prouve pas la nécrose", v: "permanente", soin: "Test de sensibilité au froid, pour avoir un état de référence ; l'absence de réponse au début est fréquente après un traumatisme et ne prouve pas la nécrose" }
           ] }
-        ], materiel: ["gants", "sérum physiologique", "test au froid"], validation: "l'examen" },
+        ], materiel: ["gants", "sérum physiologique", { t: "test au froid", v: "permanente" }], validation: "l'examen" },
         { cas: "Pour toutes les dents", titre: "Temps 2 – Imagerie et diagnostic", details: [
-          { t: "**Dent temporaire**", sub: ["Radiographie rétro-alvéolaire (capteur de taille 0, technique du parallélisme) ou occlusale", "Pas de radiographie pour une fracture de l'émail ou une commotion"] },
-          { t: "**Dent permanente**", sub: ["Un cliché périapical parallèle, plus deux clichés sous d'autres incidences (verticale ou horizontale) et un cliché occlusal selon la lésion", "CBCT seulement si les clichés ne suffisent pas à planifier le traitement (fracture radiculaire ou corono-radiculaire)"] },
+          { t: "**Dent temporaire**", v: "temporaire", soin: "**Radiographie** rétro-alvéolaire ou occlusale", sub: ["Capteur de taille 0, technique du parallélisme, ou cliché occlusal", "Pas de radiographie pour une fracture de l'émail ou une commotion"] },
+          { t: "**Dent permanente**", v: "permanente", soin: "**Radiographies**", sub: ["Un cliché périapical parallèle, plus deux clichés sous d'autres incidences (verticale ou horizontale) et un cliché occlusal selon la lésion", "CBCT seulement si les clichés ne suffisent pas à planifier le traitement (fracture radiculaire ou corono-radiculaire)"] },
           { t: "**Radiographie des tissus mous** si un fragment est suspecté dans la lèvre ou la joue" },
-          { t: "**Poser le diagnostic** pour chaque dent", sub: ["Lésion des tissus durs (fracture) et du parodonte (luxation), souvent associées", "Pour une dent temporaire : position de la racine par rapport au **germe** de la dent permanente"] }
+          { t: "**Poser le diagnostic** pour chaque dent", sub: ["Lésion des tissus durs (fracture) et du parodonte (luxation), souvent associées", { t: "Dent temporaire : position de la racine par rapport au **germe** de la dent permanente", v: "temporaire" }] }
         ], materiel: ["radiographies", "tablier plombé"], validation: "le diagnostic" },
 
         { cas: "Dent temporaire", titre: "Temps 3 – Fractures", details: [
