@@ -675,3 +675,6 @@ button.inst:hover,button.inst:focus-visible{background:var(--brand-soft);color:v
   .soin-sheet-in{animation:soin-sheet-in .26s cubic-bezier(.2,.8,.2,1)}
   details.acc[open]>.acc-body{animation:acc-in .24s ease-out}
 }
+
+/* Menu Disciplines : défilement interne quand la fenêtre est plus basse que la liste des fiches */
+.mega{max-height:calc(100vh - var(--topbar-h));max-height:calc(100dvh - var(--topbar-h));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
