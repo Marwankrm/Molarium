@@ -196,5 +196,10 @@ window.MATERIAUX_IMG = {
   "f": "img/materiaux/largo-peeso-dentsply-maillefer.jpg",
   "credit": "Dentsply Maillefer (catalogue)",
   "page": "https://www.maillefer.com/wp-content/uploads/2016/10/2016-Maillefer-Catalog.pdf"
+ },
+ "fuji-plus-gc-capsule": {
+  "f": "img/materiaux/fuji-plus-gc-capsule.jpg",
+  "credit": "",
+  "note": "Coffret GC Fuji PLUS Capsule (50 capsules, teinte Yellow)."
  }
 };
