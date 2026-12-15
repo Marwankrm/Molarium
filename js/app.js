@@ -219,6 +219,7 @@
     $sidebar.appendChild(link('#/', 'home', 'Accueil', null, route === '#/' || route === '#' || route === ''));
     $sidebar.appendChild(link('#/favoris', 'star', 'Favoris', favs.length || null, /favoris/.test(route)));
     if (window.MATERIAUX) $sidebar.appendChild(link('#/materiaux', 'box', 'Matériaux', MAT_TOTAL || null, /materiaux/.test(route)));
+    if (window.CONSEILS) $sidebar.appendChild(link('#/conseils', 'clip', 'Fiche patient', null, /conseils/.test(route)));
     $sidebar.appendChild(el('div', { class: 'side-title', text: 'Disciplines' }));
     DISCIPLINES.forEach(function (d) {
       var on = d.id === active;
@@ -242,6 +243,7 @@
     $tabbar.appendChild(b);
     $tabbar.appendChild(tab('#/favoris', 'star', 'Favoris', /favoris/.test(route), favs.length || null));
     if (window.MATERIAUX) $tabbar.appendChild(tab('#/materiaux', 'box', 'Matériaux', /materiaux/.test(route), null));
+    if (window.CONSEILS) { $tabbar.appendChild(tab('#/conseils', 'clip', 'Patient', /conseils/.test(route), null)); $tabbar.style.gridTemplateColumns = 'repeat(5,1fr)'; }
   }
   function openMenu(on) {
     $sidebar.classList.toggle('open', on); $scrim.classList.toggle('on', on); document.body.classList.toggle('menu-open', !!on);
@@ -461,6 +463,7 @@
     if (p.etapes && p.etapes.length) {
       actions.unshift(el('button', { class: 'btn primary', type: 'button', onclick: function () { var b = document.querySelector('.soin-launch'); if (b) b.click(); } }, [icon('play', 18), el('span', { text: 'Mode soin' })]));
     }
+    if (p.patient && window.CONSEILS) actions.unshift(el('a', { class: 'btn', href: '#/conseils/' + p.patient }, [icon('clip', 18), el('span', { text: 'Fiche patient (à imprimer)' })]));
     actions.push(el('button', { class: 'btn', type: 'button', onclick: function () { window.print(); } }, [icon('print', 18), el('span', { text: 'Imprimer / PDF' })]));
     actions.push(el('button', { class: 'btn', type: 'button', onclick: function () {
       var data = { title: p.titre, text: p.resume, url: location.href };
@@ -1394,6 +1397,112 @@
     frag.appendChild(el('div', { class: 'wrap' }, [body])); mount(frag, true);
   }
 
+  // ---------- fiches patient : conseils post-opératoires à imprimer ----------
+  function renderConseils(acteId) {
+    var C = window.CONSEILS; if (!C) return renderNotFound();
+    setTitle('Fiche patient : conseils post-opératoires'); setDisc(null); refreshChrome(null, null);
+    var st = load('conseils:state', {});
+    var acte = null; C.actes.forEach(function (a) { if (a.id === acteId) acte = a; });
+    if (!acte) acte = C.actes[0];
+    var anti = st['anti:' + acte.id] != null ? !!st['anti:' + acte.id] : !!acte.antibiotiques;
+    var thromb = !!st.thromb;
+    var etab = st.etab != null ? st.etab : C.etablissementDefaut, tel = st.tel || '', rdv = st.rdv || '';
+    function saveSt() { save('conseils:state', st); }
+
+    var wrap = el('div', { class: 'wrap pt-page' });
+    // --- partie écran (non imprimée) ---
+    var ui = el('div', { class: 'pt-ui' });
+    ui.appendChild(crumbs([{ href: '#/', label: 'Accueil' }, { label: 'Fiche patient' }]));
+    ui.appendChild(el('h1', { class: 'pt-h1', text: 'Fiche patient : conseils après une chirurgie' }));
+    ui.appendChild(el('p', { class: 'pt-lead', text: 'Choisissez l\'acte : la fiche s\'adapte, puis imprimez-la ou enregistrez-la en PDF pour la remettre au patient.' }));
+    ui.appendChild(el('div', { class: 'pt-warn', role: 'note' }, [icon('warn', 18), el('span', { text: 'Contenu en relecture : faites valider la fiche par l\'encadrant avant de la remettre à un patient.' })]));
+
+    var chips = el('div', { class: 'pchips pt-chips', role: 'radiogroup', 'aria-label': 'Acte réalisé' });
+    C.actes.forEach(function (a) {
+      chips.appendChild(el('a', { class: 'pchip' + (a.id === acte.id ? ' on' : ''), role: 'radio', 'aria-checked': a.id === acte.id ? 'true' : 'false', href: '#/conseils/' + a.id, text: a.court }));
+    });
+    ui.appendChild(el('div', { class: 'pt-block' }, [el('h2', { text: '1. Acte réalisé' }), chips]));
+
+    function check(label, on, fn) {
+      var id = 'ptc' + Math.random().toString(36).slice(2, 7), cb = el('input', { type: 'checkbox', id: id }); cb.checked = on;
+      cb.addEventListener('change', function () { fn(cb.checked); saveSt(); paintSheet(); });
+      return el('label', { class: 'pt-check', 'for': id }, [cb, el('span', { text: label })]);
+    }
+    var opts = el('div', { class: 'pt-opts' }, [
+      check('Antibiotiques prescrits', anti, function (v) { anti = v; st['anti:' + acte.id] = v; }),
+      check('Patient sous anticoagulant ou antiagrégant', thromb, function (v) { thromb = v; st.thromb = v; })
+    ]);
+    ui.appendChild(el('div', { class: 'pt-block' }, [el('h2', { text: '2. Options' }), opts]));
+
+    function field(label, val, ph, fn) {
+      var inp = el('input', { type: 'text', value: val || '', placeholder: ph });
+      inp.addEventListener('input', function () { fn(inp.value); saveSt(); paintSheet(); });
+      return el('label', { class: 'pt-field' }, [el('span', { text: label }), inp]);
+    }
+    ui.appendChild(el('div', { class: 'pt-block' }, [el('h2', { text: '3. Informations à faire figurer (facultatif)' }), el('div', { class: 'pt-fields' }, [
+      field('En-tête (établissement, service)', etab, '', function (v) { etab = v; st.etab = v; }),
+      field('Téléphone du service', tel, 'ex. 03 80 …', function (v) { tel = v; st.tel = v; }),
+      field('Rendez-vous de contrôle', rdv, 'ex. lundi 12 mai, 9 h 30', function (v) { rdv = v; st.rdv = v; })
+    ])]));
+    ui.appendChild(el('div', { class: 'pt-actions' }, [
+      el('button', { class: 'btn primary', type: 'button', onclick: function () { window.print(); } }, [icon('print', 18), el('span', { text: 'Imprimer / enregistrer en PDF' })]),
+      acte.fiche ? el('a', { class: 'btn', href: '#/' + acte.fiche }, [icon('book', 18), el('span', { text: 'Voir la fiche du soignant' })]) : null
+    ]));
+    wrap.appendChild(ui);
+
+    // --- la feuille remise au patient (imprimée) ---
+    var sheet = el('article', { class: 'pt-sheet', 'aria-label': 'Fiche remise au patient' });
+    function blank(v, minw) { var at = { class: 'pt-fill' + (v ? '' : ' empty'), text: v || '' }; if (minw) at.style = 'min-width:' + minw; return el('span', at); }
+    function sec(n, titre, items, cls) {
+      var box = el('section', { class: 'pt-sec' + (cls ? ' ' + cls : '') }, [
+        el('h3', null, [n != null ? el('span', { class: 'pt-n', text: String(n) }) : null, document.createTextNode(titre)])
+      ]);
+      box.appendChild(el('ul', null, items.map(function (t) { return el('li', null, [rich(t)]); })));
+      return box;
+    }
+    function paintSheet() {
+      sheet.textContent = '';
+      sheet.appendChild(el('header', { class: 'pt-head' }, [
+        el('div', { class: 'pt-etab', text: etab || ' ' }),
+        el('div', { class: 'pt-kicker', text: 'Conseils après une intervention' })
+      ]));
+      sheet.appendChild(el('h2', { class: 'pt-title', text: 'Après votre intervention : ' + acte.titre.charAt(0).toLowerCase() + acte.titre.slice(1) }));
+      sheet.appendChild(el('p', { class: 'pt-intro', text: acte.intro }));
+      var grid = el('div', { class: 'pt-grid' });
+      var n = 0;
+      if (acte.specifique) grid.appendChild(sec(null, acte.specifique.titre, acte.specifique.items, 'pt-spec'));
+      if (anti) grid.appendChild(sec(null, C.modules.antibiotiques.titre, C.modules.antibiotiques.items, 'pt-mod'));
+      if (thromb) grid.appendChild(sec(null, C.modules.antithrombotiques.titre, C.modules.antithrombotiques.items, 'pt-mod'));
+      C.commun.forEach(function (s) { n++; grid.appendChild(sec(n, s.titre, s.items)); });
+      var contact = C.contactCommun.concat(acte.contact || []);
+      var alert = el('section', { class: 'pt-alert' }, [
+        el('h3', { text: 'Contactez-nous si vous avez' }),
+        el('ul', null, contact.map(function (t) { return el('li', null, [rich(t)]); })),
+        el('p', { class: 'pt-tel' }, [document.createTextNode('Téléphone du service : '), blank(tel, '9em')]),
+        el('p', { class: 'pt-urg' }, [rich(C.urgence)]),
+        el('p', { class: 'pt-small' }, [document.createTextNode('En dehors des horaires d\'ouverture, vous pouvez vous présenter aux urgences dentaires.')])
+      ]);
+      grid.appendChild(alert);
+      sheet.appendChild(grid);
+      sheet.classList.toggle('pt-long', sheet.querySelectorAll('li').length >= 34);
+      sheet.appendChild(el('footer', { class: 'pt-foot' }, [
+        el('p', { class: 'pt-rdv' }, [el('strong', { text: 'Rendez-vous de contrôle : ' }), blank(rdv, '14em'), document.createTextNode(' (en général à 7 jours)')]),
+        el('p', { class: 'pt-small', text: 'Ces conseils ne remplacent pas l\'avis de votre chirurgien-dentiste : en cas de doute, suivez toujours les indications de votre soignant.' })
+      ]));
+    }
+    paintSheet();
+    wrap.appendChild(sheet);
+
+    var src = el('div', { class: 'pt-ui pt-src' }, [el('h2', { text: 'Sources' })]);
+    var srcList = el('ul');
+    C.sources.forEach(function (x) {
+      srcList.appendChild(el('li', null, [/^https?:/.test(x.u) ? el('a', { href: x.u, target: '_blank', rel: 'noopener noreferrer', text: x.t }) : el('a', { href: x.u, text: x.t }), document.createTextNode(' : ' + x.n)]));
+    });
+    src.appendChild(srcList);
+    wrap.appendChild(src);
+    mount(wrap);
+  }
+
   function renderNotFound() {
     setTitle('Introuvable'); setDisc(null); refreshChrome(null, null);
     mount(el('div', { class: 'empty' }, [el('h1', { text: 'Page introuvable' }), el('a', { href: '#/', text: 'Retour à l\'accueil' })]));
@@ -1423,7 +1532,7 @@
   $navDisc.addEventListener('focusout', function (e) { if (!$navDisc.contains(e.relatedTarget)) openMega(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') openMega(false); });
   function markNav() {
-    var h = location.hash || '#/', which = (h === '#/' || h === '#' || h === '') ? 'home' : /^#\/materiaux/.test(h) ? 'materiaux' : /^#\/favoris/.test(h) ? 'favoris' : (/^#\/recherche/.test(h) ? '' : 'disc');
+    var h = location.hash || '#/', which = (h === '#/' || h === '#' || h === '') ? 'home' : /^#\/materiaux/.test(h) ? 'materiaux' : /^#\/conseils/.test(h) ? 'conseils' : /^#\/favoris/.test(h) ? 'favoris' : (/^#\/recherche/.test(h) ? '' : 'disc');
     Array.prototype.forEach.call(document.querySelectorAll('#mainnav [data-nav]'), function (n) { n.classList.toggle('on', n.getAttribute('data-nav') === which); });
   }
   buildMega();
@@ -1509,6 +1618,7 @@
     $q.value = '';
     if (!parts.length) return renderHome();
     if (parts[0] === 'favoris') return renderFavs();
+    if (parts[0] === 'conseils') return renderConseils(parts[1]);
     if (parts[0] === 'materiaux') { renderMateriaux(); if (parts[1]) setTimeout(function () { var dd = document.getElementById('mat-' + parts[1]); if (dd) { dd.setAttribute('open', ''); dd.scrollIntoView({ block: 'start' }); } }, 80); return; }
     var d = findDisc(parts[0]);
     if (!d) return renderNotFound();

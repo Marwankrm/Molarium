@@ -43,6 +43,7 @@ window.DISCIPLINES.push({
   protocoles: [
     {
       id: "avulsion-simple",
+      patient: "avulsion-simple",
       titre: "Avulsion dentaire simple",
       resume: "Avulsion d'une dent sur arcade ou d'une racine résiduelle en une séance : chlorhexidine, anesthésie, luxation, avulsion, irrigation, hémostase et suture.",
       duree: "1 séance, 20 à 30 min",
@@ -118,6 +119,7 @@ window.DISCIPLINES.push({
     },
     {
       id: "avulsions-multiples",
+      patient: "avulsions-multiples",
       titre: "Avulsions multiples",
       resume: "Plusieurs dents dans la même séance : planification par quadrant, risque hémorragique, régularisation osseuse, irrigation, sutures.",
       duree: "1 séance",
@@ -185,6 +187,7 @@ window.DISCIPLINES.push({
     },
     {
       id: "avulsion-alveolectomie-separation-racines",
+      patient: "avulsion-alveolectomie-separation-racines",
       titre: "Avulsion avec alvéolectomie et séparation de racines",
       resume: "Avulsion chirurgicale en une séance : lambeau en enveloppe, alvéolectomie à la pièce à main chirurgicale, séparation des racines, irrigation à la chlorhexidine et sutures.",
       duree: "1 séance, 30 à 45 min",
@@ -258,6 +261,7 @@ window.DISCIPLINES.push({
     },
     {
       id: "troisieme-molaire",
+      patient: "troisieme-molaire",
       titre: "Avulsion de dent de sagesse (incluse ou non)",
       resume: "Indications, bilan, technique opératoire, antibioprophylaxie, antalgie et consignes selon la HAS.",
       duree: "45 à 60 min",
@@ -336,6 +340,7 @@ window.DISCIPLINES.push({
     },
     {
       id: "fermeture-cbs",
+      patient: "fermeture-cbs",
       titre: "Fermeture d'une communication bucco-sinusienne (CBS)",
       resume: "Évaluation, préparation du sinus, fermeture par lambeau d'avancement vestibulaire de Rehrmann, antibiotiques et consignes.",
       duree: "1 séance, 45 à 60 min",
