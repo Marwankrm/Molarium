@@ -469,12 +469,11 @@ window.DISCIPLINES.push({
         { t: "**Technique de Hall** : pas dans ces cas", sub: ["Pulpite irréversible, exposition pulpaire, infection de la pulpe", "Pas de bande de dentine visible au-dessus de la pulpe à la radiographie", "Pathologie péri-radiculaire (abcès, fistule, lésion de la furcation)", "Couronne dentaire extrêmement détruite"] }
       ],
       materiel: [
-        { t: "**Assortiment de couronnes métalliques** pour molaires temporaires (acier inoxydable) : marque du service [[à préciser]]", v: ["conventionnelle", "hall"] },
-        { t: "**Assortiment de couronnes en zircone** (par exemple NuSmile ZR, EZ-Pedo, Kinder Krowns) : marque du service [[à préciser]]", v: "zircone" },
+        { t: "**Assortiment de couronnes métalliques** pour molaires temporaires (acier inoxydable)", v: ["conventionnelle", "hall"] },
+        { t: "**Assortiment de couronnes en zircone** (par exemple NuSmile ZR, EZ-Pedo, Kinder Krowns)", v: "zircone" },
         { t: "**Restauration de la cavité sous la couronne** : verre ionomère **Fuji II LC** (GC) ou **Ionofil Molar AC** (VOCO), composite fluide **Tetric EvoFlow** (Ivoclar)", v: ["conventionnelle", "zircone"] },
         { t: "**Scellement de toutes les couronnes** (métallique conventionnelle, technique de Hall, zircone) : **Fuji PLUS** (GC), ciment verre ionomère modifié par résine en capsule, avec son **Conditioner**", soin: "**Scellement** : **Fuji PLUS** (GC), ciment verre ionomère modifié par résine en capsule, avec son **Conditioner**" },
         { t: "Conventionnelle et zircone : **anesthésie locale**, digue ou isolation, fraises diamantées de réduction, sonde", v: ["conventionnelle", "zircone"], soin: "**Anesthésie locale**, digue ou isolation, fraises diamantées de réduction, sonde" },
-        { t: "Couronne métallique conventionnelle : ciseaux à couronnes, pince à sertir, pierre blanche et polissage", v: "conventionnelle", soin: "Ciseaux à couronnes, pince à sertir, pierre blanche et polissage" },
         { t: "Technique de Hall : **séparateurs orthodontiques** ou fil dentaire, compas d'épaisseur", v: "hall", soin: "**Séparateurs orthodontiques** ou fil dentaire, compas d'épaisseur" },
         "Papier d'occlusion, radiographies rétro-alvéolaires"
       ],
@@ -494,7 +493,7 @@ window.DISCIPLINES.push({
           { t: "**Choisir** la couronne et la technique (voir [l'annexe](#annexe-0))", sub: ["Pulpe saine ou réversible, dent restaurable : Hall, conventionnelle ou zircone", "Pulpite irréversible : traitement pulpaire d'abord, puis couronne conventionnelle"] },
           { t: "**Mesurer** la taille de la couronne", sub: ["Largeur mésio-distale entre les points de contact, au compas", "Couronne la plus petite qui convient"] },
           "**Informer** et recueillir le **consentement** des parents"
-        ], materiel: ["radiographies", "compas d'épaisseur"], validation: "l'indication et la technique" },
+        ], materiel: ["radiographies"], validation: "l'indication et la technique" },
         { cas: "Couronne métallique : technique conventionnelle", titre: "Temps 2 – Anesthésie, isolation et préparation", details: [
           { t: "**Anesthésie locale** et **isolation**", sub: ["Digue ou autre isolation efficace"] },
           { t: "**Traiter la dent** si besoin", sub: ["Retirer la carie, traitement pulpaire éventuel", "Restaurer la cavité avec les matériaux du service : verre ionomère (Fuji II LC, Ionofil Molar AC) ou composite fluide (Tetric EvoFlow)"] },
@@ -505,7 +504,7 @@ window.DISCIPLINES.push({
           { t: "**Adapter**", sub: ["Sertir la couronne à la pince pour fermer les marges", "Amincir les bords à la pierre blanche et polir"] },
           { t: "**Sceller** avec le Fuji PLUS (capsule)", sub: ["Conditioner 20 s, rinçage abondant, sécher sans dessécher", "Activer la capsule 2 s, mélanger 10 s, garnir la couronne et la poser aussitôt (2 min de travail), pression modérée", "Poser d'abord côté lingual, puis rouler vers le vestibulaire", "Retirer les excès quand le ciment devient caoutchouteux"] },
           { t: "**Terminer**", sub: ["Retirer tous les excès de ciment, passer le fil dans les contacts", "Contrôler l'occlusion au papier"] }
-        ], materiel: ["couronne métallique", "ciseaux et pince à sertir", "Fuji PLUS (capsule)", "GC Fuji PLUS Conditioner", "papier d'occlusion"], validation: "l'adaptation avant le scellement" },
+        ], materiel: ["couronne métallique", "Fuji PLUS (capsule)", "GC Fuji PLUS Conditioner", "papier d'occlusion"], validation: "l'adaptation avant le scellement" },
         { cas: "Couronne métallique : technique de Hall", titre: "Temps 2 – Préparation sans anesthésie ni fraise", details: [
           { t: "**Pas d'anesthésie, pas de curetage, pas de préparation**", sub: ["La carie est **scellée** sous la couronne et isolée de la bouche"] },
           { t: "**Séparer les dents si les contacts sont serrés**", sub: ["Séparateur orthodontique ou fil dentaire, laissé environ **5 jours**", "Poser la couronne à un autre rendez-vous"] },
