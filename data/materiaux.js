@@ -1365,32 +1365,44 @@ window.MATERIAUX = {
     },
     {
      "id": "impregum-penta-soft-3m",
-     "nom": "Impregum Penta Soft et Penta Soft Quick (3M)",
-     "type": "Polyéther monophase de viscosité moyenne (Pentamix) : prise normale (Soft) ou rapide (Soft Quick)",
-     "statut": "part",
+     "nom": "Impregum Penta Soft Quick (3M) ; Penta Soft",
+     "type": "Polyéther de consistance moyenne à prise rapide (Pentamix), rapport 5 de pâte base pour 1 de catalyseur",
+     "statut": "lue",
      "ind": [
-      "Empreinte de précision en **technique monophase** (viscosité moyenne)",
-      "**Penta Soft Quick** (prise rapide), d'après le tableau 3M : **couronne unitaire**, petit implant (3 éléments au plus), **inlay/onlay**, petit bridge (3 éléments au plus), facette",
-      "**Penta Soft** (prise normale) : cases cochées du groupe « prise normale » = facette, bridge de plus de 3 éléments, implant de plus de 3 éléments, empreinte pick-up et fonctionnelle ; celles de la ligne Penta Soft ne sont pas lisibles dans le tableau : à vérifier"
+      "Empreintes pour **inlays, onlays, facettes, couronnes et bridges**",
+      "Empreintes de **fixation** et de **prothèses implantaires**",
+      "Particulièrement adapté aux préparations **unitaires ou à deux piliers**",
+      "**Dureté Shore plus basse** : convient aux empreintes à légères contre-dépouilles, sans comblement"
      ],
      "ci": [
-      "**Notice d'utilisation non lue** : contre-indications à vérifier sur la boîte (allergie au polyéther, comme pour les autres polyéthers 3M)"
+      "La notice ne liste pas de contre-indication : **cesser d'utiliser le produit** chez un patient qui présente une réaction indésirable",
+      "**Rétraction** : solutions à base de chlorure-hydroxyde d'aluminium ou de sulfate d'aluminium ; les fils hémostatiques à l'**épinéphrine**, au **sulfate de 8-hydroxyquinoléine** ou au **sulfate de fer III** gênent la prise du polyéther",
+      "Pas de contact de l'empreinte avec des **liquides à solvants** (gonflement, perte de précision)"
      ],
      "met": [
-      "**Temps (tableau 3M, prise intra-orale à 37 °C)** : **Penta Soft** : travail au plus **1:45**, prise **4:15** ; **Penta Soft Quick** : travail au plus **1:00**, prise **3:00**",
-      "Polyéther **hydrocompatible** : il écarte le sang et la salive au contact de la dent et de la gencive, utile en situation sous-gingivale",
-      "**Fluidité constante** pendant tout le temps de travail, puis prise rapide : on peut utiliser le temps de travail complet",
-      "**Mélange automatique au Pentamix** (Pentamix 3 cité par 3M), **seringue intra-orale violette**, embouts Penta",
-      "**Porte-empreinte** : adhésif polyéther 3M, ou porte-empreinte 3M autorétentif qui n'en demande pas ; rétraction gingivale possible à la pâte **ARP Cap** 3M"
+      "**Mélange automatique au Pentamix 2 ou plus récent** (septembre 1999) avec la cartouche Penta indiquée et les **canules de mélange rouges Penta** ; purger environ **3 cm** de pâte, couleur uniforme à la sortie",
+      "**Porte-empreinte** : tous ceux des empreintes de précision ; **Polyether Adhesive** en fine couche, séchage d'**au moins 30 à 60 s** (idéal : 15 min)",
+      "**Combler les contre-dépouilles** et les récessions gingivales (surtout avec un matériau de dureté Shore élevée)",
+      "**Zones à enregistrer sèches** ; fil hémostatique si préparation sous-gingivale, puis **rincer et sécher** pour éliminer l'agent de rétraction",
+      "**Temps** : mise en œuvre **1:00 au plus** depuis le début du mélange (entrée de la pâte dans la canule), puis **3:00 en bouche**, soit **4:00 au plus** en tout ; la durée en bouche reste de 3 min quel que soit le temps pris",
+      "**Technique en un temps** : seringue à élastomère Penta sur la canule rouge ; remplir le porte-empreinte en gardant la canule dans le matériau ; seringuer autour de la préparation sèche **en commençant par la zone cervicale**, pointe intra-sulculaire plongée dans le matériau",
+      "**Porte-empreinte en bouche aussitôt** après le seringage, **sans pression**, jusqu'à la prise complète ; **désinsérer** en supprimant l'effet ventouse (maxillaire : séparer le porte-empreinte de la gencive côté postérieur, un peu d'air ou d'eau si besoin)",
+      "**Ensuite** : examiner le sulcus et retirer tout résidu ; **désinfecter** (solution standard, durée du fabricant ; trop long abîme l'empreinte), rincer 15 s ; couler un plâtre dur **30 min à 15 jours** après, empreinte rincée et séchée, **sans tensio-actif**"
      ],
      "ret": [
-      "**Source : brochure commerciale 3M (mars 2018)**, pas la notice d'utilisation : demander la notice de la boîte du service",
-      "**Ne pas confondre avec l'Impregum Penta Super Quick** (travail 0:45, prise 2:00), plus rapide",
-      "Vérifier sur la boîte s'il s'agit du **Soft** (prise normale) ou du **Soft Quick** (prise rapide)"
+      "**Stockage 18-25 °C, jamais au réfrigérateur** ; en dessous de 18 °C la viscosité gêne le mélange : placer les pâtes 24 h à 18 °C minimum avant usage",
+      "**Empreintes** conservées au sec, à l'abri de la lumière, sous 30 °C",
+      "**Les polyéthers 3M ne se combinent qu'entre eux**, en respectant les temps de chacun",
+      "**Penta Soft** (prise normale) : travail au plus 1:45, prise 4:15 d'après la brochure 3M ; **Super Quick** : 0:45 et 2:00",
+      "**Notice de l'Impregum Penta Soft Quick** (information de février 2012) : version Soft Quick, à rapprocher du produit de la boîte du service"
      ],
      "src": [
       {
-       "t": "Brochure 3M Impregum : gamme, indications, temps de travail et de prise (mars 2018)",
+       "t": "Mode d'emploi 3M Impregum Penta Soft Quick (information de février 2012, multilingue, français inclus)",
+       "u": "https://www.dentalsky.com/amfile/file/download/file/694/product/5239/"
+      },
+      {
+       "t": "Brochure 3M Impregum : gamme, indications, temps (mars 2018)",
        "u": "https://www.megadental.fr/documents/pdf/view/882-3685/fiche_technique/3m-impregum.pdf"
       }
      ],
