@@ -124,6 +124,8 @@
     cal: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',
     book: 'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5zM19 19v2H6',
     clock: 'M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z',
+    bell: 'M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21a2 2 0 0 0 4 0',
+    bellOff: 'M6.3 6.3A6 6 0 0 0 6 8c0 7-3 8-3 8h13M18 8a6 6 0 0 0-9.3-5M10 21a2 2 0 0 0 4 0M3 3l18 18',
     user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
     tooth: 'M12 6.5C11 5.3 9.8 4.5 8.3 4.5 6 4.5 4.5 6.3 4.5 8.8c0 2 .8 3.2 1.3 5 .5 1.9.6 4.2 1.2 5.7.3.8 1.3.8 1.6 0 .5-1.3.9-3.5 3.4-3.5s2.9 2.2 3.4 3.5c.3.8 1.3.8 1.6 0 .6-1.5.7-3.8 1.2-5.7.5-1.8 1.3-3 1.3-5 0-2.5-1.5-4.3-3.8-4.3-1.5 0-2.7.8-3.7 2z'
   };
@@ -612,34 +614,78 @@
 
 
   // --- liste de matériel (« Préparer la séance ») ---
-  // ---------- mode soin : plein écran, une étape à la fois, une case par action ----------
+  // ---------- mode soin : plein écran, préparation du matériel, une étape à la fois, minuteurs ----------
+  var DUR_SKIP = /\/\s*min\b|mW|par jour|en continu|au plus|au maximum|maximum|séance|\bmL\b|×|jours?\b|semaines?|mois\b|\bans\b|°/i;
+  function parseDurs(raw) {
+    var t = String(raw || '').replace(/[\d\s]+(?:à\s*[\d\s]+)?oscillations\s*\/\s*min/i, ' ');
+    var out = [];
+    if (DUR_SKIP.test(t)) return out;
+    var re = /(\d+)\s*min(?:utes?)?\s*(\d+)\s*s(?![a-zà-ÿ])|(?:(\d+(?:[.,]\d+)?)\s*(?:à|-|–)\s*)?(\d+(?:[.,]\d+)?)\s*(secondes?|sec(?![a-zà-ÿ])|s(?![a-zà-ÿ])|minutes?|min(?![a-zà-ÿ]))/gi, m;
+    while ((m = re.exec(t))) {
+      var sec, txt;
+      if (m[1]) { sec = +m[1] * 60 + +m[2]; txt = m[1] + ' min ' + m[2] + ' s'; }
+      else {
+        var hi = parseFloat(m[4].replace(',', '.')), isMin = /^m/i.test(m[5]);
+        sec = Math.round(hi * (isMin ? 60 : 1)); txt = (m[3] ? m[3] + '–' : '') + m[4] + ' ' + (isMin ? 'min' : 's');
+      }
+      if (sec < 2 || sec > 1800) continue;
+      var clause = t.slice(0, m.index).split(/[,;:()]| puis /).pop().replace(/\s+/g, ' ').trim();
+      out.push({ sec: sec, txt: txt, clause: clause });
+    }
+    return out;
+  }
+  function fmtClock(ms) {
+    var s = Math.max(0, Math.ceil(ms / 1000)), m = Math.floor(s / 60), r = s % 60;
+    return m + ':' + (r < 10 ? '0' : '') + r;
+  }
+
   function openSoin(d, p, o) {
     o = o || {};
-    var storeKey = 'proto:' + d.id + ':' + p.id, actsKey = 'acts:' + d.id + ':' + p.id;
-    var done = load(storeKey, {}), acts = load(actsKey, {});
+    var storeKey = 'proto:' + d.id + ':' + p.id, actsKey = 'acts:' + d.id + ':' + p.id, prepKey = 'prep:' + d.id + ':' + p.id;
+    var done = load(storeKey, {}), acts = load(actsKey, {}), prepChecked = load(prepKey, {});
     var E = p.etapes || [];
     var opener = document.activeElement, closed = false, wake = null;
+
+    // matériel à préparer : liste générale, puis matériel propre à chaque étape (sans doublon)
+    var prepGroups = [], prepTotal = 0;
+    (function () {
+      var seen = {};
+      function add(title, items) {
+        var out = [];
+        (items || []).forEach(function (t) { var kk = norm(plain(t)); if (!seen[kk]) { seen[kk] = 1; out.push({ t: t, k: kk }); } });
+        if (out.length) { prepGroups.push({ title: title, items: out }); prepTotal += out.length; }
+      }
+      add(p.materiel && p.materiel.length ? 'Pour toute la séance' : null, p.materiel);
+      E.forEach(function (s, i) { var lab = stepLabel(s.titre, i); add((lab.kind ? lab.kind + ' ' + lab.n + ' · ' : '') + lab.title, s.materiel); });
+    })();
+    var hasPrep = prepTotal > 0, FIRST = hasPrep ? -1 : 0;
+
     function nAct(i) { return (E[i].details || []).length; }
     function nChecked(i) { var c = 0; for (var j = 0; j < nAct(i); j++) if (acts[i + '.' + j]) c++; return c; }
     function isDone(i) { return !!done[i]; }
     function persist() { save(storeKey, done); save(actsKey, acts); }
     function nDone() { var c = 0; for (var i = 0; i < E.length; i++) if (isDone(i)) c++; return c; }
-    var cur = 0;
-    if (o.start != null) cur = o.start; else { for (var s0 = 0; s0 < E.length; s0++) if (!isDone(s0)) { cur = s0; break; } }
+    function nPrep() { var c = 0; prepGroups.forEach(function (g) { g.items.forEach(function (x) { if (prepChecked[x.k]) c++; }); }); return c; }
+    var cur = FIRST;
+    if (o.start != null) cur = o.start;
+    else {
+      var started = false; for (var s0 = 0; s0 < E.length; s0++) if (isDone(s0) || nChecked(s0)) started = true;
+      if (started || !hasPrep) { cur = 0; for (var s1 = 0; s1 < E.length; s1++) if (!isDone(s1)) { cur = s1; break; } }
+    }
 
     var wrap = el('div', { class: 'soin', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Mode soin' });
     var scrim = el('div', { class: 'soin-scrim', onclick: function () { wrap.classList.remove('side-open'); } });
     var side = el('aside', { class: 'soin-side', 'aria-label': 'Liste des étapes' });
     var main = el('main', { class: 'soin-main' });
-    var progLbl = el('span'), progBar = el('i');
-    var prevB = el('button', { class: 'soin-btn', type: 'button', onclick: function () { go(cur - 1); } });
+    var progLbl = el('span', { class: 'l' }), progRight = el('span', { class: 'r' }), segsBox = el('div', { class: 'soin-segs', role: 'presentation' });
+    var prevB = el('button', { class: 'soin-btn soin-prev', type: 'button', 'aria-label': 'Étape précédente', onclick: function () { go(cur - 1); } });
     var nextB = el('button', { class: 'soin-btn primary', type: 'button', onclick: function () { if (cur >= E.length - 1) close(); else go(cur + 1); } });
-    var rows = [], sideItems = [], doneBox = null, stepBtn = null, countLbl = null;
+    var rows = [], sideItems = [], segs = [], doneBox = null, stepBtn = null, countLbl = null, prepRows = [], prepAllB = null, prepCount = null;
 
     function arrow(dir) { return el('span', { class: 'soin-arr ' + dir }, [icon('chev', 22, '2.6')]); }
 
     function go(i) {
-      if (i < 0 || i >= E.length) return;
+      if (i < FIRST || i >= E.length) return;
       var dir = i > cur ? 'next' : 'prev';
       cur = i; wrap.classList.remove('side-open'); build(dir); main.scrollTop = 0;
     }
@@ -661,31 +707,87 @@
       if (done[cur]) replay(stepBtn, 'pop');
       if (!was && done[cur]) { replay(doneBox, 'show'); replay(nextB, 'ping'); }
     }
+    function togglePrep(x, row) {
+      if (prepChecked[x.k]) delete prepChecked[x.k]; else prepChecked[x.k] = true;
+      try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) {}
+      save(prepKey, prepChecked); paint();
+      if (prepChecked[x.k]) replay(row, 'pop');
+      if (nPrep() === prepTotal) { replay(doneBox, 'show'); replay(nextB, 'ping'); }
+    }
+    function prepAll() {
+      var all = nPrep() === prepTotal;
+      prepGroups.forEach(function (g) { g.items.forEach(function (x) { if (all) delete prepChecked[x.k]; else prepChecked[x.k] = true; }); });
+      save(prepKey, prepChecked); paint();
+      if (!all) { prepRows.forEach(function (r, i) { setTimeout(function () { replay(r.row, 'pop'); }, i * 40); }); replay(doneBox, 'show'); replay(nextB, 'ping'); }
+    }
 
     function paint() {
       var total = E.length, n = nDone();
-      progLbl.textContent = 'Étape ' + (cur + 1) + ' sur ' + total + ' · ' + n + ' terminée' + (n > 1 ? 's' : '');
-      progBar.style.transform = 'scaleX(' + (total ? n / total : 0) + ')';
-      rows.forEach(function (r, j) {
-        var on = !!acts[cur + '.' + j];
-        r.classList.toggle('on', on); r.setAttribute('aria-checked', on ? 'true' : 'false');
+      if (cur === -1) {
+        progLbl.textContent = 'Préparation du matériel';
+        progRight.textContent = nPrep() + ' / ' + prepTotal + ' prêts';
+        prepRows.forEach(function (r) {
+          var on = !!prepChecked[r.x.k];
+          r.row.classList.toggle('on', on); r.row.setAttribute('aria-checked', on ? 'true' : 'false');
+        });
+        if (prepCount) prepCount.textContent = nPrep() + ' / ' + prepTotal;
+        var all = nPrep() === prepTotal;
+        if (prepAllB) { prepAllB.querySelector('span').textContent = all ? 'Tout décocher' : 'Tout préparer'; prepAllB.classList.toggle('on', all); }
+        if (doneBox) doneBox.hidden = !all;
+        nextB.classList.toggle('ready', all);
+      } else {
+        progLbl.textContent = 'Étape ' + (cur + 1) + ' sur ' + total;
+        progRight.textContent = n + ' terminée' + (n > 1 ? 's' : '');
+        rows.forEach(function (r, j) {
+          var on = !!acts[cur + '.' + j];
+          r.classList.toggle('on', on); r.setAttribute('aria-checked', on ? 'true' : 'false');
+        });
+        var firstOpen = -1; rows.forEach(function (r, j) { if (firstOpen < 0 && !acts[cur + '.' + j]) firstOpen = j; });
+        rows.forEach(function (r, j) { r.classList.toggle('next', j === firstOpen); });
+        if (countLbl) countLbl.textContent = nChecked(cur) + ' / ' + nAct(cur);
+        if (doneBox) doneBox.hidden = !isDone(cur);
+        if (stepBtn) { stepBtn.classList.toggle('on', isDone(cur)); stepBtn.setAttribute('aria-checked', isDone(cur) ? 'true' : 'false'); }
+        nextB.classList.toggle('ready', isDone(cur));
+      }
+      segs.forEach(function (sg) {
+        var i = sg.i, isCur = i === cur;
+        var dn = i === -1 ? (prepTotal && nPrep() === prepTotal) : isDone(i);
+        sg.b.classList.toggle('cur', isCur); sg.b.classList.toggle('done', !!dn);
       });
-      if (countLbl) countLbl.textContent = nChecked(cur) + ' / ' + nAct(cur);
-      if (doneBox) doneBox.hidden = !isDone(cur);
-      if (stepBtn) { stepBtn.classList.toggle('on', isDone(cur)); stepBtn.setAttribute('aria-checked', isDone(cur) ? 'true' : 'false'); }
-      sideItems.forEach(function (it, i) {
-        it.b.classList.toggle('cur', i === cur); it.b.classList.toggle('done', isDone(i));
-        it.c.textContent = nAct(i) ? nChecked(i) + '/' + nAct(i) : (isDone(i) ? 'fait' : '');
+      sideItems.forEach(function (it) {
+        var i = it.i, dn, txt;
+        if (i === -1) { dn = prepTotal && nPrep() === prepTotal; txt = nPrep() + '/' + prepTotal; }
+        else { dn = isDone(i); txt = nAct(i) ? nChecked(i) + '/' + nAct(i) : (dn ? 'fait' : ''); }
+        it.b.classList.toggle('cur', i === cur); it.b.classList.toggle('done', !!dn);
+        it.c.textContent = txt;
         if (i === cur) it.b.setAttribute('aria-current', 'step'); else it.b.removeAttribute('aria-current');
       });
-      prevB.disabled = cur === 0;
-      nextB.classList.toggle('ready', isDone(cur));
+      prevB.disabled = cur <= FIRST;
+    }
+
+    function buildSegs() {
+      segsBox.textContent = ''; segs = [];
+      for (var i = FIRST; i < E.length; i++) {
+        (function (i) {
+          var b = el('button', { class: 'seg', type: 'button', 'aria-label': i === -1 ? 'Préparation du matériel' : 'Aller à l\'étape ' + (i + 1), onclick: function () { go(i); } }, [el('i')]);
+          segsBox.appendChild(b); segs.push({ i: i, b: b });
+        })(i);
+      }
     }
 
     function buildSide() {
       side.textContent = ''; sideItems = [];
       side.appendChild(el('div', { class: 'soin-side-head' }, [el('h2', { text: 'Étapes' }), el('button', { class: 'soin-x', type: 'button', 'aria-label': 'Fermer la liste', onclick: function () { wrap.classList.remove('side-open'); } }, [icon('close', 20)])]));
       var list = el('ol', { class: 'soin-steps' });
+      if (hasPrep) {
+        var c0 = el('span', { class: 'cnt' });
+        var b0 = el('button', { type: 'button', class: 'prep', onclick: function () { go(-1); } }, [
+          el('span', { class: 'dot' }, [icon('box', 15, '2.4')]),
+          el('span', { class: 'ttl' }, [el('small', { text: 'Avant le soin' }), document.createTextNode('Préparer le matériel')]),
+          c0
+        ]);
+        list.appendChild(el('li', null, [b0])); sideItems.push({ i: -1, b: b0, c: c0 });
+      }
       E.forEach(function (s, i) {
         var lab = stepLabel(s.titre, i);
         if (s.cas && (i === 0 || E[i - 1].cas !== s.cas)) list.appendChild(el('li', { class: 'soin-cas', text: s.cas }));
@@ -695,22 +797,161 @@
           el('span', { class: 'ttl' }, [lab.kind ? el('small', { text: lab.kind + ' ' + lab.n }) : null, document.createTextNode(lab.title)]),
           c
         ]);
-        list.appendChild(el('li', null, [b])); sideItems.push({ b: b, c: c });
+        list.appendChild(el('li', null, [b])); sideItems.push({ i: i, b: b, c: c });
       });
       side.appendChild(list);
       side.appendChild(el('button', { class: 'soin-reset', type: 'button', text: 'Remettre à zéro', onclick: function () {
         if (!window.confirm('Remettre toutes les cases de cette fiche à zéro ?')) return;
-        done = {}; acts = {}; persist(); go(0); paint();
+        done = {}; acts = {}; prepChecked = {}; persist(); save(prepKey, prepChecked); go(FIRST); paint();
       } }));
     }
 
+    // ----- minuteurs -----
+    var timers = [], tick = null, actx = null, sound = true, seq = 0, dockPop = null;
+    try { sound = localStorage.getItem('soin:snd') !== '0'; } catch (e) {}
+    var dock = el('div', { class: 'soin-dock', hidden: true });
+    var dockList = el('div', { class: 'soin-timers' });
+    var addB = el('button', { class: 'soin-tadd', type: 'button', 'aria-label': 'Lancer un minuteur', onclick: function (e) { e.stopPropagation(); togglePop(); } }, [icon('clock', 22, '2.2')]);
+    var sndB = el('button', { class: 'soin-tsnd', type: 'button', onclick: function () { sound = !sound; try { localStorage.setItem('soin:snd', sound ? '1' : '0'); } catch (e) {} paintSnd(); } });
+    function paintSnd() { sndB.textContent = ''; sndB.appendChild(icon(sound ? 'bell' : 'bellOff', 20, '2')); sndB.setAttribute('aria-label', sound ? 'Son activé : couper' : 'Son coupé : activer'); sndB.classList.toggle('off', !sound); }
+    paintSnd();
+    dock.appendChild(dockList); dock.appendChild(sndB);
+    function audio() {
+      if (!actx) { var AC = window.AudioContext || window.webkitAudioContext; if (AC) { try { actx = new AC(); } catch (e) {} } }
+      if (actx && actx.state === 'suspended') { try { actx.resume(); } catch (e) {} }
+    }
+    function beep() {
+      if (!sound || !actx) return;
+      try {
+        var t0 = actx.currentTime;
+        for (var k = 0; k < 3; k++) {
+          var osc = actx.createOscillator(), g = actx.createGain(), t = t0 + k * 0.28;
+          osc.type = 'sine'; osc.frequency.value = k === 2 ? 1175 : 880;
+          g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.35, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+          osc.connect(g); g.connect(actx.destination); osc.start(t); osc.stop(t + 0.25);
+        }
+      } catch (e) {}
+    }
+    function ring(t) {
+      t.done = true; t.left = 0;
+      try { if (navigator.vibrate) navigator.vibrate([220, 110, 220, 110, 460]); } catch (e) {}
+      beep();
+    }
+    function paintTimers() {
+      var now = Date.now(), anyRun = false;
+      timers.forEach(function (t) {
+        if (!t.done && !t.paused) {
+          t.left = t.end - now;
+          if (t.left <= 0) { ring(t); t.pill.classList.add('fin'); }
+        }
+        if (!t.done && !t.paused) anyRun = true;
+        var frac = t.total ? Math.max(0, Math.min(1, t.left / t.total)) : 0;
+        t.clock.textContent = t.done ? 'Terminé' : fmtClock(t.left);
+        t.pill.style.setProperty('--f', frac);
+        t.pill.classList.toggle('paused', !!t.paused && !t.done);
+        t.pill.setAttribute('aria-label', t.label + ' : ' + (t.done ? 'terminé' : fmtClock(t.left) + (t.paused ? ', en pause' : '')));
+      });
+      dock.hidden = !timers.length;
+      wrap.classList.toggle('has-dock', timers.length > 0);
+      if (!anyRun && tick) { clearInterval(tick); tick = null; }
+    }
+    function startTick() { if (!tick) tick = setInterval(paintTimers, 250); }
+    function removeTimer(t) { var i = timers.indexOf(t); if (i >= 0) timers.splice(i, 1); t.pill.remove(); paintTimers(); }
+    function addTimer(sec, label, key) {
+      audio(); closePop();
+      timers.forEach(function (t) { if (key && t.key === key) removeTimer(t); });
+      var t = { id: ++seq, key: key || ('t' + seq), label: label, total: sec * 1000, left: sec * 1000, end: Date.now() + sec * 1000, paused: false, done: false };
+      t.clock = el('span', { class: 'tc' });
+      var rm = el('button', { class: 'tx', type: 'button', 'aria-label': 'Supprimer le minuteur', onclick: function (e) { e.stopPropagation(); removeTimer(t); } }, [icon('close', 16, '2.6')]);
+      t.pill = el('div', { class: 'soin-timer', role: 'timer', tabindex: '0' }, [el('span', { class: 'tl', text: label }), t.clock, rm]);
+      function toggle() {
+        if (t.done) { removeTimer(t); return; }
+        if (t.paused) { t.paused = false; t.end = Date.now() + t.left; startTick(); } else { t.paused = true; t.left = Math.max(0, t.end - Date.now()); }
+        paintTimers();
+      }
+      t.pill.addEventListener('click', toggle);
+      t.pill.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); } });
+      timers.push(t); dockList.appendChild(t.pill);
+      t.pill.classList.add('in');
+      paintTimers(); startTick();
+      try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {}
+    }
+    function closePop() { if (dockPop) { dockPop.remove(); dockPop = null; addB.classList.remove('on'); } }
+    function togglePop() {
+      if (dockPop) { closePop(); return; }
+      audio();
+      dockPop = el('div', { class: 'soin-pop', role: 'menu' });
+      [[15, '15 s'], [30, '30 s'], [60, '1 min'], [120, '2 min'], [180, '3 min'], [300, '5 min']].forEach(function (x) {
+        dockPop.appendChild(el('button', { type: 'button', role: 'menuitem', text: x[1], onclick: function (e) { e.stopPropagation(); addTimer(x[0], 'Minuteur ' + x[1]); } }));
+      });
+      wrap.appendChild(dockPop); addB.classList.add('on');
+    }
+    wrap.addEventListener('click', function (e) { if (dockPop && !e.target.closest('.soin-pop') && !e.target.closest('.soin-tadd')) closePop(); });
+    // pastille « minuteur » à côté d'une durée citée dans une action
+    function addChips(box, ctx) {
+      var found = [];
+      Array.prototype.forEach.call(box.querySelectorAll('.main, li'), function (nd) {
+        var c = nd.cloneNode(true); Array.prototype.forEach.call(c.querySelectorAll('ul,.soin-chip'), function (u) { u.remove(); });
+        parseDurs(c.textContent).forEach(function (d) { found.push({ nd: nd, d: d }); });
+      });
+      var base = ctx.length > 30 ? ctx.slice(0, 29).trim() + '…' : ctx;
+      found.forEach(function (f, n) {
+        var d = f.d, label = base;
+        if (found.length > 1 && d.clause.length > 2) { var cl = d.clause.charAt(0).toUpperCase() + d.clause.slice(1); label = cl.length > 30 ? cl.slice(0, 29).trim() + '…' : cl; }
+        var chip = el('button', { class: 'soin-chip', type: 'button', 'aria-label': 'Lancer un minuteur de ' + d.txt, onclick: function (e) { e.preventDefault(); e.stopPropagation(); addTimer(d.sec, label, ctx + '|' + n); } }, [icon('clock', 15, '2.3'), el('span', { text: d.txt })]);
+        var sub = f.nd.querySelector(':scope > ul');
+        if (sub) f.nd.insertBefore(chip, sub); else f.nd.appendChild(chip);
+      });
+    }
+
     function build(dir) {
-      var s = E[cur], lab = stepLabel(s.titre, cur);
-      main.textContent = ''; rows = []; doneBox = null; stepBtn = null; countLbl = null;
+      main.textContent = ''; rows = []; doneBox = null; stepBtn = null; countLbl = null; prepRows = []; prepAllB = null; prepCount = null;
+      closePop();
       var inner = el('div', { class: 'soin-in' });
-      if (s.cas) inner.appendChild(el('p', { class: 'soin-casline', text: s.cas }));
-      inner.appendChild(el('p', { class: 'soin-eyebrow', text: lab.kind ? lab.kind + ' ' + lab.n : 'Étape ' + lab.n }));
-      inner.appendChild(el('h2', { class: 'soin-h', text: lab.title }));
+      if (cur === -1) buildPrep(inner); else buildStep(inner);
+      if (dir) inner.classList.add('enter-' + dir);
+      main.appendChild(inner);
+      prevB.textContent = ''; prevB.appendChild(arrow('l'));
+      nextB.textContent = '';
+      if (cur === -1) { nextB.appendChild(el('span', { text: 'Commencer le soin' })); nextB.appendChild(arrow('r')); }
+      else { nextB.appendChild(el('span', { text: cur >= E.length - 1 ? 'Terminer' : 'Étape suivante' })); if (cur < E.length - 1) nextB.appendChild(arrow('r')); }
+      paint();
+    }
+
+    function buildPrep(inner) {
+      inner.appendChild(el('div', { class: 'soin-head' }, [
+        el('span', { class: 'soin-num prep' }, [icon('box', 26, '2.1')]),
+        el('div', { class: 'soin-head-t' }, [el('p', { class: 'soin-eyebrow', text: 'Avant le soin' }), el('h2', { class: 'soin-h', text: 'Préparer le matériel' })])
+      ]));
+      inner.appendChild(el('p', { class: 'soin-note', text: 'Cochez ce qui est sur le plateau, ou touchez « Tout préparer ».' }));
+      prepCount = el('span', { class: 'soin-count' });
+      prepAllB = el('button', { class: 'soin-all', type: 'button', onclick: prepAll }, [icon('check', 18, '2.8'), el('span', { text: 'Tout préparer' })]);
+      inner.appendChild(el('div', { class: 'soin-countrow' }, [el('span', null, [document.createTextNode('Matériel '), prepCount]), prepAllB]));
+      prepGroups.forEach(function (g) {
+        var box = el('section', { class: 'soin-pgroup' });
+        if (g.title) box.appendChild(el('h3', { text: g.title }));
+        var list = el('ul', { class: 'soin-acts soin-prep' });
+        g.items.forEach(function (x) {
+          var row = el('div', { class: 'soin-act soin-pitem', role: 'checkbox', tabindex: '0', 'aria-checked': 'false' }, [el('span', { class: 'box' }, [icon('check', 22, '3.2')]), el('div', { class: 'txt' }, [el('div', { class: 'main' }, [rich(x.t)])])]);
+          row.addEventListener('click', function (e) { if (e.target.closest('a')) return; togglePrep(x, row); });
+          row.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); togglePrep(x, row); } });
+          prepRows.push({ x: x, row: row }); list.appendChild(el('li', null, [row]));
+        });
+        box.appendChild(list); inner.appendChild(box);
+      });
+      doneBox = el('div', { class: 'soin-donebox', hidden: true }, [icon('check', 26, '3'), el('span', { text: 'Tout est prêt. Bonne séance !' })]);
+      inner.appendChild(doneBox);
+    }
+
+    function buildStep(inner) {
+      var s = E[cur], lab = stepLabel(s.titre, cur);
+      inner.appendChild(el('div', { class: 'soin-head' }, [
+        el('span', { class: 'soin-num' }, [document.createTextNode(String(lab.n))]),
+        el('div', { class: 'soin-head-t' }, [
+          el('p', { class: 'soin-eyebrow', text: s.cas || (lab.kind ? lab.kind + ' ' + lab.n : 'Étape ' + lab.n) }),
+          el('h2', { class: 'soin-h', text: lab.title })
+        ])
+      ]));
       if (lab.note) inner.appendChild(el('p', { class: 'soin-note', text: lab.note.charAt(0).toUpperCase() + lab.note.slice(1) }));
       if (nAct(cur)) {
         countLbl = el('span', { class: 'soin-count' });
@@ -720,9 +961,10 @@
           var obj = t && typeof t === 'object', txt = obj ? t.t : t;
           var txtBox = el('div', { class: 'txt' }, [el('div', { class: 'main' }, [rich(txt)])]);
           if (obj && t.sub && t.sub.length) txtBox.appendChild(ul(t.sub));
+          addChips(txtBox, plain(txt).replace(/\s+/g, ' ').trim());
           var row = el('div', { class: 'soin-act', role: 'checkbox', tabindex: '0', 'aria-checked': 'false' }, [el('span', { class: 'box' }, [icon('check', 22, '3.2')]), txtBox]);
-          row.addEventListener('click', function (e) { if (e.target.closest('a')) return; toggleAct(j); });
-          row.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggleAct(j); } });
+          row.addEventListener('click', function (e) { if (e.target.closest('a') || e.target.closest('.soin-chip')) return; toggleAct(j); });
+          row.addEventListener('keydown', function (e) { if (e.target !== row) return; if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggleAct(j); } });
           rows.push(row); list.appendChild(el('li', null, [row]));
         });
         inner.appendChild(list);
@@ -735,15 +977,10 @@
         s.materiel.forEach(function (x) { m.appendChild(el('span', { class: 'm' }, [rich(x)])); });
         inner.appendChild(m);
       }
-      if (s.validation) inner.appendChild(el('div', { class: 'soin-valid' }, [icon('check', 22, '2.6'), el('span', null, [el('strong', { text: 'À faire valider par l\'encadrant' }), document.createTextNode(typeof s.validation === 'string' ? ' : ' + s.validation : '')])]));
-      if (s.astuce) inner.appendChild(el('div', { class: 'soin-tip' }, [icon('bulb', 22, '2'), el('span', null, [el('strong', { text: 'À retenir : ' }), rich(s.astuce)])]));
+      if (s.validation) inner.appendChild(el('div', { class: 'soin-valid' }, [el('span', { class: 'ic' }, [icon('check', 20, '2.8')]), el('span', null, [el('strong', { text: 'À faire valider par l\'encadrant' }), document.createTextNode(typeof s.validation === 'string' ? ' : ' + s.validation : '')])]));
+      if (s.astuce) inner.appendChild(el('div', { class: 'soin-tip' }, [el('span', { class: 'ic' }, [icon('bulb', 20, '2.2')]), el('span', null, [el('strong', { text: 'À retenir : ' }), rich(s.astuce)])]));
       doneBox = el('div', { class: 'soin-donebox', hidden: true }, [icon('check', 26, '3'), el('span', { text: cur >= E.length - 1 ? 'Dernière étape terminée' : 'Étape terminée' })]);
       inner.appendChild(doneBox);
-      if (dir) inner.classList.add('enter-' + dir);
-      main.appendChild(inner);
-      prevB.textContent = ''; prevB.appendChild(arrow('l')); prevB.appendChild(el('span', { text: 'Précédent' }));
-      nextB.textContent = ''; nextB.appendChild(el('span', { text: cur >= E.length - 1 ? 'Terminer' : 'Étape suivante' })); if (cur < E.length - 1) nextB.appendChild(arrow('r'));
-      paint();
     }
 
     function openAnnexe(idx) {
@@ -766,12 +1003,12 @@
       if (!navigator.wakeLock || closed) return;
       navigator.wakeLock.request('screen').then(function (l) { wake = l; l.addEventListener('release', function () { wake = null; }); }, function () {});
     }
-    function onVis() { if (document.visibilityState === 'visible' && !wake) lock(); }
+    function onVis() { if (document.visibilityState === 'visible') { if (!wake) lock(); paintTimers(); } }
     function onKey(e) {
       var tag = document.activeElement && document.activeElement.tagName;
       if (e.key === 'Escape') {
         var sh = wrap.querySelector('.soin-sheet');
-        if (sh) sh.remove(); else if (wrap.classList.contains('side-open')) wrap.classList.remove('side-open'); else close();
+        if (sh) sh.remove(); else if (dockPop) closePop(); else if (wrap.classList.contains('side-open')) wrap.classList.remove('side-open'); else close();
         return;
       }
       if (/INPUT|TEXTAREA/.test(tag)) return;
@@ -784,6 +1021,8 @@
       if (closed) return; closed = true;
       document.removeEventListener('keydown', onKey); document.removeEventListener('visibilitychange', onVis);
       window.removeEventListener('popstate', onPop); window.removeEventListener('hashchange', onHash);
+      if (tick) { clearInterval(tick); tick = null; }
+      if (actx) { try { actx.close(); } catch (e) {} actx = null; }
       if (wake) { try { wake.release(); } catch (e) {} wake = null; }
       wrap.remove(); document.body.classList.remove('no-scroll');
       if (!fromNav) { try { if (history.state && history.state.soin) history.back(); } catch (e) {} }
@@ -792,16 +1031,17 @@
     }
 
     var topbar = el('header', { class: 'soin-top' }, [
-      el('button', { class: 'soin-quit', type: 'button', onclick: function () { close(); } }, [icon('close', 20, '2.4'), el('span', { text: 'Quitter' })]),
+      el('button', { class: 'soin-quit', type: 'button', 'aria-label': 'Quitter le mode soin', onclick: function () { close(); } }, [icon('close', 22, '2.4')]),
       el('div', { class: 'soin-title' }, [el('small', { text: 'Mode soin' }), el('strong', { text: p.titre })]),
+      addB,
       el('button', { class: 'soin-listbtn', type: 'button', onclick: function () { wrap.classList.add('side-open'); } }, [icon('list', 20, '2'), el('span', { text: 'Étapes' })])
     ]);
-    var prog = el('div', { class: 'soin-prog' }, [progLbl, el('div', { class: 'bar' }, [progBar])]);
+    var prog = el('div', { class: 'soin-prog' }, [segsBox, el('div', { class: 'soin-proglbl' }, [progLbl, progRight])]);
     var nav = el('footer', { class: 'soin-nav' }, [prevB, nextB]);
     wrap.appendChild(topbar); wrap.appendChild(prog);
     wrap.appendChild(el('div', { class: 'soin-body' }, [side, main]));
-    wrap.appendChild(nav); wrap.appendChild(scrim);
-    buildSide(); build();
+    wrap.appendChild(dock); wrap.appendChild(nav); wrap.appendChild(scrim);
+    buildSegs(); buildSide(); build();
     document.body.appendChild(wrap); document.body.classList.add('no-scroll');
     document.addEventListener('keydown', onKey); document.addEventListener('visibilitychange', onVis);
     try { history.pushState({ soin: 1 }, '', location.href); } catch (e) {}
@@ -809,6 +1049,7 @@
     lock();
     var f = wrap.querySelector('.soin-act'); if (f && f.focus) try { f.focus({ preventScroll: true }); } catch (e) {}
   }
+
 
   function openPrep(d, p) {
     var key = 'prep:' + d.id + ':' + p.id;
