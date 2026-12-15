@@ -1364,6 +1364,45 @@ window.MATERIAUX = {
      ]
     },
     {
+     "id": "impregum-penta-soft-3m",
+     "nom": "Impregum Penta Soft et Penta Soft Quick (3M)",
+     "type": "Polyéther monophase de viscosité moyenne (Pentamix) : prise normale (Soft) ou rapide (Soft Quick)",
+     "statut": "part",
+     "ind": [
+      "Empreinte de précision en **technique monophase** (viscosité moyenne)",
+      "**Penta Soft Quick** (prise rapide), d'après le tableau 3M : **couronne unitaire**, petit implant (3 éléments au plus), **inlay/onlay**, petit bridge (3 éléments au plus), facette",
+      "**Penta Soft** (prise normale) : cases cochées du groupe « prise normale » = facette, bridge de plus de 3 éléments, implant de plus de 3 éléments, empreinte pick-up et fonctionnelle ; celles de la ligne Penta Soft ne sont pas lisibles dans le tableau : à vérifier"
+     ],
+     "ci": [
+      "**Notice d'utilisation non lue** : contre-indications à vérifier sur la boîte (allergie au polyéther, comme pour les autres polyéthers 3M)"
+     ],
+     "met": [
+      "**Temps (tableau 3M, prise intra-orale à 37 °C)** : **Penta Soft** : travail au plus **1:45**, prise **4:15** ; **Penta Soft Quick** : travail au plus **1:00**, prise **3:00**",
+      "Polyéther **hydrocompatible** : il écarte le sang et la salive au contact de la dent et de la gencive, utile en situation sous-gingivale",
+      "**Fluidité constante** pendant tout le temps de travail, puis prise rapide : on peut utiliser le temps de travail complet",
+      "**Mélange automatique au Pentamix** (Pentamix 3 cité par 3M), **seringue intra-orale violette**, embouts Penta",
+      "**Porte-empreinte** : adhésif polyéther 3M, ou porte-empreinte 3M autorétentif qui n'en demande pas ; rétraction gingivale possible à la pâte **ARP Cap** 3M"
+     ],
+     "ret": [
+      "**Source : brochure commerciale 3M (mars 2018)**, pas la notice d'utilisation : demander la notice de la boîte du service",
+      "**Ne pas confondre avec l'Impregum Penta Super Quick** (travail 0:45, prise 2:00), plus rapide",
+      "Vérifier sur la boîte s'il s'agit du **Soft** (prise normale) ou du **Soft Quick** (prise rapide)"
+     ],
+     "src": [
+      {
+       "t": "Brochure 3M Impregum : gamme, indications, temps de travail et de prise (mars 2018)",
+       "u": "https://www.megadental.fr/documents/pdf/view/882-3685/fiche_technique/3m-impregum.pdf"
+      }
+     ],
+     "alias": [
+      "Impregum Penta Soft Quick",
+      "Impregum Penta Soft",
+      "Impregum Soft",
+      "Penta Soft Quick",
+      "Penta Soft"
+     ]
+    },
+    {
      "id": "express-2-3m-espe-putty-soft-light-body-",
      "nom": "Express 2 (3M ESPE) : Putty Soft, Light Body, Regular Body",
      "type": "Silicone par addition (VPS)",
