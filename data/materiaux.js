@@ -78,29 +78,40 @@ window.MATERIAUX = {
     {
      "id": "fuji-triage-gc-capsule",
      "nom": "Fuji Triage (GC), capsule",
-     "type": "Verre ionomère à prise rapide (teinte rose photopolymérisable)",
-     "statut": "part",
+     "type": "Verre ionomère de protection et de restauration temporaire en capsule (classé « restauration », ISO 9917-1)",
+     "statut": "lue",
      "ind": [
-      "Protection des sillons, des surfaces radiculaires et de l'émail immature",
-      "Hypersensibilité",
-      "**Obturation provisoire d'un accès endodontique**, restauration intermédiaire"
+      "**Protection des sillons**, des surfaces radiculaires et de l'**émail immature**",
+      "Prévention et contrôle de l'**hypersensibilité**",
+      "**Obturation provisoire d'un accès endodontique**",
+      "**Restauration intermédiaire**"
      ],
      "ci": [
       "**Coiffage pulpaire direct**",
       "Allergie connue au verre ionomère"
      ],
      "met": [
-      "Activer la capsule **juste avant** le mélange et l'utiliser aussitôt, en couche mince",
-      "Teinte rose photopolymérisable (lampe de plus de 700 mW/cm²)",
-      "Protéger avec un vernis (Fuji Varnish ou Coat LC) quand la surface devient mate"
+      "**Surface** : nettoyage à la ponce et à l'eau, rinçage ; pour plus de rétention, **GC Cavity Conditioner 10 s** (ou Dentin Conditioner 20 s) puis rinçage",
+      "**Sécher sans dessécher** (tamponner ou souffler doucement) : la surface doit rester brillante, humide",
+      "**Capsule** : secouer, **enfoncer le piston 2 s**, mélanger aussitôt **10 s** (environ 4 000 tr/min) ; la capsule est activée juste avant le mélange et utilisée tout de suite",
+      "Capsule dans l'applicateur, **2 clics**, extruder sur la dent et étaler un **film mince** au pinceau ; **temps de travail 1 min 40** à 23 °C, prise en 2 min 30 à 37 °C",
+      "**Prise accélérée à la lampe** : 20 à 40 s, lampe de plus de 700 mW/cm², uniquement pour la teinte rose (la teinte blanche prend chimiquement)",
+      "**Vernis de protection** quand la surface devient mate ou après la lampe : **Fuji Varnish** (séché à l'air) ou **Fuji Coat LC** (photopolymérisé)",
+      "**Finition** sous spray à 6 min du début du mélange (4 min si photopolymérisé), fraise diamantée extra-fine ou pointe silicone, puis nouveau vernis"
      ],
      "ret": [
-      "Résumé de la notice (sources secondaires) : temps de travail et de prise à vérifier sur la notice du lot"
+      "**Notice de la capsule lue** : aucune indication de **scellement de couronne** ou de collage de restauration indirecte ; le produit est classé « restauration »",
+      "**Ne convient donc pas pour sceller une couronne pédiatrique préformée** : ce serait hors notice",
+      "Pour **sceller les sillons**, voir la fiche Scellement de sillons (option B)"
      ],
      "src": [
       {
-       "t": "Notice GC Fuji Triage (Amérique)",
+       "t": "Notice GC Fuji Triage Capsule (version Amérique, anglais)",
        "u": "https://www.gc.dental/america/sites/america.gc.dental/files/products/downloads/gcfujitriage/ifu/gc-fuji-triage-ifu.pdf"
+      },
+      {
+       "t": "Page produit GC Europe : Fuji Triage",
+       "u": "https://www.gc.dental/europe/en/products/fujitriage"
       }
      ],
      "alias": [
