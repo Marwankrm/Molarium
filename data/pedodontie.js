@@ -543,7 +543,7 @@ window.DISCIPLINES.push({
         "[Zirconia Crowns for Primary Teeth: A Systematic Review and Meta-Analyses. IJERPH 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8910015/)",
         "[Innes NP et al. The Hall Technique, a randomized controlled clinical trial. BMC Oral Health 2007](https://pmc.ncbi.nlm.nih.gov/articles/PMC2265270/) : protocole de pose",
         "[HAS – Évaluation des stratégies de prévention de la carie dentaire (2026)](https://www.has-sante.fr/jcms/p_4607035/fr/evaluation-des-strategies-de-prevention-de-la-carie-dentaire-recommandation-sante-publique) : technique de Hall sur les molaires temporaires",
-        "Scellement : **Fuji PLUS** pour tous les types de couronne. Sa notice indique les couronnes à base métallique et de zircone sans citer les couronnes pédiatriques préformées ; la revue citée admet ce type de ciment. Les marques de couronnes, les valeurs de préparation de la zircone et le rythme de suivi restent à confirmer avec l'encadrant."
+        "Les marques de couronnes, les valeurs de préparation de la zircone et le rythme de suivi restent à confirmer avec l'encadrant."
       ]
     },
     {
