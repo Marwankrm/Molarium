@@ -214,6 +214,53 @@ window.MATERIAUX = {
      ]
     },
     {
+     "id": "fuji-plus-gc-capsule",
+     "nom": "Fuji PLUS (GC), capsules",
+     "type": "Ciment de scellement verre ionomère renforcé de résine, en capsules (ISO 9917-2 classe 1, scellement)",
+     "statut": "lue",
+     "ind": [
+      "Scellement d'**inlays, onlays, couronnes et bridges à base métallique**",
+      "Scellement d'inlays, onlays, couronnes et bridges en **résine**",
+      "Scellement d'**inlays tout céramique**",
+      "Scellement de **couronnes et bridges tout céramique à haute résistance (à base de zircone)**",
+      "Scellement de **tenons** métalliques, céramiques et en fibre"
+     ],
+     "ci": [
+      "**Coiffage pulpaire direct** (utiliser l'hydroxyde de calcium)",
+      "Allergie connue au **verre ionomère**, au **monomère** ou au **polymère de méthacrylate**"
+     ],
+     "met": [
+      "**Préparation** : nettoyer à la pierre ponce et à l'eau ; en option **GC Fuji PLUS Conditioner 20 s** (boulette de coton ou éponge) puis **rincer abondamment**",
+      "**Sécher sans dessécher** (tamponner ou souffler doucement à l'air sans huile) : la surface doit rester brillante, humide",
+      "**Capsule** : secouer, **enfoncer le piston 2 s**, mélanger aussitôt **10 s** (environ 4 000 tr/min) ; pas de centrifugeuse avec un malaxeur rotatif ; rapport poudre/liquide 0,36 g / 0,18 g",
+      "Capsule dans l'applicateur, **2 clics**, extruder **directement dans la restauration**",
+      "**Garnir l'intrados et mettre en place aussitôt** ; **temps de travail 2 min** à 23 °C depuis le début du mélange ; **pression modérée**",
+      "**Excès** : les retirer quand le ciment devient **caoutchouteux** ; **finition à 4 min 15** après la mise en place (prise à 37 °C)",
+      "**Protection des tissus** : digue ou **beurre de cacao** pour éviter le contact avec la peau ou la muqueuse ; au contact, retirer à la compresse imbibée d'alcool puis rincer à l'eau"
+     ],
+     "ret": [
+      "**Notice de la capsule lue** (révision 05/2025). **Les couronnes pédiatriques préformées ne sont pas citées** : l'indication « couronnes à base métallique » est générale ; la revue sur les couronnes pédiatriques admet le verre ionomère modifié par résine pour les sceller",
+      "**Conditioner** : 2 % de **chlorure ferrique** ; ne pas l'associer à des produits à l'**épinéphrine** (coloration des tissus)",
+      "**Stockage** 4-25 °C, à l'abri de la lumière ; teinte jaune ou A3 ; 50 capsules (0,36 g de poudre et 0,18 g de liquide chacune)",
+      "Au service : ciment de **scellement des couronnes** (fiches Scellement de couronne en zircone et céramo-métallique)"
+     ],
+     "src": [
+      {
+       "t": "Notice GC Fuji PLUS Capsule (révision 05/2025, multilingue)",
+       "u": "https://www.gc.dental/europe/sites/europe.gc.dental/files/products/downloads/fujiplus/ifu/IFU_Fuji_PLUS_Capsules_W_ND3704.pdf"
+      },
+      {
+       "t": "Page produit GC Europe : Fuji PLUS",
+       "u": "https://www.gc.dental/europe/en/products/fujiplus"
+      }
+     ],
+     "alias": [
+      "Fuji PLUS",
+      "GC Fuji PLUS",
+      "Fuji Plus"
+     ]
+    },
+    {
      "id": "pattern-resin-ls-gc",
      "nom": "Pattern Resin LS (GC)",
      "type": "Résine acrylique pour maquettes (calcinable)",
@@ -1789,6 +1836,10 @@ window.MATERIAUX = {
   }
  ],
  "choix": [
+  {
+   "t": "Scellement définitif d'une couronne",
+   "x": "**Fuji PLUS** (GC, capsule) avec son Conditioner : couronnes à base métallique, zircone, résine, inlays, onlays et tenons. Pour les couronnes pédiatriques préformées, la notice ne les cite pas : usage cohérent avec la littérature, à valider (voir la fiche Couronne pédiatrique préformée). **Panavia V5** ou **G-CEM LinkForce** pour le collage."
+  },
   {
    "t": "Séance de prophylaxie : vernis fluoré",
    "x": "**Duraphat** pour la **prévention des caries** (sillons, marges, appareils orthodontiques), dose 0,25 mL en denture temporaire, 0,40 mL en mixte, jusqu'à 0,75 mL en définitive ; **Profluorid Varnish** (notice : hypersensibilité). Polissage avant le vernis avec **CleanPolish**. 4 heures sans brosser ni mastiquer après le vernis."
