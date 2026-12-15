@@ -1,4 +1,21 @@
 window.DISCIPLINES = window.DISCIPLINES || [];
+// Choix de la couronne et de la technique.
+var CPP_CHOIX = {
+  titre: "Quelle couronne et quelle technique ?", court: "Choix couronne et technique", icone: "tooth",
+  intro: "Trois façons de poser une couronne pédiatrique préformée (CPP) sur une dent temporaire. **La technique de Hall ne s'applique qu'à la couronne métallique.**",
+  table: {
+    cols: ["", "Métallique : conventionnelle", "Métallique : technique de Hall", "Zircone (céramique)"],
+    rows: [
+      ["**Anesthésie**", "Oui", "**Non**", "Oui"],
+      ["**Carie**", "Retirée (et pulpe traitée si besoin)", "**Laissée en place**, scellée sous la couronne", "Retirée (et pulpe traitée si besoin)"],
+      ["**Préparation de la dent**", "Réduction occlusale d'environ 1,5 mm, proximale minime", "**Aucune** (séparateurs si les contacts sont serrés)", "Plus importante : environ 2 mm en occlusal, 0,5 à 1 mm en vestibulaire"],
+      ["**Adaptation de la couronne**", "Découpe et sertissage possibles", "Choix de la taille, pas de découpe", "**Ni découpe ni sertissage** : choix de la taille seul"],
+      ["**Esthétique**", "Faible", "Faible", "**Très bonne**, stable dans le temps"],
+      ["**Avantages**", "Fiable à long terme, indications larges", "Rapide, sans anesthésie, préféré des enfants et des parents (EAPD)", "Esthétique, très résistante à la fracture"],
+      ["**Limites**", "Anesthésie et préparation, nickel (allergie)", "Pas si pulpite, nécrose ou pathologie péri-apicale ; surocclusion passagère", "Plus chère, préparation, isolation sèche, retouches impossibles"]
+    ]
+  }
+};
 // Choix du matériau de scellement parmi les produits du service.
 var SEAL_CHOIX = {
   titre: "Quel matériau de scellement parmi ceux du service ?", court: "Choix du matériau", icone: "tooth",
@@ -34,7 +51,7 @@ window.DISCIPLINES.push({
   nom: "Odontologie pédiatrique",
   sigle: "PE",
   couleur: "#c2255c",
-  description: "Soins de l'enfant : prévention de la carie (séance de prévention, séance de prophylaxie, HAS 2026), MEOPA, carie profonde des dents temporaires (EAPD), pulpotomie, scellement de sillons.",
+  description: "Soins de l'enfant : prévention de la carie (séance de prévention, séance de prophylaxie, HAS 2026), MEOPA, couronnes pédiatriques préformées (technique conventionnelle et technique de Hall), pulpotomie, scellement de sillons.",
   protocoles: [
     {
       id: "seance-prevention",
@@ -109,7 +126,7 @@ window.DISCIPLINES.push({
           { t: "**Vernis fluoré**", sub: ["Dents temporaires et permanentes", "2 à 4 fois par an, à 3 à 6 mois d'intervalle, en complément du dentifrice", "Produit pour la prévention des caries : Duraphat (voir [la séance de prophylaxie](#/pedodontie/seance-prophylaxie))"] },
           { t: "**Gel fluoré ou bain de bouche**", sub: ["À partir de 6 ans seulement, selon le risque", "Capacité à recracher nécessaire (gel déconseillé avant 6 ans)"] },
           { t: "**Scellement des sillons** (résine) des molaires permanentes", sub: ["Autour de 6 et 12 ans, à l'éruption des molaires ; en priorité si risque élevé", "Peut être associé au vernis fluoré (voir [la fiche Scellement de sillons](#/pedodontie/scellement-sillons))"] },
-          { t: "**Lésions actives difficiles à soigner**", sub: ["Fluorure diamine d'argent, technique de Hall sur molaires temporaires (voir [la fiche Carie profonde](#/pedodontie/carie-profonde-temporaire))", "Informer de la coloration noire due au fluorure diamine d'argent"] }
+          { t: "**Lésions actives difficiles à soigner**", sub: ["Fluorure diamine d'argent, couronne préformée avec la technique de Hall sur molaires temporaires (voir [la fiche Couronne pédiatrique préformée](#/pedodontie/couronne-pediatrique-preformee))", "Informer de la coloration noire due au fluorure diamine d'argent"] }
         ], materiel: ["vernis fluoré Duraphat", "matériel de scellement"] },
         { cas: "Pour terminer (tous les enfants)", titre: "Temps 6 – Conclure et organiser le suivi", details: [
           { t: "**Rappeler les trois messages**", sub: ["Se brosser les dents deux fois par jour, dont le soir", "Utiliser un dentifrice fluoré adapté à l'âge", "Limiter les aliments sucrés et le grignotage"] },
@@ -394,47 +411,138 @@ window.DISCIPLINES.push({
       ]
     },
     {
-      id: "carie-profonde-temporaire",
-      titre: "Carie profonde sur dent temporaire",
-      resume: "Arbre décisionnel EAPD : fluorure diamine d'argent, technique de Hall, curetage sélectif, coiffage indirect, pulpotomie et choix des matériaux de restauration.",
+      id: "couronne-pediatrique-preformee",
+      titre: "Couronne pédiatrique préformée : métallique (conventionnelle et Hall) et zircone",
+      resume: "Couronne préformée sur molaire temporaire très délabrée : couronne métallique posée en technique conventionnelle ou en technique de Hall (sans anesthésie ni préparation), et couronne en zircone esthétique. Indications, choix, étapes, contrôles.",
       duree: "Selon la technique",
       niveau: "Étudiant encadré",
       statut: "brouillon",
-      sourceType: "Guidance EAPD 2022",
-      maj: "2026-11",
-      indications: ["Lésion carieuse profonde sur molaire temporaire, pulpe vitale"],
-      contreIndications: ["Signes d'atteinte pulpaire irréversible ou de nécrose : voir pulpotomie / pulpectomie / avulsion", "Enfant très coopérant requis pour les techniques complexes : adapter selon le comportement"],
+      annexes: [CPP_CHOIX],
+      sourceType: "Guidance EAPD 2022 + revues sur les couronnes pédiatriques préformées (Materials 2022) et sur les couronnes en zircone (IJERPH 2022) + essai de la technique de Hall (BMC Oral Health 2007) + HAS 2026 – à valider par le service",
+      maj: "2026-12",
+      indications: [
+        { t: "**Couronne métallique** (molaire temporaire)", sub: [
+          "Carie atteignant **deux faces ou plus**, impossibilité d'une restauration durable",
+          "**Après un traitement pulpaire** (pulpotomie, pulpectomie)",
+          "Défaut de développement, **fracture**, **bruxisme sévère**",
+          "Enfant à **risque carieux élevé**, ou soigné sous **anesthésie générale**",
+          "**Pilier** d'un mainteneur d'espace"
+        ] },
+        { t: "**Technique de Hall** : lésion dentinaire d'une molaire temporaire, **dent sans signe de pulpite**", sub: [
+          "Carie occlusale ou proximale que l'enfant ne tolère pas de soigner autrement (restauration, curetage partiel, scellement)",
+          "Recommandée par l'EAPD 2022 : moins de douleur et d'échecs que les restaurations conventionnelles, préférée par les enfants et les parents"
+        ] },
+        { t: "**Couronne en zircone**", sub: ["Mêmes indications qu'une couronne métallique", "Quand l'**esthétique** compte (demande des parents) et que l'enfant coopère pour une préparation"] }
+      ],
+      contreIndications: [
+        "**Allergie ou sensibilité au nickel** (couronne métallique)",
+        "**Dent proche de l'exfoliation** ou **résorption radiculaire de plus de la moitié de la racine** à la radiographie",
+        "**Enfant non coopérant** pour la technique conventionnelle ou la zircone",
+        "**Dent partiellement sortie**",
+        { t: "**Technique de Hall** : pas dans ces cas", sub: ["Pulpite irréversible, exposition pulpaire, infection de la pulpe", "Pas de bande de dentine visible au-dessus de la pulpe à la radiographie", "Pathologie péri-radiculaire (abcès, fistule, lésion de la furcation)", "Couronne dentaire extrêmement détruite"] }
+      ],
       materiel: [
-        "**Fluorure diamine d'argent (SDF) 38 %** : 1 à 2 applications par an",
-        "**Couronnes préformées métalliques** (technique de Hall)",
-        "Ciments verre ionomère, verre ionomère à haute viscosité, verre ionomère modifié par résine",
-        "Compomères, composites hybrides ou bulk-fill",
-        "Lampe à photopolymériser calibrée"
+        "**Assortiment de couronnes métalliques** pour molaires temporaires (acier inoxydable) : marque du service [[à préciser]]",
+        "**Assortiment de couronnes en zircone** (par exemple NuSmile ZR, EZ-Pedo, Kinder Krowns) : marque du service [[à préciser]]",
+        "**Ciment verre ionomère** de scellement (métallique) ; ciment verre ionomère modifié par résine ou à l'aluminate de calcium (zircone, selon le fabricant) : produits du service [[à préciser]]",
+        "Conventionnelle et zircone : **anesthésie locale**, digue ou isolation, fraises diamantées de réduction, sonde ; ciseaux à couronnes, pince à sertir, pierre blanche et polissage (métallique)",
+        "Technique de Hall : **séparateurs orthodontiques** ou fil dentaire, compas d'épaisseur",
+        "Papier d'occlusion, radiographies rétro-alvéolaires"
       ],
       alertes: [
-        "**Utiliser la technique la moins invasive** permettant un résultat prévisible.",
-        "Un **bon scellement coronaire** est essentiel pour préserver une pulpe vitale.",
-        "Ne plus utiliser l'amalgame sur dent temporaire (convention de Minamata) ; ne pas utiliser le formocrésol en pulpotomie.",
-        "L'ART (restauration atraumatique) n'est pas recommandé pour les caries multi-faces."
+        "**Choisir la technique** selon la dent, la pulpe et la coopération (voir [l'annexe](#annexe-0)).",
+        "**Hall : toujours une dent sans signe de pulpite**, vérifiée à la radiographie : bande de dentine visible, pas de pathologie péri-apicale.",
+        "**Hall : la couronne est choisie, jamais retouchée ni préparée** ; elle doit **recouvrir toutes les cuspides** et donner une sensation de rebond jusqu'aux points de contact, **sans les dépasser**.",
+        "**Surocclusion transitoire après Hall** : normale, elle disparaît en quelques jours sous la mastication ; prévenir l'enfant et les parents.",
+        "**Conventionnelle : la couronne ne doit pas descendre à plus de 1 mm sous la gencive** ; au-delà, l'adapter (ciseaux, sertissage), sinon gingivite et marge débordante.",
+        "**Zircone : aucune retouche possible** (pas de découpe ni de sertissage) ; la préparation doit donc être suffisante et l'isolation sèche pour le scellement.",
+        "**Couronne et gencive** : enseigner l'hygiène aux parents ; une marge mal ajustée favorise la gingivite.",
+        "**Consentement des représentants légaux**, avec l'aspect de la couronne métallique."
       ],
       etapes: [
-        { titre: "Évaluer", details: ["Risque carieux, comportement de l'enfant", "Radiographie : profondeur de la lésion, état de la furcation et du périapex", "Symptômes pulpaires (douleur spontanée, fistule, mobilité)"] },
-        { titre: "Mesures non invasives", details: [{ t: "**SDF 38 %**", sub: ["Une à deux fois par an, avantage pour l'arrêt de la carie, meilleurs résultats avec deux applications annuelles", "Intéressant chez l'enfant à haut risque carieux ou très jeune pour retarder un traitement invasif"] }] },
-        { titre: "Technique de Hall", details: [{ t: "Couronne préformée métallique posée **sans anesthésie ni élimination de la carie**", sub: ["Réduit le risque de douleur et d'échec de la restauration", "Mieux acceptée par enfants et parents"] }, "Les couronnes préformées sont aussi recommandées sur les molaires temporaires traitées endodontiquement"] },
-        { titre: "Élimination sélective du tissu carié", details: ["**Curetage sélectif (en une étape) ou en deux temps** : à envisager pour les lésions atteignant le tiers ou le quart interne de la dentine, en l'absence de signes de pulpite irréversible, afin d'éviter l'exposition pulpaire", "Coiffage indirect : taux de succès élevé ; **Biodentine** très utilisée au service"] },
-        { titre: "Pulpotomie (si exposition ou pulpite réversible)", details: ["Recommandée : taux de succès élevés", "Au service : **Biodentine** (très utilisée)",
-          "Recommandations : **MTA** ou **sulfate ferrique** équivalents",
-          "Formocrésol à abandonner",
-          "**Hydroxyde de calcium : le moins performant, déconseillé**", "Coiffage direct : usage limité (dents asymptomatiques, conditions non infectieuses)", "Pulpectomie : pas en 1re intention sur molaire temporaire vitale ; envisageable plutôt que l'avulsion si perte d'espace ou absence de successeur"] },
-        { titre: "Restauration", details: [
-          "**Classe I** : verre ionomère (GIC, HVGIC, RMGIC), compomère ou composite hybride / bulk-fill",
-          { t: "**Classe II**", sub: ["Compomère, composite hybride ou bulk-fill", "HVGIC/RMGIC avec prudence", "**Verre ionomère renforcé de métal et glass carbomer non recommandés**"] },
-          "Multi-faces : privilégier la couronne préformée"
-        ], astuce: "Lampe calibrée et polymérisation suffisante (en tenant compte de la couche inhibée par l'oxygène)." },
-        { titre: "Suivi", details: ["Le critère de succès principal est **clinique** ; ne pas réintervenir sur un seul échec radiographique"] }
+        { cas: "Pour toutes les couronnes", titre: "Temps 1 – Évaluation, indication et choix", details: [
+          { t: "**Examen**", sub: ["Dent, douleur, comportement de l'enfant", "Radiographie rétro-alvéolaire : atteinte de la pulpe, bande de dentine, furcation, résorption de la racine"] },
+          { t: "**Choisir** la couronne et la technique (voir [l'annexe](#annexe-0))", sub: ["Pulpe saine ou réversible, dent restaurable : Hall, conventionnelle ou zircone", "Pulpite irréversible : traitement pulpaire d'abord, puis couronne conventionnelle"] },
+          { t: "**Mesurer** la taille de la couronne", sub: ["Largeur mésio-distale entre les points de contact, au compas", "Couronne la plus petite qui convient"] },
+          "**Informer** et recueillir le **consentement** des parents"
+        ], materiel: ["radiographies", "compas d'épaisseur"], validation: "l'indication et la technique" },
+        { cas: "Couronne métallique : technique conventionnelle", titre: "Temps 2 – Anesthésie, isolation et préparation", details: [
+          { t: "**Anesthésie locale** et **isolation**", sub: ["Digue ou autre isolation efficace"] },
+          { t: "**Traiter la dent** si besoin", sub: ["Retirer la carie, traitement pulpaire éventuel", "Restaurer la cavité au verre ionomère ou au compomère"] },
+          { t: "**Préparer la dent**", sub: ["Réduction occlusale d'environ **1,5 mm**", "Réduction proximale juste suffisante pour passer la sonde, au plus 1 mm", "Pas de réduction vestibulaire ni linguale, ou minime"] }
+        ], materiel: ["anesthésie locale", "fraises diamantées", "digue"], validation: "la préparation" },
+        { cas: "Couronne métallique : technique conventionnelle", titre: "Temps 3 – Essai, adaptation et scellement", details: [
+          { t: "**Essayer la couronne**", sub: ["Elle ne descend pas à plus de **1 mm** sous la gencive", "Sinon : ajuster la hauteur aux ciseaux ou à la meule"] },
+          { t: "**Adapter**", sub: ["Sertir la couronne à la pince pour fermer les marges", "Amincir les bords à la pierre blanche et polir"] },
+          { t: "**Sceller**", sub: ["Ciment verre ionomère de scellement", "Poser d'abord côté lingual, puis rouler vers le vestibulaire"] },
+          { t: "**Terminer**", sub: ["Retirer tous les excès de ciment, passer le fil dans les contacts", "Contrôler l'occlusion au papier"] }
+        ], materiel: ["couronne métallique", "ciseaux et pince à sertir", "ciment verre ionomère", "papier d'occlusion"], validation: "l'adaptation avant le scellement" },
+        { cas: "Couronne métallique : technique de Hall", titre: "Temps 2 – Préparation sans anesthésie ni fraise", details: [
+          { t: "**Pas d'anesthésie, pas de curetage, pas de préparation**", sub: ["La carie est **scellée** sous la couronne et isolée de la bouche"] },
+          { t: "**Séparer les dents si les contacts sont serrés**", sub: ["Séparateur orthodontique ou fil dentaire, laissé environ **5 jours**", "Poser la couronne à un autre rendez-vous"] },
+          { t: "**Choisir la couronne**", sub: ["Elle recouvre **toutes les cuspides**", "Sensation de **rebond** jusqu'aux contacts, sans les dépasser"] }
+        ], materiel: ["couronnes métalliques", "séparateurs orthodontiques", "compas"], validation: "la taille de la couronne" },
+        { cas: "Couronne métallique : technique de Hall", titre: "Temps 3 – Scellement par pression", details: [
+          { t: "**Remplir** la couronne de ciment verre ionomère", sub: ["Si la cavité est large, un peu de ciment au fond de la cavité"] },
+          { t: "**Placer** la couronne régulièrement sur la dent", sub: ["Faire **mordre fermement** l'enfant pour l'enfoncer", "Sinon, **pression du doigt**"] },
+          { t: "**Retirer** le ciment qui déborde", sub: ["L'enfant continue de mordre jusqu'à la prise du ciment"] },
+          { t: "**Terminer**", sub: ["Retirer les excès de ciment, passer le fil dans les contacts", "Donner les consignes après la pose"] }
+        ], materiel: ["couronne métallique", "ciment verre ionomère", "fil dentaire"], validation: "le scellement" },
+        { cas: "Couronne en zircone", titre: "Temps 2 – Anesthésie, isolation et préparation", details: [
+          { t: "**Anesthésie locale** et **isolation sèche** (digue)", sub: ["Un champ sec est nécessaire au scellement"] },
+          { t: "**Traiter la dent** si besoin", sub: ["Retirer la carie, traitement pulpaire éventuel, restauration de la cavité"] },
+          { t: "**Préparer la dent** (sans couronne qui se retouche)", sub: ["Réduction occlusale d'environ **2 mm**", "Vestibulaire d'environ 0,5 à 1 mm, linguale d'environ 0,75 à 1,25 mm", "Limite gingivale en lame de couteau, 1 à 2 mm sous la gencive", "Vérifier l'espace avec la dent antagoniste"] }
+        ], materiel: ["anesthésie locale", "digue", "fraises diamantées"], validation: "la préparation" },
+        { cas: "Couronne en zircone", titre: "Temps 3 – Essai et scellement", details: [
+          { t: "**Choisir et essayer** la couronne", sub: ["Taille adaptée à la dent, aucune retouche possible", "Suivre les valeurs de préparation du fabricant"] },
+          { t: "**Sceller**", sub: ["Ciment verre ionomère modifié par résine ou à l'aluminate de calcium (selon le fabricant)", "Retirer **tous les excès** de ciment"] },
+          { t: "**Contrôler**", sub: ["Occlusion, contacts, marges gingivales"] }
+        ], materiel: ["couronne en zircone", "ciment (selon le fabricant)"], validation: "le scellement" },
+        { cas: "Pour toutes les couronnes", titre: "Temps 4 – Contrôle et consignes", details: [
+          { t: "**Contrôler** à la fin de la séance", sub: ["Occlusion et contacts", "Marges de la couronne : pas de débord, pas de ciment résiduel"] },
+          { t: "**Consignes** aux parents et à l'enfant", sub: ["Gêne et sensibilité possibles quelques jours ; après Hall, la dent paraît haute puis s'ajuste", "Brossage soigneux de la gencive autour de la couronne"] },
+          { t: "**Planifier le suivi**", sub: ["Contrôle clinique à chaque visite, radiographie selon le risque"] }
+        ], materiel: ["radiographies"] }
+      ],
+      suivi: [
+        "**Contrôle clinique à chaque visite** : couronne en place, gencive saine, pas de douleur, pas de fistule",
+        "**Radiographie** selon le risque (carie scellée sous Hall, dent traitée) ; **contrôles annuels** dans l'étude de la technique de Hall",
+        "**Hall** : si douleur, fistule ou abcès : pulpectomie ou avulsion selon le cas ; surocclusion qui ne disparaît pas : revoir l'enfant",
+        "**Zircone et métallique** : vérifier le scellement, la gencive et l'usure de la dent opposée",
+        "Se fier à la **clinique** plutôt qu'à un seul aspect radiographique (EAPD 2022)"
+      ],
+      consignes: [
+        "**Gêne ou douleur légère** possible quelques jours : paracétamol seulement si besoin.",
+        "**Après la technique de Hall**, la dent peut paraître plus haute : la gêne disparaît en un ou deux jours.",
+        "**Gencive** un peu rouge ou qui saigne les premiers jours : brosser doucement autour de la couronne.",
+        "**Brossage** matin et soir avec un dentifrice fluoré ; limiter les sucres.",
+        "**Revenir** au contrôle et consulter en cas de douleur, de gonflement ou de couronne qui se décolle."
+      ],
+      complications: [
+        "**Surocclusion** transitoire (Hall)",
+        "**Gingivite** autour d'une couronne mal ajustée ou d'un débord",
+        "**Marge ou contour inadapté** : couronne mal ajustée, marche proximale",
+        "**Décollement** de la couronne",
+        "**Pulpite ou abcès** sous une couronne posée sur une dent atteinte (indication mal posée)",
+        "**Allergie au nickel** (couronne métallique)",
+        "**Fracture** ou usure de la dent opposée (zircone)"
+      ],
+      erreurs: [
+        "Poser une **couronne de Hall sur une dent avec pulpite**, abcès ou fistule",
+        "**Retoucher ou préparer** une couronne en technique de Hall",
+        "Choisir une couronne **trop grande**, qui descend trop sous la gencive",
+        "**Oublier de retirer** le ciment qui déborde",
+        "**Couper ou sertir** une couronne en zircone",
+        "Poser le ciment de la zircone **sans champ sec**",
+        "Ne pas enseigner l'**hygiène** autour de la couronne"
       ],
       references: [
-        "[Duggal M. et al. Best clinical practice guidance for treating deep carious lesions in primary teeth: an EAPD policy document. Eur Arch Paediatr Dent 2022;23:659-666](https://pmc.ncbi.nlm.nih.gov/articles/PMC9637614/)"
+        "[EAPD – Best clinical practice guidance for treating deep carious lesions in primary teeth (2022)](https://pmc.ncbi.nlm.nih.gov/articles/PMC9637614/) : couronnes préformées avec la technique de Hall",
+        "[Review on Preformed Crowns in Pediatric Dentistry – The Composition and Application. Materials 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8950869/) : indications, contre-indications, étapes, zircone",
+        "[Zirconia Crowns for Primary Teeth: A Systematic Review and Meta-Analyses. IJERPH 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8910015/)",
+        "[Innes NP et al. The Hall Technique, a randomized controlled clinical trial. BMC Oral Health 2007](https://pmc.ncbi.nlm.nih.gov/articles/PMC2265270/) : protocole de pose",
+        "[HAS – Évaluation des stratégies de prévention de la carie dentaire (2026)](https://www.has-sante.fr/jcms/p_4607035/fr/evaluation-des-strategies-de-prevention-de-la-carie-dentaire-recommandation-sante-publique) : technique de Hall sur les molaires temporaires",
+        "Les couronnes, ciments, valeurs de préparation de la zircone et rythme de suivi du service restent à confirmer avec l'encadrant."
       ]
     },
     {
@@ -511,7 +619,7 @@ window.DISCIPLINES.push({
           { t: "**Respecter la prise**", sub: ["Éviter l'eau et les fluides pendant 12 minutes"] }
         ], materiel: ["Biodentine (capsule et vibreur)"], validation: "le médicament en place" },
         { titre: "Temps 5 – Restauration étanche immédiate", details: [
-          { t: "**Étanchéité coronaire dans la même séance**", sub: ["**Couronne préformée métallique** (recommandée sur les molaires temporaires traitées)", "Ou restauration adhésive étanche : composite, compomère, verre ionomère"] },
+          { t: "**Étanchéité coronaire dans la même séance**", sub: ["**Couronne préformée métallique** (recommandée sur les molaires temporaires traitées ; voir [la fiche Couronne pédiatrique préformée](#/pedodontie/couronne-pediatrique-preformee))", "Ou restauration adhésive étanche : composite, compomère, verre ionomère"] },
           { t: "**Contrôler**", sub: ["Occlusion", "**Radiographie post-opératoire**"] }
         ], materiel: ["couronne préformée", "ciment ou composite"] }
       ],
