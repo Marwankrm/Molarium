@@ -445,9 +445,7 @@ window.DISCIPLINES.push({
         "**Assortiment de couronnes métalliques** pour molaires temporaires (acier inoxydable) : marque du service [[à préciser]]",
         "**Assortiment de couronnes en zircone** (par exemple NuSmile ZR, EZ-Pedo, Kinder Krowns) : marque du service [[à préciser]]",
         "**Restauration de la cavité sous la couronne** : verre ionomère **Fuji II LC** (GC) ou **Ionofil Molar AC** (VOCO), composite fluide **Tetric EvoFlow** (Ivoclar)",
-        "**Scellement de la couronne métallique en technique conventionnelle** : **Fuji PLUS** (GC, capsule), ciment verre ionomère modifié par résine du service, indiqué pour les couronnes à base métallique avec son **Conditioner** ; sa notice ne cite pas les couronnes pédiatriques préformées, mais la revue citée admet ce type de ciment [[à valider avec l'encadrant]] ; **Durelon** (polycarboxylate) en alternative",
-        "**Technique de Hall** : **Fuji PLUS** possible ; l'essai de la technique décrit un verre ionomère de scellement classique : à valider avec l'encadrant",
-        "**Scellement de la zircone** : **Fuji PLUS** (la notice indique les couronnes à base de zircone) ou ciments résine du service **Panavia V5** / **G-CEM LinkForce**, selon le fabricant de la couronne [[à confirmer]]",
+        "**Scellement de toutes les couronnes** (métallique conventionnelle, technique de Hall, zircone) : **Fuji PLUS** (GC), ciment verre ionomère modifié par résine en capsule, avec son **Conditioner**",
         "Conventionnelle et zircone : **anesthésie locale**, digue ou isolation, fraises diamantées de réduction, sonde ; ciseaux à couronnes, pince à sertir, pierre blanche et polissage (métallique)",
         "Technique de Hall : **séparateurs orthodontiques** ou fil dentaire, compas d'épaisseur",
         "Papier d'occlusion, radiographies rétro-alvéolaires"
@@ -486,11 +484,11 @@ window.DISCIPLINES.push({
           { t: "**Choisir la couronne**", sub: ["Elle recouvre **toutes les cuspides**", "Sensation de **rebond** jusqu'aux contacts, sans les dépasser"] }
         ], materiel: ["couronnes métalliques", "séparateurs orthodontiques", "compas"], validation: "la taille de la couronne" },
         { cas: "Couronne métallique : technique de Hall", titre: "Temps 3 – Scellement par pression", details: [
-          { t: "**Remplir** la couronne de ciment (Fuji PLUS, à valider)", sub: ["Si la cavité est large, un peu de ciment au fond de la cavité"] },
+          { t: "**Remplir** la couronne de Fuji PLUS", sub: ["Capsule activée 2 s et mélangée 10 s, extrudée dans la couronne", "Si la cavité est large, un peu de ciment au fond de la cavité"] },
           { t: "**Placer** la couronne régulièrement sur la dent", sub: ["Faire **mordre fermement** l'enfant pour l'enfoncer", "Sinon, **pression du doigt**"] },
           { t: "**Retirer** le ciment qui déborde", sub: ["L'enfant continue de mordre jusqu'à la prise du ciment"] },
           { t: "**Terminer**", sub: ["Retirer les excès de ciment, passer le fil dans les contacts", "Donner les consignes après la pose"] }
-        ], materiel: ["couronne métallique", "Fuji PLUS (à valider)", "fil dentaire"], validation: "le scellement" },
+        ], materiel: ["couronne métallique", "Fuji PLUS (capsule)", "fil dentaire"], validation: "le scellement" },
         { cas: "Couronne en zircone", titre: "Temps 2 – Anesthésie, isolation et préparation", details: [
           { t: "**Anesthésie locale** et **isolation sèche** (digue)", sub: ["Un champ sec est nécessaire au scellement"] },
           { t: "**Traiter la dent** si besoin", sub: ["Retirer la carie, traitement pulpaire éventuel", "Restaurer la cavité : Fuji II LC, Ionofil Molar AC ou Tetric EvoFlow"] },
@@ -498,9 +496,9 @@ window.DISCIPLINES.push({
         ], materiel: ["anesthésie locale", "digue", "fraises diamantées"], validation: "la préparation" },
         { cas: "Couronne en zircone", titre: "Temps 3 – Essai et scellement", details: [
           { t: "**Choisir et essayer** la couronne", sub: ["Taille adaptée à la dent, aucune retouche possible", "Suivre les valeurs de préparation du fabricant"] },
-          { t: "**Sceller**", sub: ["Fuji PLUS (notice : couronnes à base de zircone) ou Panavia V5 / G-CEM LinkForce, selon le fabricant de la couronne", "Retirer **tous les excès** de ciment"] },
+          { t: "**Sceller** avec le Fuji PLUS (capsule)", sub: ["Conditioner 20 s, rinçage abondant, sécher sans dessécher", "Activer la capsule 2 s, mélanger 10 s, garnir la couronne et la poser aussitôt (2 min de travail), pression modérée", "Retirer **tous les excès** de ciment quand il devient caoutchouteux"] },
           { t: "**Contrôler**", sub: ["Occlusion, contacts, marges gingivales"] }
-        ], materiel: ["couronne en zircone", "Fuji PLUS ou Panavia V5 / G-CEM LinkForce (selon le fabricant)"], validation: "le scellement" },
+        ], materiel: ["couronne en zircone", "Fuji PLUS (capsule)", "GC Fuji PLUS Conditioner"], validation: "le scellement" },
         { cas: "Pour toutes les couronnes", titre: "Temps 4 – Contrôle et consignes", details: [
           { t: "**Contrôler** à la fin de la séance", sub: ["Occlusion et contacts", "Marges de la couronne : pas de débord, pas de ciment résiduel"] },
           { t: "**Consignes** aux parents et à l'enfant", sub: ["Gêne et sensibilité possibles quelques jours ; après Hall, la dent paraît haute puis s'ajuste", "Brossage soigneux de la gencive autour de la couronne"] },
@@ -545,7 +543,7 @@ window.DISCIPLINES.push({
         "[Zirconia Crowns for Primary Teeth: A Systematic Review and Meta-Analyses. IJERPH 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8910015/)",
         "[Innes NP et al. The Hall Technique, a randomized controlled clinical trial. BMC Oral Health 2007](https://pmc.ncbi.nlm.nih.gov/articles/PMC2265270/) : protocole de pose",
         "[HAS – Évaluation des stratégies de prévention de la carie dentaire (2026)](https://www.has-sante.fr/jcms/p_4607035/fr/evaluation-des-strategies-de-prevention-de-la-carie-dentaire-recommandation-sante-publique) : technique de Hall sur les molaires temporaires",
-        "Les couronnes, ciments, valeurs de préparation de la zircone et rythme de suivi du service restent à confirmer avec l'encadrant."
+        "Scellement : **Fuji PLUS** pour tous les types de couronne. Sa notice indique les couronnes à base métallique et de zircone sans citer les couronnes pédiatriques préformées ; la revue citée admet ce type de ciment. Les marques de couronnes, les valeurs de préparation de la zircone et le rythme de suivi restent à confirmer avec l'encadrant."
       ]
     },
     {
