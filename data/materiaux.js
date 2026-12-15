@@ -1357,40 +1357,6 @@ window.MATERIAUX = {
      ]
     },
     {
-     "id": "impregum-penta-super-quick-3m-adh-sif-po",
-     "nom": "Impregum Penta Super Quick (3M) ; adhésif polyéther 3M",
-     "type": "Polyéther (Pentamix) ; adhésif de porte-empreinte",
-     "statut": "lue",
-     "ind": [
-      "Empreintes d'inlay, onlay, facette, couronne et bridge ; empreintes de fixation et d'implants ; surtout **préparations unitaires ou de deux éléments**"
-     ],
-     "ci": [
-      "Allergie au polyéther ou à ses allergènes"
-     ],
-     "met": [
-      "Dosage et mélange au **Pentamix 2 ou plus récent** (ou Garant Dispenser)",
-      "**Temps de travail 0:45, prise en bouche 2:00**",
-      "Adhésif : **couche mince**, séchage d'**au moins 1 min** avant de remplir le porte-empreinte"
-     ],
-     "ret": [
-      "Stockage 18-25 °C, jamais au réfrigérateur ; embouts **Penta rouges** d'origine (étiquette de la boîte)"
-     ],
-     "src": [
-      {
-       "t": "Notice 3M Impregum Penta Super Quick",
-       "u": "https://www.adamdental.com.au/Documents/3M%20IFU/Impregum%20Penta%20Soft%20Quick%20IFU.pdf"
-      },
-      {
-       "t": "FAQ 3M adhésif polyéther",
-       "u": "https://www.adamdental.com.au/Documents/3M%20IFU/Polyether%20Adhesive%20FAQs.pdf"
-      }
-     ],
-     "alias": [
-      "Impregum Penta Super Quick",
-      "Impregum Penta"
-     ]
-    },
-    {
      "id": "impregum-f-3m",
      "nom": "Impregum F (3M)",
      "type": "Polyéther de consistance moyenne, hydrophile",
@@ -1440,7 +1406,7 @@ window.MATERIAUX = {
       "**Stockage 18-25 °C, jamais au réfrigérateur** ; en dessous de 18 °C la viscosité gêne le mélange : placer les pâtes 24 h à 18 °C minimum avant usage",
       "**Empreintes** conservées au sec, à l'abri de la lumière, sous 30 °C",
       "**Les polyéthers 3M ne se combinent qu'entre eux**, en respectant les temps de chacun",
-      "**Penta Soft** (prise normale) : travail au plus 1:45, prise 4:15 d'après la brochure 3M ; **Super Quick** : 0:45 et 2:00",
+      "**Penta Soft** (prise normale) : travail au plus 1:45, prise 4:15 d'après la brochure 3M",
       "**Notice de l'Impregum Penta Soft Quick** (information de février 2012) : version Soft Quick, à rapprocher du produit de la boîte du service"
      ],
      "src": [

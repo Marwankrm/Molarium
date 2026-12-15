@@ -124,12 +124,6 @@ window.MATERIAUX_IMG = {
   "f": "img/materiaux/durelon-3m.jpg",
   "credit": ""
  },
- "impregum-penta-super-quick-3m-adh-sif-po": {
-  "f": "img/materiaux/impregum-penta-super-quick-3m-adh-sif-po.jpg",
-  "credit": "DD Group (revendeur)",
-  "page": "https://www.ddgroup.com/impression-materials/polyether/ide006--impregum-super-quick-light-body-refill-pack/",
-  "note": "Photo du coffret Impregum Super Quick (3M)."
- },
  "sof-lex-3m-strips-et-disques-stripmat-po": {
   "f": "img/materiaux/sof-lex-3m-strips-et-disques-stripmat-po.jpg",
   "credit": "DD Group (revendeur)",
