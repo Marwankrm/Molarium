@@ -470,7 +470,7 @@ window.DISCIPLINES.push({
         { cas: "Couronne métallique : technique conventionnelle", titre: "Temps 2 – Anesthésie, isolation et préparation", details: [
           { t: "**Anesthésie locale** et **isolation**", sub: ["Digue ou autre isolation efficace"] },
           { t: "**Traiter la dent** si besoin", sub: ["Retirer la carie, traitement pulpaire éventuel", "Restaurer la cavité avec les matériaux du service : verre ionomère (Fuji II LC, Ionofil Molar AC) ou composite fluide (Tetric EvoFlow)"] },
-          { t: "**Préparer la dent**", sub: ["Réduction occlusale d'environ **1,5 mm**", { t: "Réduction proximale : rompre le point de contact avec une **fraise fine** (fissure fine ou diamantée conique fine)", sub: ["Faire une tranche sous le point de contact, jusqu'à pouvoir passer la sonde entre les dents, au plus 1 mm", "Parois proximales quasi verticales, légèrement convergentes vers l'occlusal, limite en biseau fin", "Ne laisser aucune marche, ne pas abîmer la dent voisine"] }, "Pas de réduction vestibulaire ni linguale, ou minime"] }
+          { t: "**Préparer la dent**", sub: ["Réduction occlusale d'environ **1,5 mm**", { t: "Réduction proximale : créer un **slice** avec une **fraise fine** (fissure fine ou diamantée conique fine) pour rompre le point de contact", sub: ["Faire le slice sous le point de contact, jusqu'à pouvoir passer la sonde entre les dents, au plus 1 mm", "Parois proximales quasi verticales, légèrement convergentes vers l'occlusal, limite en biseau fin", "Ne laisser aucune marche, ne pas abîmer la dent voisine"] }, "Pas de réduction vestibulaire ni linguale, ou minime"] }
         ], materiel: ["anesthésie locale", "fraises diamantées", "digue"], validation: "la préparation" },
         { cas: "Couronne métallique : technique conventionnelle", titre: "Temps 3 – Essai, adaptation et scellement", details: [
           { t: "**Essayer la couronne**", sub: ["Elle ne descend pas à plus de **1 mm** sous la gencive", "Sinon : ajuster la hauteur aux ciseaux ou à la meule"] },
@@ -539,8 +539,8 @@ window.DISCIPLINES.push({
       ],
       references: [
         "[EAPD – Best clinical practice guidance for treating deep carious lesions in primary teeth (2022)](https://pmc.ncbi.nlm.nih.gov/articles/PMC9637614/) : couronnes préformées avec la technique de Hall",
-        "[Randall RC. Preformed metal crowns for primary and permanent molar teeth: review of the literature. Pediatr Dent 2002](https://pubmed.ncbi.nlm.nih.gov/12412964/) : tranches mésiale et distale, absence de marche, limite en biseau fin",
-        "[Université Columbia, cours sur les couronnes en acier inoxydable](https://columbia.edu/itc/hs/dental/d7710/client_edit/stainless-steel-crowns_files/v3_outline_expanded.htm) : tranche proximale à la fraise diamantée conique fine jusqu'à rupture complète du contact, sans marche",
+        "[Randall RC. Preformed metal crowns for primary and permanent molar teeth: review of the literature. Pediatr Dent 2002](https://pubmed.ncbi.nlm.nih.gov/12412964/) : slices mésial et distal, absence de marche, limite en biseau fin",
+        "[Université Columbia, cours sur les couronnes en acier inoxydable](https://columbia.edu/itc/hs/dental/d7710/client_edit/stainless-steel-crowns_files/v3_outline_expanded.htm) : slice proximal à la fraise diamantée conique fine jusqu'à rupture complète du contact, sans marche",
         "[Review on Preformed Crowns in Pediatric Dentistry – The Composition and Application. Materials 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8950869/) : indications, contre-indications, étapes, zircone",
         "[Zirconia Crowns for Primary Teeth: A Systematic Review and Meta-Analyses. IJERPH 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8910015/)",
         "[Innes NP et al. The Hall Technique, a randomized controlled clinical trial. BMC Oral Health 2007](https://pmc.ncbi.nlm.nih.gov/articles/PMC2265270/) : protocole de pose",
