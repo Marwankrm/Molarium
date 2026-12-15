@@ -444,7 +444,10 @@ window.DISCIPLINES.push({
       materiel: [
         "**Assortiment de couronnes métalliques** pour molaires temporaires (acier inoxydable) : marque du service [[à préciser]]",
         "**Assortiment de couronnes en zircone** (par exemple NuSmile ZR, EZ-Pedo, Kinder Krowns) : marque du service [[à préciser]]",
-        "**Ciment verre ionomère** de scellement (métallique) ; ciment verre ionomère modifié par résine ou à l'aluminate de calcium (zircone, selon le fabricant) : produits du service [[à préciser]]",
+        "**Restauration de la cavité sous la couronne** : verre ionomère **Fuji II LC** (GC) ou **Ionofil Molar AC** (VOCO), composite fluide **Tetric EvoFlow** (Ivoclar)",
+        "**Scellement de la couronne métallique en technique conventionnelle** : **Durelon** (3M), ciment polycarboxylate de zinc du service, dont la notice complète n'a pas été obtenue ; la revue citée admet aussi le verre ionomère modifié par résine",
+        "**Technique de Hall** : ciment verre ionomère de scellement, comme dans l'essai de la technique : produit du service [[à préciser]]",
+        "**Scellement de la zircone** : ciments résine du service **Panavia V5** (Kuraray) ou **G-CEM LinkForce** (GC) ; ciment verre ionomère modifié par résine ou à l'aluminate de calcium selon le fabricant de la couronne [[à confirmer]]",
         "Conventionnelle et zircone : **anesthésie locale**, digue ou isolation, fraises diamantées de réduction, sonde ; ciseaux à couronnes, pince à sertir, pierre blanche et polissage (métallique)",
         "Technique de Hall : **séparateurs orthodontiques** ou fil dentaire, compas d'épaisseur",
         "Papier d'occlusion, radiographies rétro-alvéolaires"
@@ -468,15 +471,15 @@ window.DISCIPLINES.push({
         ], materiel: ["radiographies", "compas d'épaisseur"], validation: "l'indication et la technique" },
         { cas: "Couronne métallique : technique conventionnelle", titre: "Temps 2 – Anesthésie, isolation et préparation", details: [
           { t: "**Anesthésie locale** et **isolation**", sub: ["Digue ou autre isolation efficace"] },
-          { t: "**Traiter la dent** si besoin", sub: ["Retirer la carie, traitement pulpaire éventuel", "Restaurer la cavité au verre ionomère ou au compomère"] },
+          { t: "**Traiter la dent** si besoin", sub: ["Retirer la carie, traitement pulpaire éventuel", "Restaurer la cavité avec les matériaux du service : verre ionomère (Fuji II LC, Ionofil Molar AC) ou composite fluide (Tetric EvoFlow)"] },
           { t: "**Préparer la dent**", sub: ["Réduction occlusale d'environ **1,5 mm**", "Réduction proximale juste suffisante pour passer la sonde, au plus 1 mm", "Pas de réduction vestibulaire ni linguale, ou minime"] }
         ], materiel: ["anesthésie locale", "fraises diamantées", "digue"], validation: "la préparation" },
         { cas: "Couronne métallique : technique conventionnelle", titre: "Temps 3 – Essai, adaptation et scellement", details: [
           { t: "**Essayer la couronne**", sub: ["Elle ne descend pas à plus de **1 mm** sous la gencive", "Sinon : ajuster la hauteur aux ciseaux ou à la meule"] },
           { t: "**Adapter**", sub: ["Sertir la couronne à la pince pour fermer les marges", "Amincir les bords à la pierre blanche et polir"] },
-          { t: "**Sceller**", sub: ["Ciment verre ionomère de scellement", "Poser d'abord côté lingual, puis rouler vers le vestibulaire"] },
+          { t: "**Sceller**", sub: ["Durelon (polycarboxylate), ciment de scellement du service", "Poser d'abord côté lingual, puis rouler vers le vestibulaire"] },
           { t: "**Terminer**", sub: ["Retirer tous les excès de ciment, passer le fil dans les contacts", "Contrôler l'occlusion au papier"] }
-        ], materiel: ["couronne métallique", "ciseaux et pince à sertir", "ciment verre ionomère", "papier d'occlusion"], validation: "l'adaptation avant le scellement" },
+        ], materiel: ["couronne métallique", "ciseaux et pince à sertir", "Durelon", "papier d'occlusion"], validation: "l'adaptation avant le scellement" },
         { cas: "Couronne métallique : technique de Hall", titre: "Temps 2 – Préparation sans anesthésie ni fraise", details: [
           { t: "**Pas d'anesthésie, pas de curetage, pas de préparation**", sub: ["La carie est **scellée** sous la couronne et isolée de la bouche"] },
           { t: "**Séparer les dents si les contacts sont serrés**", sub: ["Séparateur orthodontique ou fil dentaire, laissé environ **5 jours**", "Poser la couronne à un autre rendez-vous"] },
@@ -490,14 +493,14 @@ window.DISCIPLINES.push({
         ], materiel: ["couronne métallique", "ciment verre ionomère", "fil dentaire"], validation: "le scellement" },
         { cas: "Couronne en zircone", titre: "Temps 2 – Anesthésie, isolation et préparation", details: [
           { t: "**Anesthésie locale** et **isolation sèche** (digue)", sub: ["Un champ sec est nécessaire au scellement"] },
-          { t: "**Traiter la dent** si besoin", sub: ["Retirer la carie, traitement pulpaire éventuel, restauration de la cavité"] },
+          { t: "**Traiter la dent** si besoin", sub: ["Retirer la carie, traitement pulpaire éventuel", "Restaurer la cavité : Fuji II LC, Ionofil Molar AC ou Tetric EvoFlow"] },
           { t: "**Préparer la dent** (sans couronne qui se retouche)", sub: ["Réduction occlusale d'environ **2 mm**", "Vestibulaire d'environ 0,5 à 1 mm, linguale d'environ 0,75 à 1,25 mm", "Limite gingivale en lame de couteau, 1 à 2 mm sous la gencive", "Vérifier l'espace avec la dent antagoniste"] }
         ], materiel: ["anesthésie locale", "digue", "fraises diamantées"], validation: "la préparation" },
         { cas: "Couronne en zircone", titre: "Temps 3 – Essai et scellement", details: [
           { t: "**Choisir et essayer** la couronne", sub: ["Taille adaptée à la dent, aucune retouche possible", "Suivre les valeurs de préparation du fabricant"] },
-          { t: "**Sceller**", sub: ["Ciment verre ionomère modifié par résine ou à l'aluminate de calcium (selon le fabricant)", "Retirer **tous les excès** de ciment"] },
+          { t: "**Sceller**", sub: ["Panavia V5 ou G-CEM LinkForce (ciments résine du service), ou ciment verre ionomère modifié par résine ou à l'aluminate de calcium : selon le fabricant de la couronne", "Retirer **tous les excès** de ciment"] },
           { t: "**Contrôler**", sub: ["Occlusion, contacts, marges gingivales"] }
-        ], materiel: ["couronne en zircone", "ciment (selon le fabricant)"], validation: "le scellement" },
+        ], materiel: ["couronne en zircone", "Panavia V5 ou G-CEM LinkForce (selon le fabricant)"], validation: "le scellement" },
         { cas: "Pour toutes les couronnes", titre: "Temps 4 – Contrôle et consignes", details: [
           { t: "**Contrôler** à la fin de la séance", sub: ["Occlusion et contacts", "Marges de la couronne : pas de débord, pas de ciment résiduel"] },
           { t: "**Consignes** aux parents et à l'enfant", sub: ["Gêne et sensibilité possibles quelques jours ; après Hall, la dent paraît haute puis s'ajuste", "Brossage soigneux de la gencive autour de la couronne"] },
@@ -580,7 +583,7 @@ window.DISCIPLINES.push({
         "**Anesthésie locale** adaptée à l'enfant ; **digue**, clamp et cadre",
         "Fraises (boule diamantée, fraise de dégagement) et **curettes** stériles ; boulettes de coton stériles humides",
         "**Médicament** : **Biodentine** (Septodont), capsule et vibreur",
-        "Restauration étanche : **couronne préformée métallique** ou composite, compomère ou verre ionomère",
+        "Restauration étanche : **couronne préformée métallique**, ou composite (**Tetric EvoFlow**) ou verre ionomère (**Fuji II LC**, **Ionofil Molar AC**)",
         "Radiographies rétro-alvéolaires"
       ],
       alertes: [
@@ -619,7 +622,7 @@ window.DISCIPLINES.push({
           { t: "**Respecter la prise**", sub: ["Éviter l'eau et les fluides pendant 12 minutes"] }
         ], materiel: ["Biodentine (capsule et vibreur)"], validation: "le médicament en place" },
         { titre: "Temps 5 – Restauration étanche immédiate", details: [
-          { t: "**Étanchéité coronaire dans la même séance**", sub: ["**Couronne préformée métallique** (recommandée sur les molaires temporaires traitées ; voir [la fiche Couronne pédiatrique préformée](#/pedodontie/couronne-pediatrique-preformee))", "Ou restauration adhésive étanche : composite, compomère, verre ionomère"] },
+          { t: "**Étanchéité coronaire dans la même séance**", sub: ["**Couronne préformée métallique** (recommandée sur les molaires temporaires traitées ; voir [la fiche Couronne pédiatrique préformée](#/pedodontie/couronne-pediatrique-preformee))", "Ou restauration étanche avec les matériaux du service : composite (Tetric EvoFlow) ou verre ionomère (Fuji II LC, Ionofil Molar AC)"] },
           { t: "**Contrôler**", sub: ["Occlusion", "**Radiographie post-opératoire**"] }
         ], materiel: ["couronne préformée", "ciment ou composite"] }
       ],
