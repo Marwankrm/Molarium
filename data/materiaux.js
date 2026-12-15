@@ -1827,7 +1827,7 @@ window.MATERIAUX = {
   },
   {
    "t": "Empreinte de préparation unitaire",
-   "x": "**Impregum Penta Super Quick** (polyéther, 45 s de travail) ou silicone **Express 2** en putty/wash."
+   "x": "**Impregum Penta Soft Quick** (polyéther, 1 min de travail et 3 min en bouche) ou silicone **Express 2** en putty/wash."
   },
   {
    "t": "Enregistrement de l'occlusion",

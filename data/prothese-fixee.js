@@ -29,7 +29,7 @@ window.DISCIPLINES.push({
       contreIndications: ["Traitement endodontique de qualité insuffisante ou lésion périapicale non traitée", "Racine fragile ou absence de ferrule non améliorable"],
       materiel: [
         "Digue ; désobturation : **Gates 1, 2, 3** et **Largo 1, 2, 3**",
-        "Empreinte du logement : **directe** (résine à maquette **GC Pattern Resin LS**, dont la notice prévoit l'usage en bouche pour une maquette de reconstitution) ou **indirecte** (**Express 2** ou **Impregum Penta Super Quick**, avec tenon d'empreinte) ; antagoniste à l'**alginate** et occlusion (**Futar D**) à la séance 2",
+        "Empreinte du logement : **directe** (résine à maquette **GC Pattern Resin LS**, dont la notice prévoit l'usage en bouche pour une maquette de reconstitution) ou **indirecte** (**Express 2** ou **Impregum Penta Soft Quick**, avec tenon d'empreinte) ; antagoniste à l'**alginate** et occlusion (**Futar D**) à la séance 2",
         "**Tenon métallique Dentoclic** (Itena Clinical, inox ou titane) : **tenon d'empreinte** et **tenon provisoire** (de même diamètre) ; **envoyer au laboratoire le tenon calcinable correspondant** ; résine de provisoire **Unifast Trad** ; ciment provisoire **Temp-Bond** ou **Temp-Bond NE**, **seulement sur les bords de la couronne** et pas sur le tenon (notice Dentoclic)",
         "Inlay-core coulé en métal",
         "**Panavia V5 Paste** (Universal A2 ou Clear), **Panavia V5 Tooth Primer**, **Clearfil Ceramic Primer Plus** ; sablage à l'alumine, bain ultrasonique, lampe à photopolymériser"
@@ -45,7 +45,7 @@ window.DISCIPLINES.push({
           { t: "**Évaluation**", sub: ["Radiographie", "Ferrule", "Parois résiduelles"] },
           { t: "**Désobturation partielle sous digue**, en gardant 4 à 5 mm de gutta-percha", sub: ["Utiliser les **Gates 1, 2, 3**, puis les **Largo 1, 2, 3**, sans amincir les parois"] },
           "**Préparation coronaire**",
-          "**Empreinte du logement** et de la préparation coronaire (**Express 2** (silicone) ou **Impregum Penta Super Quick** (polyéther))",
+          "**Empreinte du logement** et de la préparation coronaire (**Express 2** (silicone) ou **Impregum Penta Soft Quick** (polyéther))",
           { t: "**Réalisation de la provisoire** avec un **tenon provisoire**", sub: ["Tenon : **tenon métallique Dentoclic** provisoire (de même diamètre que le tenon d'empreinte)", "Provisoire : résine **Unifast Trad**", "Si besoin de la sceller : **Temp-Bond** ou **Temp-Bond NE**, seulement sur les bords de la couronne, pas sur le tenon"] }
         ], materiel: ["digue", "Gates 1, 2, 3 et Largo 1, 2, 3", "résine à maquette **Pattern Resin LS** ou silicone d'empreinte", "résine de provisoire **Unifast Trad**"], validation: "préparation et empreinte", astuce: "**Envoyer au laboratoire le tenon calcinable correspondant** au tenon d'empreinte. Au laboratoire : coulée de l'inlay-core en métal." },
         { titre: "Séance 2 – Essayage, scellement et empreintes pour la couronne", details: [
@@ -54,11 +54,11 @@ window.DISCIPLINES.push({
           { t: "**Préparation du logement** sous digue", sub: ["**Tooth Primer** pendant 20 s", "Retirer l'excès de liquide", "Séchage"] },
           { t: "**Scellement au Panavia V5** (notice, tenons métalliques)", sub: ["Pâte sur l'inlay-core ou sur la dent", "Mise en place **rapide avec une légère vibration**", "Excès étalé sur la base coronaire et la tête du tenon", "Photopolymérisation (teinte opaque : prise de 3 min)"] },
           "**Préparation de la dent 6 minutes après la pose** pour enchaîner la couronne",
-          "**Empreinte de l'inlay-core et des tissus environnants** (**Express 2** (silicone) ou **Impregum Penta Super Quick** (polyéther) ; rétraction si limite sous-gingivale : pâte **Expasyl** et son pistolet, Acteon)",
+          "**Empreinte de l'inlay-core et des tissus environnants** (**Express 2** (silicone) ou **Impregum Penta Soft Quick** (polyéther) ; rétraction si limite sous-gingivale : pâte **Expasyl** et son pistolet, Acteon)",
           "**Empreinte de l'antagoniste** à l'**alginate**",
           "**Empreinte de l'occlusion** avec le **Futar D**",
           "**Demande de la couronne** au laboratoire"
-        ], materiel: ["inlay-core", "digue", "sablage", "Clearfil Ceramic Primer Plus", "Panavia V5 Tooth Primer", "Panavia V5 Paste", "lampe à photopolymériser", "radiographie", "Express 2 ou Impregum Penta Super Quick", "alginate", "**Futar D** (enregistrement de l'occlusion)"], validation: "essayage, scellement et empreintes", astuce: "Si la préparation de la couronne est faite dans la même séance, attendre 6 minutes après la pose de l'inlay-core." }
+        ], materiel: ["inlay-core", "digue", "sablage", "Clearfil Ceramic Primer Plus", "Panavia V5 Tooth Primer", "Panavia V5 Paste", "lampe à photopolymériser", "radiographie", "Express 2 ou Impregum Penta Soft Quick", "alginate", "**Futar D** (enregistrement de l'occlusion)"], validation: "essayage, scellement et empreintes", astuce: "Si la préparation de la couronne est faite dans la même séance, attendre 6 minutes après la pose de l'inlay-core." }
       ],
       consignes: [
         "**Provisoire** : éviter de mordre dans des aliments durs ; s'il se décolle, prendre rendez-vous rapidement.",
@@ -316,14 +316,14 @@ window.DISCIPLINES.push({
       hopital: [
         "**Matériau** : céramique ou composite",
         "**Assemblage par collage au Panavia V5**",
-        "**Empreinte de la préparation** : **Express 2** (silicone) ou **Impregum Penta Super Quick** (polyéther)",
+        "**Empreinte de la préparation** : **Express 2** (silicone) ou **Impregum Penta Soft Quick** (polyéther)",
         "**2 ou 3 séances**"
       ],
       indications: ["Lésion carieuse ou restauration étendue d'une dent postérieure sans cuspide fragilisée", "Remplacement d'une restauration défectueuse"],
       contreIndications: ["Cuspides fragilisées : onlay", "Isolation impossible (collage)", "Parafonction non contrôlée"],
       materiel: [
         "Fraises de préparation",
-        "Empreinte de la préparation : **Express 2** ou **Impregum Penta Super Quick** ; **alginate** pour l'antagoniste ; occlusion au **Futar D**",
+        "Empreinte de la préparation : **Express 2** ou **Impregum Penta Soft Quick** ; **alginate** pour l'antagoniste ; occlusion au **Futar D**",
         "Composite provisoire **Telio Onlay** (Ivoclar, seringue de 2,5 g, teinte universelle) et ciment provisoire **Kerr** (Temporary Cement + accélérateur)",
         "Isolation (digue) ; **Panavia V5 Paste** (Universal A2 ou Clear), **Panavia V5 Tooth Primer**, **Clearfil Ceramic Primer Plus**",
         "Traitement de l'intrados : céramique silicatée (ex. disilicate de lithium) : **acide fluorhydrique** **Porcelain Etch** (Ultradent, gel tamponné : **90 s**, aspiration à haut débit pendant le mordançage, aspirer, rincer, sécher jusqu'à un aspect givré) ; **si le laboratoire a déjà mordancé à l'HF : acide phosphorique seulement**, pas de second mordançage ; composite : **sablage, gel de mordançage K-Etchant, rinçage, séchage**",
@@ -342,11 +342,11 @@ window.DISCIPLINES.push({
           { t: "**Préparation de la cavité**", sub: ["Parois légèrement divergentes, angles arrondis", "**Sans recouvrement des cuspides**", "**Isthme d'au moins 1,5 mm de large**", "Parois divergentes de 6 à 12°", "**Épaisseur occlusale de 1,5 à 2 mm** pour la céramique comme pour le composite (le fabricant du disilicate de lithium GC admet 1 mm de profondeur et de largeur au minimum)"] },
           "Teinte au teintier",
           { t: "**Scellement dentinaire immédiat (SDI)** sur la dentine exposée, **avant l'empreinte**", sub: ["Dentine propre, sous isolation", "**Etch Gel 37 %** 10 à 15 s, rinçage 5 s, séchage doux", "**Adhésif G-Premio Bond** : appliquer, laisser 10 s, sécher 5 s à pression d'air maximale", "**Photopolymériser** (10 s)", "Nettoyer la surface scellée à la pierre ponce avant l'empreinte"] },
-          { t: "**Empreinte de la préparation**", sub: ["**Express 2** (silicone) ou **Impregum Penta Super Quick** (polyéther)", "Après un SDI : **Express 2** de préférence, le polyéther est déconseillé sur une dentine scellée", "Rétraction si limite sous-gingivale : pâte **Expasyl** et son pistolet (Acteon)"] },
+          { t: "**Empreinte de la préparation**", sub: ["**Express 2** (silicone) ou **Impregum Penta Soft Quick** (polyéther)", "Après un SDI : **Express 2** de préférence, le polyéther est déconseillé sur une dentine scellée", "Rétraction si limite sous-gingivale : pâte **Expasyl** et son pistolet (Acteon)"] },
           "**Empreinte de l'antagoniste** à l'**alginate**",
           "**Empreinte de l'occlusion** avec le **Futar D**",
           { t: "**Provisoire**", sub: ["Après un SDI : ciment provisoire **sans eugénol** (**Temp-Bond NE**)"] }
-        ], materiel: ["fraises de préparation", "Etch Gel 37 %", "G-Premio Bond", "Express 2 ou Impregum Penta Super Quick", "alginate", "**Futar D** (occlusion)", "teintier", "matériau de provisoire"], validation: "préparation et empreinte", astuce: "Au laboratoire : confection de l'inlay en céramique ou en composite." },
+        ], materiel: ["fraises de préparation", "Etch Gel 37 %", "G-Premio Bond", "Express 2 ou Impregum Penta Soft Quick", "alginate", "**Futar D** (occlusion)", "teintier", "matériau de provisoire"], validation: "préparation et empreinte", astuce: "Au laboratoire : confection de l'inlay en céramique ou en composite." },
         { titre: "Séance 2 – Essayage et collage", details: [
           "Dépose du provisoire, **essayage à sec** : adaptation, contacts proximaux, teinte ; validation du patient",
           "**Nettoyage de la dentine scellée** (si SDI) : retirer tout résidu de ciment provisoire",
@@ -392,14 +392,14 @@ window.DISCIPLINES.push({
       hopital: [
         "**Matériau** : céramique ou composite",
         "**Assemblage par collage au Panavia V5**",
-        "**Empreinte de la préparation** : **Express 2** (silicone) ou **Impregum Penta Super Quick** (polyéther)",
+        "**Empreinte de la préparation** : **Express 2** (silicone) ou **Impregum Penta Soft Quick** (polyéther)",
         "**2 ou 3 séances**"
       ],
       indications: ["Dent postérieure avec **cuspides fragilisées** à recouvrir", "Dent dépulpée nécessitant une protection cuspidienne"],
       contreIndications: ["Perte de substance trop importante : couronne", "Isolation impossible (collage)", "Parafonction non contrôlée"],
       materiel: [
         "Fraises de préparation",
-        "Empreinte de la préparation : **Express 2** ou **Impregum Penta Super Quick** ; **alginate** pour l'antagoniste ; occlusion au **Futar D**",
+        "Empreinte de la préparation : **Express 2** ou **Impregum Penta Soft Quick** ; **alginate** pour l'antagoniste ; occlusion au **Futar D**",
         "Composite provisoire **Telio Onlay** (Ivoclar, seringue de 2,5 g, teinte universelle) et ciment provisoire **Kerr** (Temporary Cement + accélérateur)",
         "Isolation (digue) ; **Panavia V5 Paste** (Universal A2 ou Clear), **Panavia V5 Tooth Primer**, **Clearfil Ceramic Primer Plus**",
         "Traitement de l'intrados : céramique silicatée (ex. disilicate de lithium) : **acide fluorhydrique** **Porcelain Etch** (Ultradent, gel tamponné : **90 s**, aspiration à haut débit pendant le mordançage, aspirer, rincer, sécher jusqu'à un aspect givré) ; **si le laboratoire a déjà mordancé à l'HF : acide phosphorique seulement**, pas de second mordançage ; composite : **sablage, gel de mordançage K-Etchant, rinçage, séchage**",
@@ -419,11 +419,11 @@ window.DISCIPLINES.push({
           { t: "**Préparation avec recouvrement des cuspides fragilisées**", sub: ["Réduction cuspidienne d'**au moins 1,5 mm**", "**Épaisseur occlusale de 1,5 à 2 mm** pour la céramique comme pour le composite (le fabricant du disilicate de lithium GC admet environ 1 mm, épaulement d'au moins 1 mm)", "Angles arrondis", "Parois divergentes de 6 à 12°"] },
           "Teinte au teintier",
           { t: "**Scellement dentinaire immédiat (SDI)** sur la dentine exposée, **avant l'empreinte**", sub: ["Dentine propre, sous isolation", "**Etch Gel 37 %** 10 à 15 s, rinçage 5 s, séchage doux", "**Adhésif G-Premio Bond** : appliquer, laisser 10 s, sécher 5 s à pression d'air maximale", "**Photopolymériser** (10 s)", "Nettoyer la surface scellée à la pierre ponce avant l'empreinte"] },
-          { t: "**Empreinte de la préparation**", sub: ["**Express 2** (silicone) ou **Impregum Penta Super Quick** (polyéther)", "Après un SDI : **Express 2** de préférence, le polyéther est déconseillé sur une dentine scellée", "Rétraction si limite sous-gingivale : pâte **Expasyl** et son pistolet (Acteon)"] },
+          { t: "**Empreinte de la préparation**", sub: ["**Express 2** (silicone) ou **Impregum Penta Soft Quick** (polyéther)", "Après un SDI : **Express 2** de préférence, le polyéther est déconseillé sur une dentine scellée", "Rétraction si limite sous-gingivale : pâte **Expasyl** et son pistolet (Acteon)"] },
           "**Empreinte de l'antagoniste** à l'**alginate**",
           "**Empreinte de l'occlusion** avec le **Futar D**",
           { t: "**Provisoire**", sub: ["Après un SDI : ciment provisoire **sans eugénol** (**Temp-Bond NE**)"] }
-        ], materiel: ["fraises de préparation", "Etch Gel 37 %", "G-Premio Bond", "Express 2 ou Impregum Penta Super Quick", "alginate", "**Futar D** (occlusion)", "teintier", "matériau de provisoire"], validation: "préparation et empreinte", astuce: "Au laboratoire : confection de l'onlay en céramique ou en composite." },
+        ], materiel: ["fraises de préparation", "Etch Gel 37 %", "G-Premio Bond", "Express 2 ou Impregum Penta Soft Quick", "alginate", "**Futar D** (occlusion)", "teintier", "matériau de provisoire"], validation: "préparation et empreinte", astuce: "Au laboratoire : confection de l'onlay en céramique ou en composite." },
         { titre: "Séance 2 – Essayage et collage", details: [
           "Dépose du provisoire, **essayage à sec** : adaptation, contacts proximaux, occlusion, teinte ; validation du patient",
           "**Nettoyage de la dentine scellée** (si SDI) : retirer tout résidu de ciment provisoire",
@@ -484,7 +484,7 @@ window.DISCIPLINES.push({
       ],
       materiel: [
         "Fraises diamantées : cylindro-conique (conicité de l'ordre de 7° pour la chambre) et fraise boule/roue pour la table occlusale",
-        "Empreinte de la préparation : **Express 2** (silicone, 3M ESPE) ou **Impregum Penta Super Quick** (polyéther) ; **alginate** pour l'antagoniste ; occlusion au **Futar D** ; fabrication de la zircone",
+        "Empreinte de la préparation : **Express 2** (silicone, 3M ESPE) ou **Impregum Penta Soft Quick** (polyéther) ; **alginate** pour l'antagoniste ; occlusion au **Futar D** ; fabrication de la zircone",
         "Provisoire : résine **Unifast Trad**, ciment provisoire **Temp-Bond** ou **Temp-Bond NE**",
         "**Panavia V5 Paste**, **Tooth Primer**, **Clearfil Ceramic Primer Plus**, sablage à l'alumine, lampe à photopolymériser",
         "Isolation : digue"
@@ -505,11 +505,11 @@ window.DISCIPLINES.push({
           "Suppression de l'émail non soutenu",
           { t: "**Chambre pulpaire**", sub: ["Parois sans contre-dépouille avec la fraise cylindro-conique (conicité ≈ 7°)", "Parois lisses et continues avec la cavité d'accès", "Ciment de scellement endodontique retiré dans la chambre"] },
           { t: "**Scellement dentinaire immédiat (SDI)** sur la dentine exposée, **avant l'empreinte**", sub: ["Dentine propre, sous isolation", "**Etch Gel 37 %** 10 à 15 s, rinçage 5 s, séchage doux", "**Adhésif G-Premio Bond** : appliquer, laisser 10 s, sécher 5 s à pression d'air maximale", "**Photopolymériser** (10 s)", "Nettoyer la surface scellée à la pierre ponce avant l'empreinte"] },
-          { t: "**Empreinte**", sub: ["Silicone **Express 2** ou polyéther **Impregum Penta Super Quick**", "Après un SDI : **Express 2** de préférence, le polyéther est déconseillé sur une dentine scellée"] },
+          { t: "**Empreinte**", sub: ["Silicone **Express 2** ou polyéther **Impregum Penta Soft Quick**", "Après un SDI : **Express 2** de préférence, le polyéther est déconseillé sur une dentine scellée"] },
           "**Empreinte de l'antagoniste** à l'**alginate**",
           "**Empreinte de l'occlusion** avec le **Futar D**",
           { t: "**Provisoire** (**Unifast Trad**, **Temp-Bond**)", sub: ["Après un SDI : ciment provisoire **sans eugénol** (**Temp-Bond NE**)"] }
-        ], materiel: ["fraises diamantées", "Etch Gel 37 %", "G-Premio Bond", "empreinte (Express 2 ou Impregum Penta Super Quick)", "alginate (antagoniste)", "**Futar D** (occlusion)", "provisoire (Unifast Trad, Temp-Bond)"], validation: "préparation et empreinte", astuce: "Au laboratoire (ou en CFAO au service) : fabrication de l'endo-couronne en zircone." },
+        ], materiel: ["fraises diamantées", "Etch Gel 37 %", "G-Premio Bond", "empreinte (Express 2 ou Impregum Penta Soft Quick)", "alginate (antagoniste)", "**Futar D** (occlusion)", "provisoire (Unifast Trad, Temp-Bond)"], validation: "préparation et empreinte", astuce: "Au laboratoire (ou en CFAO au service) : fabrication de l'endo-couronne en zircone." },
         { titre: "Séance 2 – Essayage et collage", details: [
           "Dépose du provisoire et nettoyage",
           "**Nettoyage de la dentine scellée** (si SDI) : retirer tout résidu de ciment provisoire",
@@ -553,7 +553,7 @@ window.DISCIPLINES.push({
         "Examen : sonde, miroir, radiographie rétro-alvéolaire, alginate pour modèles d'étude",
         "Fraises de préparation",
         "Rétraction gingivale : fil(s) rétracteur(s)",
-        "Empreinte de la préparation : **Express 2** (silicone) ou **Impregum Penta Super Quick** (polyéther) ; **alginate** pour l'arcade antagoniste ; occlusion au **Futar D**",
+        "Empreinte de la préparation : **Express 2** (silicone) ou **Impregum Penta Soft Quick** (polyéther) ; **alginate** pour l'arcade antagoniste ; occlusion au **Futar D**",
         "Provisoire : résine **Unifast Trad**, clé en silicone, ciment provisoire **Temp-Bond** ou **Temp-Bond NE**",
         "Teintier",
         "Ciment d'assemblage : **scellement** au **Fuji PLUS** ou **collage** au **Panavia V5**, selon le matériau (prétraitement : feuille Panavia V5 du service)",
@@ -577,11 +577,11 @@ window.DISCIPLINES.push({
           "**Anesthésie locale** puis **préparation** : réduction occlusale et axiale respectant l'épaisseur du matériau, faible convergence des parois, **limite cervicale** nette et arrondie respectant le parodonte",
           { t: "**Scellement dentinaire immédiat (SDI)** si collage prévu (couronne en zircone) et dentine exposée, **avant l'empreinte**", sub: ["**Etch Gel 37 %** 10 à 15 s, rinçage 5 s, séchage doux", "**Adhésif G-Premio Bond** : appliquer, laisser 10 s, sécher 5 s, **photopolymériser** (10 s)", "Nettoyer la surface scellée à la pierre ponce avant l'empreinte", "Empreinte au silicone **Express 2** de préférence ; ciment provisoire sans eugénol (**Temp-Bond NE**)"] },
           "**Rétraction gingivale**",
-          "**Empreinte de précision** (**Express 2** (silicone) ou **Impregum Penta Super Quick** (polyéther))",
+          "**Empreinte de précision** (**Express 2** (silicone) ou **Impregum Penta Soft Quick** (polyéther))",
           "**Empreinte de l'antagoniste** à l'**alginate**",
           "**Enregistrement de l'occlusion** avec le **Futar D**",
           "**Provisoire** réalisé avec la clé en silicone, ajusté puis posé au ciment provisoire"
-        ], materiel: ["fraises de préparation", "fil rétracteur", "matériau d'empreinte (Express 2 ou Impregum Penta Super Quick)", "alginate (antagoniste)", "**Futar D** (occlusion)", "résine (Unifast Trad) et clé en silicone pour provisoire", "ciment provisoire (Temp-Bond)"], validation: "préparation et empreinte", astuce: "Au laboratoire : coulée du modèle de travail et confection de la couronne." },
+        ], materiel: ["fraises de préparation", "fil rétracteur", "matériau d'empreinte (Express 2 ou Impregum Penta Soft Quick)", "alginate (antagoniste)", "**Futar D** (occlusion)", "résine (Unifast Trad) et clé en silicone pour provisoire", "ciment provisoire (Temp-Bond)"], validation: "préparation et empreinte", astuce: "Au laboratoire : coulée du modèle de travail et confection de la couronne." },
         { titre: "Séance 3 – Essayage et scellement", details: [
           "Voir les fiches **Scellement d'une couronne en zircone** ou **Scellement d'une couronne céramo-métallique** selon le matériau",
           "Contrôle de l'occlusion, consignes au patient et suivi"
@@ -624,7 +624,7 @@ window.DISCIPLINES.push({
         "Examen : sonde, miroir, radiographies, alginate pour modèles d'étude",
         "Fraises de préparation",
         "Rétraction gingivale : fil(s) rétracteur(s)",
-        "Empreinte de précision : **Express 2** (silicone) ou **Impregum Penta Super Quick** (polyéther) ; **alginate** pour l'arcade antagoniste ; occlusion au **Futar D**",
+        "Empreinte de précision : **Express 2** (silicone) ou **Impregum Penta Soft Quick** (polyéther) ; **alginate** pour l'arcade antagoniste ; occlusion au **Futar D**",
         "Provisoire : résine **Unifast Trad**, clé en silicone, ciment provisoire **Temp-Bond** ou **Temp-Bond NE**",
         "Teintier",
         "Ciment d'assemblage : **scellement** au **Fuji PLUS** ou **collage** au **Panavia V5**, selon le matériau (voir les fiches de scellement)",
@@ -652,11 +652,11 @@ window.DISCIPLINES.push({
           { t: "**Préparation de tous les piliers**", sub: ["Réduction occlusale et axiale respectant l'épaisseur du matériau", "Faible convergence des parois", "**Axe d'insertion commun** : contrôler le parallélisme entre les piliers", "**Limite cervicale** nette et arrondie respectant le parodonte"] },
           { t: "**Scellement dentinaire immédiat (SDI)** si collage prévu (bridge en zircone) et dentine exposée, **avant l'empreinte**", sub: ["**Etch Gel 37 %** 10 à 15 s, rinçage 5 s, séchage doux", "**Adhésif G-Premio Bond** : appliquer, laisser 10 s, sécher 5 s, **photopolymériser** (10 s)", "Nettoyer la surface scellée à la pierre ponce avant l'empreinte", "Empreinte au silicone **Express 2** de préférence ; ciment provisoire sans eugénol (**Temp-Bond NE**)"] },
           "**Rétraction gingivale** de chaque pilier",
-          { t: "**Empreinte de précision**", sub: ["**Express 2** (silicone) ou **Impregum Penta Super Quick** (polyéther)", "Tous les piliers et la crête édentée dans la même empreinte"] },
+          { t: "**Empreinte de précision**", sub: ["**Express 2** (silicone) ou **Impregum Penta Soft Quick** (polyéther)", "Tous les piliers et la crête édentée dans la même empreinte"] },
           "**Empreinte de l'antagoniste** à l'**alginate**",
           "**Enregistrement de l'occlusion** avec le **Futar D**",
           { t: "**Provisoire de bridge**", sub: ["Réalisé avec la clé en silicone (résine **Unifast Trad**), éléments reliés entre eux", "Ajusté puis posé au ciment provisoire (**Temp-Bond** ou **Temp-Bond NE**)"] }
-        ], materiel: ["fraises de préparation", "fil rétracteur", "Etch Gel 37 %", "G-Premio Bond", "matériau d'empreinte (Express 2 ou Impregum Penta Super Quick)", "alginate (antagoniste)", "**Futar D** (occlusion)", "résine (Unifast Trad) et clé en silicone pour provisoire", "ciment provisoire (Temp-Bond)"], validation: "préparation et empreinte", astuce: "Au laboratoire : coulée du modèle de travail et confection du bridge." },
+        ], materiel: ["fraises de préparation", "fil rétracteur", "Etch Gel 37 %", "G-Premio Bond", "matériau d'empreinte (Express 2 ou Impregum Penta Soft Quick)", "alginate (antagoniste)", "**Futar D** (occlusion)", "résine (Unifast Trad) et clé en silicone pour provisoire", "ciment provisoire (Temp-Bond)"], validation: "préparation et empreinte", astuce: "Au laboratoire : coulée du modèle de travail et confection du bridge." },
         { titre: "Séance 3 – Essayage et scellement", details: [
           { t: "**Essayage du bridge** (armature ou bridge terminé, selon le laboratoire)", sub: ["Adaptation marginale de chaque pilier", "Contacts proximaux, intermédiaire sur la crête", "Occlusion", "Teinte"] },
           "Validation par l'encadrant",
