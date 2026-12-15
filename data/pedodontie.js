@@ -491,7 +491,7 @@ window.DISCIPLINES.push({
         { cas: "Pour toutes les couronnes", titre: "Temps 1 – Évaluation, indication et choix", details: [
           { t: "**Examen**", sub: ["Dent, douleur, comportement de l'enfant", "Radiographie rétro-alvéolaire : atteinte de la pulpe, bande de dentine, furcation, résorption de la racine"] },
           { t: "**Choisir** la couronne et la technique (voir [l'annexe](#annexe-0))", sub: ["Pulpe saine ou réversible, dent restaurable : Hall, conventionnelle ou zircone", "Pulpite irréversible : traitement pulpaire d'abord, puis couronne conventionnelle"] },
-          { t: "**Mesurer** la taille de la couronne", sub: ["Largeur mésio-distale entre les points de contact, au compas", "Couronne la plus petite qui convient"] },
+          { t: "**Mesurer** la taille de la couronne", sub: ["Largeur mésio-distale entre les points de contact", "Couronne la plus petite qui convient"] },
           "**Informer** et recueillir le **consentement** des parents"
         ], materiel: ["radiographies"], validation: "l'indication et la technique" },
         { cas: "Couronne métallique : technique conventionnelle", titre: "Temps 2 – Anesthésie, isolation et préparation", details: [
