@@ -1519,6 +1519,11 @@
       return el('label', { class: 'cmi-check' }, [cb, el('span', { text: label })]);
     }
 
+    function fold(title, body, open, count) {
+      var d = el('details', { class: 'cmi-fold' }, [el('summary', null, [el('span', { class: 'cmi-ft', text: title }), count != null ? el('span', { class: 'cnt', text: String(count) }) : null, el('span', { class: 'chev' }, [icon('chev', 18)])]), el('div', { class: 'cmi-fb' }, [body])]);
+      if (open) d.setAttribute('open', '');
+      return d;
+    }
     // ---- calculs ----
     function age() {
       if (!S.ddn) return null;
@@ -1537,12 +1542,6 @@
     // ---- les étapes (questions) ----
     function stepPatient() {
       var f = el('div', { class: 'cmi-grid' });
-      f.appendChild(q('Quel est le nom du praticien qui signe ?', inp(S, 'prat', 'text', 'Dr …', persistPrat), 'Mémorisé sur cet appareil uniquement, avec la qualité, l\'établissement et la ville.'));
-      f.appendChild(q('Quelle est sa qualité ?', inp(S, 'qual', 'text', 'ex. chirurgien-dentiste, interne en odontologie', persistPrat)));
-      f.appendChild(q('Dans quel établissement ?', inp(S, 'etab', 'text', '', persistPrat)));
-      f.appendChild(q('Fait à (ville) ?', inp(S, 'ville', 'text', 'Dijon', persistPrat)));
-      f.appendChild(q('Date de l\'examen ?', inp(S, 'dexam', 'date', '', function () { refreshAge(); })));
-      f.appendChild(q('Heure de l\'examen ?', inp(S, 'hexam', 'time')));
       var civ = q('Le patient est… ?', chips(S, 'civ', ['Monsieur', 'Madame', 'L\'enfant'], false));
       var nom = q('Nom et prénom du patient ?', inp(S, 'nom', 'text', 'NOM Prénom'));
       var ddn = q('Date de naissance ?', inp(S, 'ddn', 'date', '', function () { refreshAge(); }));
@@ -1550,24 +1549,33 @@
       var repBox = el('div', { class: 'cmi-grid cmi-rep' });
       repBox.appendChild(q('Qui est le représentant légal présent ?', inp(S, 'rep', 'text', 'NOM Prénom')));
       repBox.appendChild(q('Quel lien avec le patient ?', chips(S, 'repq', ['père', 'mère', 'tuteur ou tutrice', 'autre'], false)));
-      function refreshAge() { var a = ageTxt(); agel.textContent = a ? 'Âge à la date de l\'examen : ' + a + (minor() ? ' (mineur : représentant légal à indiquer)' : '') : ''; repBox.hidden = !minor(); }
+      var acc2 = q('Qui accompagne le patient ? (facultatif)', inp(S, 'accomp', 'text', 'ex. son conjoint'));
+      function refreshAge() { var t = ageTxt(); agel.textContent = t ? 'Âge à la date de l\'examen : ' + t + (minor() ? ' (mineur : représentant légal à indiquer)' : '') : ''; repBox.hidden = !minor(); acc2.hidden = minor(); }
       f.appendChild(civ); f.appendChild(nom); f.appendChild(ddn); f.appendChild(agel);
-      f.appendChild(q('Qui accompagne le patient (si majeur) ?', inp(S, 'accomp', 'text', 'ex. son conjoint (facultatif)'), null, 'cmi-hide-minor'));
       refreshAge();
-      var w = el('div', null, [f, repBox]);
-      return w;
+      var pr = el('div', { class: 'cmi-grid' });
+      pr.appendChild(q('Quel praticien signe ?', inp(S, 'prat', 'text', 'Dr …', persistPrat), 'Mémorisé sur cet appareil uniquement, avec les trois champs suivants.'));
+      pr.appendChild(q('Sa qualité ?', inp(S, 'qual', 'text', 'ex. chirurgien-dentiste, interne', persistPrat)));
+      pr.appendChild(q('Établissement ?', inp(S, 'etab', 'text', '', persistPrat)));
+      pr.appendChild(q('Fait à (ville) ?', inp(S, 'ville', 'text', 'Dijon', persistPrat)));
+      pr.appendChild(q('Date de l\'examen ?', inp(S, 'dexam', 'date', '', function () { refreshAge(); })));
+      pr.appendChild(q('Heure de l\'examen ?', inp(S, 'hexam', 'time')));
+      return el('div', null, [f, repBox, acc2, fold('Praticien, établissement, date et heure (pré-remplis)', pr, !S.prat)]);
     }
     function stepCirc() {
+      var w = el('div');
       var f = el('div', { class: 'cmi-grid' });
       f.appendChild(q('Quand le traumatisme a-t-il eu lieu ?', inp(S, 'dtrauma', 'date')));
       f.appendChild(q('À quelle heure environ ?', inp(S, 'htrauma', 'time')));
-      f.appendChild(q('Où ?', inp(S, 'lieu', 'text', 'ex. à domicile, à l\'école, dans la rue')));
-      f.appendChild(q('Quel mécanisme est rapporté ?', sel(S, 'meca', K.mecanismes)));
-      var w = el('div', null, [f]);
-      w.appendChild(q('Que raconte le patient (ou son représentant) ? Avec ses mots.', ta(S, 'recit', 'ex. « Il est tombé de vélo ce matin et s\'est cogné la bouche sur le trottoir. »', 4), 'Le texte sera cité entre guillemets. Écrire ce qui est dit, sans l\'interpréter ni conclure sur le rôle d\'un tiers.'));
-      w.appendChild(q('De quoi se plaint-il ? (doléances)', ta(S, 'dol', 'ex. « Douleur à la dent de devant, ne peut pas mordre. »', 3), 'Également cité entre guillemets.'));
-      w.appendChild(q('Des soins ont-ils déjà été faits avant la consultation ?', inp(S, 'soinsAvant', 'text', 'ex. dent remise en place par les parents, premiers secours, aucun'), 'À noter : c\'est une déclaration, pas une constatation.'));
-      w.appendChild(q('Vaccination antitétanique ?', chips(S, 'teta', ['À jour', 'Non à jour', 'Ne sait pas'], false), 'Utile si une plaie ou une terre souillée est en cause.'));
+      w.appendChild(f);
+      w.appendChild(q('Quel mécanisme est rapporté ?', chips(S, 'meca', K.mecanismes, false)));
+      w.appendChild(q('Que raconte le patient (ou son représentant) ? Avec ses mots.', ta(S, 'recit', 'ex. « Il est tombé de vélo ce matin et s\'est cogné la bouche sur le trottoir. »', 3), 'Cité entre guillemets. Écrire ce qui est dit, sans l\'interpréter ni conclure sur le rôle d\'un tiers.'));
+      w.appendChild(q('De quoi se plaint-il ? (doléances)', ta(S, 'dol', 'ex. « Douleur à la dent de devant, ne peut pas mordre. »', 2)));
+      var more = el('div');
+      more.appendChild(q('Où ?', inp(S, 'lieu', 'text', 'ex. à domicile, à l\'école, dans la rue')));
+      more.appendChild(q('Des soins ont-ils été faits avant la consultation ?', inp(S, 'soinsAvant', 'text', 'ex. dent remise en place par les parents, aucun'), 'Déclaration, pas constatation.'));
+      more.appendChild(q('Vaccination antitétanique ?', chips(S, 'teta', ['À jour', 'Non à jour', 'Ne sait pas'], false), 'Utile si une plaie ou une terre souillée est en cause.'));
+      w.appendChild(fold('Lieu, soins déjà faits, tétanos', more, false));
       return w;
     }
     function stepGeneral() {
@@ -1576,21 +1584,98 @@
       var alert = el('div', { class: 'pt-warn', role: 'note', hidden: 'hidden' }, [icon('warn', 18), el('span', { text: 'Un signe est positif : éliminer un traumatisme crânien avant tout soin non urgent (avis médical, urgences). Le noter dans le certificat.' })]);
       function chk() { alert.hidden = !K.signesNeuro.some(function (x) { return S.neuro[x] === 'Oui'; }); }
       var rows = el('div', { class: 'cmi-rows' });
-      K.signesNeuro.forEach(function (x) {
-        rows.appendChild(el('div', { class: 'cmi-row' }, [el('span', { class: 'cmi-ql', text: x + ' ?' }), chips(S.neuro, x, ['Non', 'Oui', 'Ne sait pas'], false, chk)]));
-      });
+      function drawRows() {
+        rows.textContent = '';
+        K.signesNeuro.forEach(function (x) {
+          rows.appendChild(el('div', { class: 'cmi-row' }, [el('span', { class: 'cmi-ql', text: x + ' ?' }), chips(S.neuro, x, ['Non', 'Oui', 'Ne sait pas'], false, chk)]));
+        });
+      }
+      drawRows();
+      w.appendChild(el('button', { type: 'button', class: 'btn cmi-quick', onclick: function () { K.signesNeuro.forEach(function (x) { S.neuro[x] = 'Non'; }); drawRows(); chk(); } }, [icon('check', 16, '2.4'), el('span', { text: 'Tout est négatif' })]));
       w.appendChild(rows); w.appendChild(alert); chk();
       w.appendChild(q('Précisions (durée, évolution) ?', inp(S, 'neuroNote', 'text')));
-      w.appendChild(el('h3', { class: 'cmi-h3', text: 'Examen cranio-facial' }));
-      w.appendChild(q('Qu\'observe-t-on ?', chips(S, 'face', K.signesFace, true)));
-      w.appendChild(check(S, 'faceNormal', 'Examen cranio-facial sans particularité'));
-      w.appendChild(q('Précisions (siège, taille) ?', inp(S, 'faceNote', 'text', 'ex. plaie du menton de 1 cm')));
+      var fb = el('div');
+      fb.appendChild(q('Qu\'observe-t-on ?', chips(S, 'face', K.signesFace, true)));
+      fb.appendChild(check(S, 'faceNormal', 'Examen cranio-facial sans particularité'));
+      fb.appendChild(q('Précisions (siège, taille) ?', inp(S, 'faceNote', 'text', 'ex. plaie du menton de 1 cm')));
+      w.appendChild(fold('Examen cranio-facial', fb, false));
       return w;
     }
     function stepBouche() {
       var w = el('div');
-      // tissus mous
-      w.appendChild(el('h3', { class: 'cmi-h3', text: 'Tissus mous de la bouche' }));
+      // dents d'abord : c'est l'essentiel du certificat
+      w.appendChild(el('h3', { class: 'cmi-h3 cmi-first', text: 'Dents atteintes' }));
+      var dBox = el('div');
+      var openIdx = 0;
+      function lesionPick(d, onch) {
+        var box = el('div', { class: 'cmi-pick' }), openG = -1;
+        function paint() {
+          box.textContent = '';
+          if (d.lesion) {
+            box.appendChild(el('div', { class: 'cmi-picked' }, [el('strong', { text: d.lesion }), el('button', { type: 'button', class: 'cmi-link', text: 'Changer', onclick: function () { d.lesion = ''; onch(); } })]));
+            return;
+          }
+          var gb = el('div', { class: 'cmi-groups' });
+          K.lesionGroupes.forEach(function (g, gi) {
+            gb.appendChild(el('button', { type: 'button', class: 'cmi-group' + (openG === gi ? ' on' : ''), 'aria-expanded': openG === gi ? 'true' : 'false', onclick: function () { openG = openG === gi ? -1 : gi; paint(); } }, [el('span', { text: g.t }), el('span', { class: 'chev' }, [icon('chev', 16)])]));
+          });
+          box.appendChild(gb);
+          if (openG >= 0) {
+            var l = el('div', { class: 'cmi-opts' });
+            K.lesionGroupes[openG].items.forEach(function (x) { l.appendChild(el('button', { type: 'button', class: 'cmi-chip', text: x, onclick: function () { d.lesion = x; onch(); } })); });
+            box.appendChild(l);
+          }
+        }
+        paint(); return box;
+      }
+      function typeOf(L) { var r = null; K.lesionGroupes.forEach(function (g, gi) { if (g.items.indexOf(L) >= 0) r = gi; }); return r; }
+      function drawDents() {
+        dBox.textContent = '';
+        S.dents.forEach(function (d, i) {
+          var det = el('details', { class: 'cmi-dent' });
+          var title = el('span', { class: 'cmi-ft' }), badge = el('span', { class: 'cmi-badge' });
+          det.appendChild(el('summary', null, [title, badge, el('span', { class: 'chev' }, [icon('chev', 18)])]));
+          var body = el('div', { class: 'cmi-fb' });
+          det.appendChild(body);
+          if (i === openIdx) det.setAttribute('open', '');
+          function paintDent() {
+            var den = dentition(d.num), g = typeOf(d.lesion), perm = den !== 'temporaire';
+            title.textContent = 'Dent ' + (d.num || '?') + (d.lesion ? ' · ' + d.lesion : '');
+            badge.textContent = den ? den : ''; badge.hidden = !den;
+            body.textContent = '';
+            body.appendChild(q('Quelle dent ? (numéro FDI)', inp(d, 'num', 'text', 'ex. 11 ou 51', function () { var nd = dentition(d.num); title.textContent = 'Dent ' + (d.num || '?') + (d.lesion ? ' · ' + d.lesion : ''); badge.textContent = nd; badge.hidden = !nd; if (nd !== d._den) { d._den = nd; paintDent(); } }), 'Dents de lait : 51 à 85. Définitives : 11 à 48.', 'cmi-num'));
+            body.appendChild(q('Quel diagnostic ?', lesionPick(d, paintDent)));
+            if (!d.lesion) return;
+            var specs = {
+              mob: ['Mobilité ?', ['Normale', 'Augmentée']], depl: ['Déplacement ?', ['Aucun', 'Extrusion', 'Intrusion', 'Latéral', 'Dent absente']],
+              saign: ['Saignement du sillon gingival ?', ['Non', 'Oui']], coul: ['Couleur ?', ['Normale', 'Modifiée (grise, jaune)']],
+              perc: ['Percussion ?', ['Normale', 'Douloureuse', 'Son métallique']], froid: ['Test au froid ?', ['Positif', 'Négatif', 'Non testé']],
+              stade: ['Stade radiculaire ?', ['Racine immature (apex ouvert)', 'Racine mature (apex fermé)', 'Non évalué']]
+            };
+            var main = g === 2 ? ['mob', 'depl', 'saign', 'perc', 'froid', 'stade'] : ['coul', 'perc', 'froid', 'stade'];
+            var rest = Object.keys(specs).filter(function (k) { return main.indexOf(k) < 0; });
+            function ok(k) { return !(k === 'froid' && den === 'temporaire') && !(k === 'stade' && den !== 'permanente'); }
+            if (g !== 2 || d.lesion === 'Commotion') body.appendChild(el('button', { type: 'button', class: 'btn cmi-quick', onclick: function () { d.mob = 'Normale'; d.depl = 'Aucun'; d.saign = 'Non'; d.coul = 'Normale'; d.perc = d.perc || 'Normale'; paintDent(); } }, [icon('check', 16, '2.4'), el('span', { text: 'Dent stable, sans déplacement, couleur normale' })]));
+            var grid = el('div', { class: 'cmi-grid' });
+            main.filter(ok).forEach(function (k) { grid.appendChild(q(specs[k][0], chips(d, k, specs[k][1], false), k === 'froid' ? 'Dent permanente seulement.' : null)); });
+            if (/Fracture/.test(d.lesion)) grid.appendChild(q('Fragment ?', chips(d, 'frag', ['Fragment conservé', 'Fragment non retrouvé'], false), 'Si non retrouvé : chercher dans la lèvre ou la joue (radiographie des tissus mous).'));
+            if (/Expulsion/.test(d.lesion)) grid.appendChild(q('Conservation hors de la bouche ?', inp(d, 'milieu', 'text', 'ex. lait, 20 min'), 'Dent temporaire : on ne réimplante pas.'));
+            body.appendChild(grid);
+            var rg = el('div', { class: 'cmi-grid' });
+            rest.filter(ok).forEach(function (k) { rg.appendChild(q(specs[k][0], chips(d, k, specs[k][1], false))); });
+            rg.appendChild(q('Précisions (étendue, mm de déplacement…) ?', inp(d, 'note', 'text')));
+            body.appendChild(fold('Autres signes et précisions', rg, !!(d.note || rest.some(function (k) { return d[k]; }))));
+            if (S.dents.length > 1) body.appendChild(el('button', { type: 'button', class: 'cmi-del', onclick: function () { S.dents.splice(i, 1); openIdx = Math.max(0, i - 1); drawDents(); } }, [icon('close', 14, '2.4'), el('span', { text: 'Retirer cette dent' })]));
+          }
+          d._den = dentition(d.num);
+          paintDent(); dBox.appendChild(det);
+        });
+      }
+      drawDents();
+      w.appendChild(dBox);
+      w.appendChild(el('button', { type: 'button', class: 'btn', onclick: function () { S.dents.push({}); openIdx = S.dents.length - 1; drawDents(); } }, [el('span', { text: '+ Ajouter une dent' })]));
+      w.appendChild(check(S, 'autresSaines', 'Les autres dents examinées ne présentent pas de lésion traumatique visible'));
+      // tissus mous : repliés
       var mousBox = el('div');
       function drawMous() {
         mousBox.textContent = '';
@@ -1602,71 +1687,38 @@
         });
       }
       drawMous();
-      w.appendChild(mousBox);
-      w.appendChild(el('button', { type: 'button', class: 'btn', onclick: function () { S.mous.push({}); drawMous(); } }, [el('span', { text: '+ Ajouter une lésion des tissus mous' })]));
-      w.appendChild(check(S, 'mousNormal', 'Pas de lésion des tissus mous constatée'));
-      // dents
-      w.appendChild(el('h3', { class: 'cmi-h3', text: 'Dents atteintes (une fiche par dent)' }));
-      var dBox = el('div');
-      function drawDents() {
-        dBox.textContent = '';
-        S.dents.forEach(function (d, i) {
-          var card = el('div', { class: 'cmi-card' });
-          var badge = el('span', { class: 'cmi-badge' });
-          var body = el('div', { class: 'cmi-grid' });
-          function paintDent() {
-            var den = dentition(d.num); badge.textContent = den ? 'Dent ' + den : ''; badge.hidden = !den;
-            body.textContent = '';
-            body.appendChild(q('Quelle dent ? (numéro FDI)', el('div', { class: 'cmi-numrow' }, [inp(d, 'num', 'text', 'ex. 11 ou 51', function () { var nd = dentition(d.num); if (nd !== d._den) { d._den = nd; paintDent(); } }), badge])));
-            body.appendChild(q('Quel diagnostic ?', sel(d, 'lesion', K.lesionsDent, 'Choisir la lésion', paintDent)));
-            var L = d.lesion || '';
-            body.appendChild(q('Mobilité ?', chips(d, 'mob', ['Normale', 'Augmentée'], false)));
-            body.appendChild(q('Déplacement de la dent ?', chips(d, 'depl', ['Aucun', 'Extrusion', 'Intrusion', 'Latéral', 'Dent absente'], false)));
-            body.appendChild(q('Saignement du sillon gingival ?', chips(d, 'saign', ['Non', 'Oui'], false)));
-            body.appendChild(q('Couleur de la dent ?', chips(d, 'coul', ['Normale', 'Modifiée (grise, jaune)'], false)));
-            body.appendChild(q('Percussion ?', chips(d, 'perc', ['Normale', 'Douloureuse', 'Son métallique'], false)));
-            if (dentition(d.num) !== 'temporaire') body.appendChild(q('Test au froid ?', chips(d, 'froid', ['Positif', 'Négatif', 'Non testé'], false), 'Dent permanente seulement ; sans valeur sur dent temporaire.'));
-            if (dentition(d.num) === 'permanente') body.appendChild(q('Stade radiculaire ?', chips(d, 'stade', ['Racine immature (apex ouvert)', 'Racine mature (apex fermé)', 'Non évalué'], false)));
-            if (/Fracture/.test(L)) body.appendChild(q('Fragment ?', chips(d, 'frag', ['Fragment conservé', 'Fragment non retrouvé'], false), 'Si non retrouvé : penser à chercher dans la lèvre ou la joue (radiographie des tissus mous).'));
-            if (/Expulsion/.test(L)) body.appendChild(q('Dent conservée comment, et combien de temps hors de la bouche ?', inp(d, 'milieu', 'text', 'ex. lait, 20 min'), 'Dent temporaire : on ne réimplante pas.'));
-            body.appendChild(q('Autres précisions ? (étendue, mm de déplacement…)', inp(d, 'note', 'text')));
-          }
-          d._den = dentition(d.num);
-          card.appendChild(body); paintDent();
-          if (S.dents.length > 1) card.appendChild(el('button', { type: 'button', class: 'cmi-del', onclick: function () { S.dents.splice(i, 1); drawDents(); } }, [icon('close', 14, '2.4'), el('span', { text: 'Retirer cette dent' })]));
-          dBox.appendChild(card);
-        });
-      }
-      drawDents();
-      w.appendChild(dBox);
-      w.appendChild(el('button', { type: 'button', class: 'btn', onclick: function () { S.dents.push({}); drawDents(); } }, [el('span', { text: '+ Ajouter une dent' })]));
-      w.appendChild(check(S, 'autresSaines', 'Les autres dents examinées ne présentent pas de lésion traumatique visible'));
-      w.appendChild(q('Fracture alvéolaire ou trouble de l\'occlusion suspectés ?', inp(S, 'alv', 'text', 'ex. mobilité d\'un bloc de 11 à 21, occlusion normale')));
+      var mb = el('div', null, [check(S, 'mousNormal', 'Pas de lésion des tissus mous constatée'), mousBox, el('button', { type: 'button', class: 'btn', onclick: function () { S.mous.push({}); drawMous(); } }, [el('span', { text: '+ Ajouter une lésion' })])]);
+      w.appendChild(fold('Tissus mous (lèvres, gencive, langue, joue)', mb, false));
+      var ab = q('Fracture alvéolaire ou trouble de l\'occlusion suspectés ?', inp(S, 'alv', 'text', 'ex. mobilité d\'un bloc de 11 à 21, occlusion normale'));
+      w.appendChild(fold('Os alvéolaire et occlusion', ab, false));
       return w;
     }
     function stepExams() {
       var w = el('div');
       w.appendChild(q('Quelles radiographies ont été faites ?', chips(S, 'radios', K.radios, true)));
-      w.appendChild(q('Que montrent-elles ?', ta(S, 'radioRes', 'ex. fracture radiculaire du tiers moyen de 11, pas de signe de lésion périapicale', 3)));
+      w.appendChild(q('Que montrent-elles ?', ta(S, 'radioRes', 'ex. fracture radiculaire du tiers moyen de 11, pas de lésion périapicale', 2)));
       w.appendChild(q('Des photographies ont-elles été prises ?', chips(S, 'photos', ['Oui', 'Non'], false), 'Fortement recommandées : état initial et valeur médico-légale.'));
-      w.appendChild(q('Quels soins ont été réalisés aujourd\'hui ?', chips(S, 'soins', K.soins, true)));
-      w.appendChild(q('Précisions sur les soins ? (produits, durée de contention…)', ta(S, 'soinsNote', 'ex. contention souple 11-21 pour 2 semaines', 3)));
+      var sb = el('div');
+      sb.appendChild(chips(S, 'soins', K.soins, true));
+      sb.appendChild(q('Précisions sur les soins ?', ta(S, 'soinsNote', 'ex. contention souple 11-21 pour 2 semaines', 2)));
+      w.appendChild(fold('Soins réalisés aujourd\'hui', sb, true));
       return w;
     }
     function stepPronostic() {
       var w = el('div');
-      w.appendChild(el('p', { class: 'cmi-note', text: 'Le certificat décrit l\'état initial et ne préjuge pas de l\'évolution. Cochez les réserves à écrire : plus on les cite, mieux le dossier est protégé si une complication survient plus tard.' }));
+      if (!S._resInit) { S._resInit = true; S.reserves = K.reserves.slice(); }
+      w.appendChild(el('p', { class: 'cmi-note', text: 'Le certificat décrit l\'état initial et ne préjuge pas de l\'évolution. Les réserves sont pré-cochées : décochez celles qui ne s\'appliquent pas.' }));
       w.appendChild(check(S, 'suivi', 'Un suivi clinique et radiographique est prévu, selon le calendrier propre à chaque lésion'));
       w.appendChild(q('Précisions sur le suivi ?', inp(S, 'suiviNote', 'text', 'ex. prochain contrôle dans 1 semaine')));
-      var rBox = el('div');
-      w.appendChild(q('Quelles réserves sur l\'évolution ?', rBox));
+      var rBox = el('div'), cnt;
       K.reserves.forEach(function (r) {
         var cb = el('input', { type: 'checkbox' }); cb.checked = S.reserves.indexOf(r) >= 0;
-        cb.addEventListener('change', function () { var j = S.reserves.indexOf(r); if (cb.checked && j < 0) S.reserves.push(r); if (!cb.checked && j >= 0) S.reserves.splice(j, 1); });
+        cb.addEventListener('change', function () { var j2 = S.reserves.indexOf(r); if (cb.checked && j2 < 0) S.reserves.push(r); if (!cb.checked && j2 >= 0) S.reserves.splice(j2, 1); if (cnt) cnt.textContent = String(S.reserves.length); });
         rBox.appendChild(el('label', { class: 'cmi-check' }, [cb, el('span', { text: r })]));
       });
-      w.appendChild(el('button', { type: 'button', class: 'btn', onclick: function () { S.reserves = K.reserves.slice(); draw(); } }, [icon('check', 16, '2.4'), el('span', { text: 'Tout cocher' })]));
-      w.appendChild(q('Incapacité (ITT) ? Facultatif', inp(S, 'itt', 'text', 'ex. à ne remplir que si le praticien peut l\'évaluer'), 'L\'ITT relève avant tout du médecin : ne la mentionner que si vous êtes en mesure de l\'évaluer.'));
+      var rf = fold('Réserves sur l\'évolution', rBox, false, S.reserves.length); cnt = rf.querySelector('.cnt');
+      w.appendChild(rf);
+      w.appendChild(fold('Incapacité (ITT), facultatif', q('Durée éventuelle ?', inp(S, 'itt', 'text', 'à ne remplir que si le praticien peut l\'évaluer'), 'L\'ITT relève avant tout du médecin : ne la mentionner que si vous êtes en mesure de l\'évaluer.'), false));
       return w;
     }
 
@@ -1946,7 +1998,7 @@
     DISCIPLINES.forEach(function (d, i) {
       var col = el('div', { class: 'mega-col' }, [el('a', { class: 'mega-head', href: '#/' + d.id }, [discIco(d.id, 'mega-ico'), el('span', null, [el('i', { text: pad2(i + 1) }), document.createTextNode(d.nom)])])]);
       var list = el('ul');
-      d.protocoles.forEach(function (p) { list.appendChild(el('li', null, [el('a', { href: '#/' + d.id + '/' + p.id, text: p.titre })])); });
+      d.protocoles.forEach(function (p) { list.appendChild(el('li', null, [el('a', { href: '#/' + d.id + '/' + p.id, title: p.titre, text: p.titre })])); });
       col.appendChild(list); grid.appendChild(col);
     });
     $mega.appendChild(grid);

@@ -5,10 +5,10 @@
 // Contenu à faire valider par l'encadrant.
 window.CMI = {
   mecanismes: ["Chute", "Choc contre un objet ou un meuble", "Accident de sport", "Accident de la voie publique (vélo, trottinette, route)", "Coup ou agression déclarés", "Mastication d'un corps dur", "Autre"],
-  lesionsDent: [
-    "Fêlure de l'émail", "Fracture de l'émail", "Fracture amélo-dentinaire sans exposition pulpaire", "Fracture amélo-dentinaire avec exposition pulpaire",
-    "Fracture corono-radiculaire sans exposition pulpaire", "Fracture corono-radiculaire avec exposition pulpaire", "Fracture radiculaire",
-    "Commotion", "Subluxation", "Luxation extrusive", "Luxation latérale", "Luxation intrusive", "Expulsion (avulsion)"
+  lesionGroupes: [
+    { t: "Fracture de la couronne", items: ["Fêlure de l'émail", "Fracture de l'émail", "Fracture amélo-dentinaire sans exposition pulpaire", "Fracture amélo-dentinaire avec exposition pulpaire"] },
+    { t: "Fracture avec la racine", items: ["Fracture corono-radiculaire sans exposition pulpaire", "Fracture corono-radiculaire avec exposition pulpaire", "Fracture radiculaire"] },
+    { t: "Luxation (dent ébranlée ou déplacée)", items: ["Commotion", "Subluxation", "Luxation extrusive", "Luxation latérale", "Luxation intrusive", "Expulsion (avulsion)"] }
   ],
   siegesMous: ["Lèvre supérieure", "Lèvre inférieure", "Gencive", "Muqueuse jugale (joue)", "Langue", "Frein labial", "Palais", "Plancher buccal", "Menton / peau"],
   naturesMous: ["Contusion, ecchymose", "Abrasion", "Plaie linéaire", "Plaie avec perte de substance", "Lacération", "Hématome", "Œdème"],
