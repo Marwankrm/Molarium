@@ -1177,3 +1177,12 @@ li.has-img>.li-body>ul{margin-top:4px}
 .av-svg .a-knot{transform-origin:320px 206px}
 @media (max-width:600px){.av-hint{display:none}.av-tag{font-size:.72rem}}
 @media (max-width:600px){.av-svg .av-labels{font-size:16px}.av-svg .av-inspect text{font-size:14px}}
+
+/* Carte d'accès à l'animation, dans l'en-tête de fiche */
+.anim-card{display:flex;align-items:center;gap:14px;margin-top:16px;padding:14px 18px;border-radius:16px;background:#fff;color:var(--ink);text-decoration:none;box-shadow:0 14px 30px -18px rgba(0,0,0,.55)}
+.anim-card:hover{box-shadow:0 0 0 3px #7fe0ec}
+.anim-ico{display:inline-grid;place-items:center;width:46px;height:46px;flex:none;border-radius:50%;background:var(--brand);color:#fff}
+.anim-txt{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.anim-txt b{font-size:1.02rem}
+.anim-txt small{color:var(--muted);font-size:.84rem;line-height:1.35}
+.anim-card>svg{color:var(--brand);flex:none}

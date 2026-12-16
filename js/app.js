@@ -519,7 +519,8 @@
     bandIn.appendChild(el('div', { class: 'page-head', style: colorStyle(d) }, [
       el('p', { class: 'kicker', text: d.nom + ' · Fiche ' + pad2(pi) + '/' + pad2(d.protocoles.length) }),
       el('h1', { text: p.titre }),
-      el('div', { class: 'chips' }, chips), el('div', { class: 'actions' }, actions)
+      el('div', { class: 'chips' }, chips), el('div', { class: 'actions' }, actions),
+      (p.anim && window.renderAvulsionAnim) ? el('a', { class: 'anim-card', href: '#/animation/' + p.anim }, [el('span', { class: 'anim-ico' }, [icon('play', 22)]), el('span', { class: 'anim-txt' }, [el('b', { text: 'Animation pas à pas' }), el('small', { text: 'Les temps de l\'acte en coupe, animés : anesthésie, luxation, extraction, suture' })]), icon('arrow', 18)]) : null
     ]));
 
     // sections
