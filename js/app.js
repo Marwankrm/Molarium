@@ -504,6 +504,7 @@
     if (p.etapes && p.etapes.length) {
       actions.unshift(el('button', { class: 'btn primary', type: 'button', onclick: function () { var b = document.querySelector('.soin-launch'); if (b) b.click(); } }, [icon('play', 18), el('span', { text: 'Mode soin' })]));
     }
+    if (p.anim && window.renderAvulsionAnim) actions.unshift(el('a', { class: 'btn', href: '#/animation/' + p.anim }, [icon('play', 18), el('span', { text: 'Voir l\'animation pas à pas' })]));
     if (p.cmi && window.CMI) actions.unshift(el('a', { class: 'btn', href: '#/cmi' }, [icon('clip', 18), el('span', { text: 'Rédiger le certificat médical initial' })]));
     if (p.patient && window.CONSEILS) actions.unshift(el('a', { class: 'btn', href: '#/conseils/' + p.patient }, [icon('clip', 18), el('span', { text: 'Conseils post-opératoires (à imprimer)' })]));
     actions.push(el('button', { class: 'btn', type: 'button', onclick: function () { window.print(); } }, [icon('print', 18), el('span', { text: 'Imprimer / PDF' })]));
@@ -1459,6 +1460,21 @@
     frag.appendChild(el('div', { class: 'wrap' }, [body])); mount(frag, true);
   }
 
+  // ---------- animation pas à pas (essai : avulsion dentaire simple) ----------
+  function renderAnim(id) {
+    if (!window.renderAvulsionAnim) return renderNotFound();
+    setTitle('Animation : avulsion dentaire simple'); setDisc(null); refreshChrome(null, null);
+    var wrap = el('div', { class: 'wrap av-page' });
+    wrap.appendChild(crumbs([{ href: '#/', label: 'Accueil' }, { href: '#/chirurgie/avulsion-simple', label: 'Avulsion dentaire simple' }, { label: 'Animation' }]));
+    wrap.appendChild(el('h1', { class: 'pt-h1', text: 'Avulsion dentaire simple, pas à pas' }));
+    wrap.appendChild(el('p', { class: 'pt-lead', text: 'Les six temps de l\'avulsion en coupe, animés. Avancez à votre rythme ou lancez la lecture automatique.' }));
+    var host = el('div', { class: 'av' });
+    wrap.appendChild(host);
+    wrap.appendChild(el('p', null, [el('a', { class: 'btn', href: '#/chirurgie/avulsion-simple' }, [icon('book', 18), el('span', { text: 'Voir la fiche complète' })])]));
+    window.renderAvulsionAnim(host);
+    mount(wrap);
+  }
+
   // ---------- aide à la rédaction du certificat médical initial (traumatologie) ----------
   function renderCMI() {
     var K = window.CMI; if (!K) return renderNotFound();
@@ -2010,7 +2026,7 @@
   $navDisc.addEventListener('focusout', function (e) { if (!$navDisc.contains(e.relatedTarget)) openMega(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') openMega(false); });
   function markNav() {
-    var h = location.hash || '#/', which = (h === '#/' || h === '#' || h === '') ? 'home' : /^#\/materiaux/.test(h) ? 'materiaux' : /^#\/conseils/.test(h) ? 'conseils' : /^#\/depistage/.test(h) ? 'depistage' : /^#\/cmi/.test(h) ? '' : /^#\/favoris/.test(h) ? 'favoris' : (/^#\/recherche/.test(h) ? '' : 'disc');
+    var h = location.hash || '#/', which = (h === '#/' || h === '#' || h === '') ? 'home' : /^#\/materiaux/.test(h) ? 'materiaux' : /^#\/conseils/.test(h) ? 'conseils' : /^#\/depistage/.test(h) ? 'depistage' : /^#\/cmi|^#\/animation/.test(h) ? '' : /^#\/favoris/.test(h) ? 'favoris' : (/^#\/recherche/.test(h) ? '' : 'disc');
     Array.prototype.forEach.call(document.querySelectorAll('#mainnav [data-nav]'), function (n) { n.classList.toggle('on', n.getAttribute('data-nav') === which); });
   }
   buildMega();
@@ -2099,6 +2115,7 @@
     if (parts[0] === 'depistage') return renderDepistage();
     if (parts[0] === 'conseils') return renderConseils(parts[1]);
     if (parts[0] === 'cmi') return renderCMI();
+    if (parts[0] === 'animation') return renderAnim(parts[1]);
     if (parts[0] === 'materiaux') { renderMateriaux(); if (parts[1]) setTimeout(function () { var dd = document.getElementById('mat-' + parts[1]); if (dd) { dd.setAttribute('open', ''); dd.scrollIntoView({ block: 'start' }); } }, 80); return; }
     var d = findDisc(parts[0]);
     if (!d) return renderNotFound();

@@ -44,6 +44,7 @@ window.DISCIPLINES.push({
     {
       id: "avulsion-simple",
       patient: "avulsion-simple",
+      anim: "avulsion",
       titre: "Avulsion dentaire simple",
       resume: "Avulsion d'une dent sur arcade ou d'une racine résiduelle en une séance : chlorhexidine, anesthésie, luxation, avulsion, irrigation, hémostase et suture.",
       duree: "1 séance, 20 à 30 min",
