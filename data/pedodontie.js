@@ -19,7 +19,7 @@ var CPP_CHOIX = {
 // Contrôles à prévoir après un traumatisme (IADT 2020).
 var TRAUMA_SUIVI = {
   titre: "Contrôles à prévoir selon le traumatisme", court: "Calendrier des contrôles", icone: "tooth",
-  intro: "Calendrier proposé par l'IADT 2020. **S** = dépose de la contention. Si une lésion des tissus durs s'associe à une luxation, on suit le calendrier de la luxation. Les durées de contention figurent dans les étapes.",
+  intro: "Calendrier proposé par l'IADT 2020. **S** = dépose de la contention. Si une lésion des tissus durs s'associe à une luxation, on suit le calendrier de la luxation. Les durées de contention figurent dans les étapes. **Luxations de dent permanente** : l'AAE 2026 propose un suivi un peu plus soutenu (2 semaines, 4 semaines, 6-8 semaines, 3 mois, 6 mois, 1 an, puis chaque année pendant au moins 5 ans), y compris pour la commotion et la subluxation (calendrier IADT : voir le tableau).",
   table: {
     cols: ["Traumatisme", "Dent temporaire", "Dent permanente immature"],
     rows: [
@@ -806,21 +806,23 @@ window.DISCIPLINES.push({
     {
       id: "traumatologie-urgence",
       titre: "Traumatologie dentaire en urgence : dent temporaire et dent permanente immature",
-      resume: "Conduite à tenir devant un traumatisme dentaire de l'enfant : examen, imagerie, puis traitement d'urgence selon la dent (temporaire ou permanente à apex ouvert) et le type de lésion, avec les contrôles à prévoir. Recommandations IADT 2020.",
+      resume: "Conduite à tenir devant un traumatisme dentaire de l'enfant : urgence médicale écartée, consentement, examen, imagerie, certificat médical initial, puis traitement d'urgence selon la dent (temporaire ou permanente à apex ouvert) et le type de lésion, avec les contrôles à prévoir. D'après le cours de traumatologie (Dr Hainot) et l'IADT 2020.",
       duree: "30 à 60 min",
       niveau: "Étudiant encadré",
       statut: "brouillon",
-      sourceType: "Recommandations IADT 2020 (dentition temporaire, fractures et luxations, avulsion) – à valider par le service",
+      sourceType: "Cours de traumatologie de la dent temporaire et de la dent permanente (Dr Hainot, UE1-EC1, 2026-2027), d'après l'IADT 2020, l'ESE 2021, l'EAPD 2025, l'AAE 2026 et la HAS 2026 – à valider par le service",
       maj: "2026-12",
       annexes: [TRAUMA_SUIVI],
       variantes: { question: "Quelle dent est traumatisée ?", aide: "Les étapes affichées s'adaptent à votre choix.", options: [
-        { id: "temporaire", titre: "Dent temporaire", sous: "Observer le plus souvent, ne jamais réimplanter, protéger le germe", cas: ["Dent temporaire"] },
+        { id: "temporaire", titre: "Dent temporaire", sous: "Ne pas se précipiter : préserver le germe, ne jamais réimplanter", cas: ["Dent temporaire"] },
         { id: "permanente", titre: "Dent permanente immature", sous: "Apex ouvert : préserver la pulpe, réimplanter l'avulsée sans attendre", cas: ["Dent permanente immature (apex ouvert)"] }
       ] },
       hopital: [
-        "**Contention souple** : fil passif de 0,4 mm au plus collé au composite, ou fil de nylon : produits du service [[à préciser]]",
-        "**Biodentine** (Septodont) : coiffage ou pulpotomie partielle d'une dent permanente immature (l'IADT cite les silicates de calcium non colorants)",
+        "**Contention souple** : fil d'acier passif de 0,4 mm au plus collé au composite, ou fil de nylon : produits du service [[à préciser]]",
+        "**Biodentine** (Septodont) : coiffage ou pulpotomie sur dent temporaire et sur dent permanente immature",
+        "**IRM** : encore utilisé au service pour la pulpotomie de la **dent temporaire** (cours) ; **jamais sur une dent permanente** au contact de la pulpe",
         "**Restauration provisoire ou définitive** : Fuji II LC, Ionofil Molar AC, Tetric EvoFlow",
+        "**Suspicion de maltraitance au CHU Dijon** : prévenir un senior et contacter l'**UAPED**",
         "**Validation par l'encadrant** : avant de repositionner une dent ou de poser une contention",
         "**Équipe d'orientation** pour les lésions complexes et le suivi à long terme [[à préciser]]"
       ],
@@ -830,187 +832,241 @@ window.DISCIPLINES.push({
         { t: "**Dent permanente immature** : racine non terminée, apex ouvert", sub: ["Mêmes lésions que ci-dessus", "L'enjeu est de **préserver la pulpe** pour que la racine continue de se former"] }
       ],
       contreIndications: [
-        { t: "**Signes de gravité générale** : urgence médicale avant tout soin dentaire", sub: ["Perte de connaissance, vomissements, somnolence, céphalées", "Plaie importante, suspicion de fracture de la face"] },
+        { t: "**Urgence médicale** : à traiter avant tout soin dentaire (15 ou 112)", sub: [
+          "Perte de connaissance, confusion, convulsion, vomissements répétés après un choc crânien, céphalée importante ou croissante, comportement inhabituel",
+          "Difficulté respiratoire ou suspicion d'inhalation d'une dent ou d'un fragment",
+          "Hémorragie importante non contrôlée, plaie importante, traumatisme facial majeur ou mécanisme à haute énergie, otorragie ou écoulement par le nez ou l'oreille"
+        ] },
         "**Dent ou fragment non retrouvé** : le chercher (lèvre, joue, nez), puis orienter vers les urgences médicales en cas de doute d'ingestion ou d'inhalation, surtout s'il y a des signes respiratoires",
-        "**Récit qui ne correspond pas aux lésions** : suspicion de maltraitance, orientation selon le protocole local",
         "**Avulsion d'une dent temporaire** : ne **jamais** la réimplanter",
+        "**Impact sur le menton** avec douleur devant l'oreille, limitation ou déviation de l'ouverture, malocclusion nouvelle : suspicion de fracture condylienne, avis maxillo-facial et imagerie adaptée",
         "**Lésions multiples ou complexes**, enfant très anxieux : adresser dans les jours qui suivent à une équipe habituée aux traumatismes de l'enfant"
       ],
       materiel: [
         "Gants, aspiration, sérum physiologique",
-        "**Radiographies** : capteur de taille 0 (ou film occlusal), tablier plombé, collier thyroïdien",
+        "**Radiographies** : capteur de taille 0 (ou capteur de taille 2 pour un cliché occlusal), angulateur ; **tablier plombé** pour le parent qui tient l'enfant ; collier thyroïdien si la thyroïde ne peut pas être exclue du faisceau",
+        "**Appareil photo** : photographies extra-orales et intra-orales",
         { t: "**Test de sensibilité** au froid", v: "permanente" },
-        "**Anesthésie locale** (sans vasoconstricteur pour une réimplantation)",
+        "**Anesthésie locale** (sans vasoconstricteur de préférence pour une réimplantation)",
         "**Contention souple** : fil passif de 0,4 mm au plus ou fil de nylon, mordançage, adhésif et composite",
         "Sutures, ciseaux, pince",
-        "**Biodentine**, verre ionomère, composite fluide (**Tetric EvoFlow**), digue"
+        "**Biodentine**, verre ionomère, composite fluide (**Tetric EvoFlow**), digue",
+        "**Certificat médical initial** (CMI)"
       ],
       alertes: [
         "**Avulsion d'une dent permanente** : urgence absolue, **réimplanter sans attendre** (si possible sur place par un proche). Une **dent temporaire** ne se réimplante **jamais** (risque d'inhalation, atteinte du germe).",
-        "**Dent temporaire** : l'**observation** est souvent la meilleure option en urgence. Éviter l'extraction au premier rendez-vous (anxiété, lésion du germe) sauf risque d'ingestion ou d'inhalation.",
-        "**Extraction immédiate d'une dent temporaire intrusée ou luxée vers le germe** : **n'est plus recommandée** (IADT 2020) : la dent intrusée se ré-érupte souvent seule.",
+        "**Dent temporaire** : objectifs = **préserver le germe**, **ne pas être iatrogène**, **ne pas traumatiser l'enfant de plus**. L'**abstention** et le suivi sont souvent la meilleure option en urgence, sauf risque d'ingestion ou d'inhalation, ou gêne occlusale importante : **il est parfois urgent d'attendre**. Ne pas vouloir tout sauver.",
+        "**Extraction immédiate d'une dent temporaire intrusée ou luxée vers le germe** : **n'est plus recommandée** : la dent se ré-érupte souvent seule, l'extraction peut léser le germe et rien ne prouve qu'elle réduise les séquelles.",
         "**Dent permanente immature** : **pas de traitement canalaire d'emblée**. La pulpe peut se revasculariser, la racine continue alors de se former ; on traite seulement si nécrose et infection sont avérées.",
-        "**Avertir les parents** des risques pour la dent permanente (intrusion, avulsion, fracture alvéolaire) et le noter dans le dossier.",
-        { t: "**Médicaments**", sub: [
-          "**Luxations de dent temporaire** : pas d'antibiotique systémique d'office, à l'appréciation du praticien si plaies associées ou terrain",
-          "**Avulsion permanente** : antibiotique systémique, amoxicilline ou pénicilline en première intention, dose selon l'âge et le poids ; **doxycycline déconseillée avant 12 ans** (coloration des dents)",
-          "**Tétanos** : vérifier la vaccination ; en cas de doute, médecin dans les 48 h"
+        "**Test de sensibilité** : seulement sur **dent permanente** (même immature), pour avoir un état de référence. **Positif : bon signe. Négatif : ne prouve pas la nécrose** (dent immature, sidération pulpaire après luxation). Sur **dent temporaire**, il est **peu fiable et non recommandé**.",
+        { t: "**Suspicion de maltraitance**", sub: [
+          "Signes d'alerte : récit absent, vague, changeant ou discordant ; mécanisme incompatible avec les lésions ou l'âge de l'enfant ; retard de consultation, accidents répétés ; lésions multiples ou inhabituelles ; lésion du frein labial d'un nourrisson non mobile ; traumatismes dentaires multiples",
+          "Aucun signe isolé ne permet de conclure. **Le chirurgien-dentiste n'a pas à prouver** la maltraitance : des éléments qui la font présumer justifient la transmission, autorisée par la loi, sans engager sa responsabilité si elle est faite de bonne foi",
+          "**Enfant en danger ou en risque, sans danger immédiat** : information préoccupante à la CRIP. **Doute sur la conduite** : avis de la CRIP ou 119. **Danger imminent** : signalement au procureur de la République, copie à la CRIP. **Urgence médicale ou vitale** : 15. **Menace sécuritaire immédiate** : 17 ou 112",
+          "Ne pas entrer en confrontation avec l'accompagnant ; décrire les lésions et noter les propos entre guillemets. **Au CHU Dijon : prévenir un senior et contacter l'UAPED**"
         ] },
-        "**Radiographies** : seulement celles qui changent la décision (principe ALARA) ; le CBCT est rarement indiqué chez le jeune enfant.",
-        "**Consentement** des représentants légaux."
+        { t: "**Médicaments**", sub: [
+          "**Douleur** : **paracétamol 15 mg/kg par prise**, toutes les 6 h si besoin, sans dépasser **60 mg/kg par jour** ; un antalgique de palier 1 suffit le plus souvent",
+          "**Luxations de dent temporaire** : pas d'antibiotique systémique d'office ; à l'appréciation du praticien si plaies des tissus mous, chirurgie importante ou terrain à risque infectieux (contacter le pédiatre en cas de doute)",
+          "**Avulsion permanente** : **plus d'antibioprophylaxie systématique** chez le patient de la population générale (HAS 2026, EAPD 2025) ; l'IADT 2020 et l'ESE 2018 la recommandent encore, l'AAE 2026 décide au cas par cas. **Indiquée** si risque infectieux augmenté, plaie très souillée ou contaminée, morsure de mammifère, plaies sévères des tissus mous ou contexte médical particulier : **pénicilline adaptée à l'âge et au poids** (7 jours d'après l'AAE). **Pas de doxycycline** en première intention (cycline interdite avant 8 à 12 ans, pas de place dans le protocole français)",
+          "**Tétanos** : vérifier le carnet et l'état de la plaie. Enfant à jour : rien. **Non à jour, plaie mineure et propre : une dose de vaccin** contenant la valence tétanique, rapidement. **Non à jour, plaie majeure ou souillée de terre : avis médical urgent** (vaccin et immunoglobulines)"
+        ] },
+        "**Radiographies** : seulement celles qui changent la décision (principe ALARA) ; la panoramique n'est pas systématique (elle sert à chercher une fracture condylienne ou mandibulaire) ; le CBCT est rarement indiqué chez le jeune enfant.",
+        "**Consentement du représentant légal** et **certificat médical initial** (CMI) systématique : voir le Temps 1. L'urgence ne doit pas retarder les soins urgents si le consentement ne peut pas être recueilli à temps ; les démarches sont tracées dans le dossier."
       ],
       etapes: [
-        { cas: "Pour toutes les dents", titre: "Temps 1 – Accueil, anamnèse et examen", details: [
-          { t: "**Rassurer l'enfant** et ses parents", sub: ["Antalgique (ibuprofène ou paracétamol) si douleur", "Gestion de l'anxiété : voir [la fiche MEOPA](#/pedodontie/meopa)"] },
+        { cas: "Pour toutes les dents", titre: "Temps 1 – Accueil, urgence médicale, anamnèse et examen", details: [
+          { t: "**Écarter d'abord une urgence médicale**", sub: ["Traumatisme crânien ou facial, détresse respiratoire ou suspicion d'inhalation, hémorragie importante : **15 ou 112**", "Au téléphone : âge, circonstances, dent de lait ou permanente, état général, dent ou fragment retrouvé, toux brutale ou sifflement (inhalation)"] },
+          { t: "**Rassurer l'enfant** et ses parents", sub: ["Ne pas culpabiliser : un traumatisme arrive à beaucoup d'enfants, le plus souvent à la maison", "Dans la majorité des cas, la dent permanente ne garde aucune séquelle ; informer **sans minimiser**", "Antalgique si douleur : **paracétamol 15 mg/kg**, 60 mg/kg par jour au plus", "Gestion de l'anxiété : voir [la fiche MEOPA](#/pedodontie/meopa) ; approche progressive, limiter l'attente en salle d'attente"] },
+          { t: "**Consentement**", sub: ["Identifier le **représentant légal**, recueillir son consentement, associer l'enfant selon sa maturité", "Si le consentement ne peut pas être recueilli à temps, l'urgence ne retarde pas les soins urgents ; tracer dans le dossier"] },
           { t: "**Anamnèse**", sub: [
-            "Quand, où et comment l'accident est arrivé ; **le récit correspond-il aux lésions ?**",
-            "**Perte de connaissance, vomissements, céphalées** : évaluation médicale",
+            "**Date, heure, lieu, mécanisme** du choc, circonstances (tiers impliqué ?) ; **le récit correspond-il aux lésions ?** (voir « Suspicion de maltraitance »)",
+            "Signes généraux depuis le choc, retentissement fonctionnel : l'enfant a-t-il pu manger, a-t-il repris la tétine, saignement abondant ou persistant ?",
             "Maladie générale (cardiopathie à risque d'endocardite), allergies, vaccination antitétanique",
-            "Dent ou fragment retrouvé ? Temps passé hors de la bouche et **milieu de conservation** (avulsion)"
+            "Dent ou fragment retrouvé ? Temps passé hors de la bouche et **milieu de conservation** (avulsion)",
+            "Parents stressés, récit incomplet : à cet âge, l'enfant confond souvent douleur et gêne"
           ] },
-          { t: "**Examen extra-oral et intra-oral**", sub: [
-            "Plaies de la lèvre, de la joue, de la gencive (**fragment dentaire possiblement inclus**)",
-            "Occlusion, mobilité, position et couleur des dents, douleur à la percussion, saignement du sulcus",
-            { t: "**Dent permanente** : test de sensibilité au froid, pour avoir un état de référence ; l'absence de réponse au début est fréquente après un traumatisme et ne prouve pas la nécrose", v: "permanente", soin: "Test de sensibilité au froid, pour avoir un état de référence ; l'absence de réponse au début est fréquente après un traumatisme et ne prouve pas la nécrose" }
+          { t: "**Examen cranio-facial et des tissus mous**", sub: [
+            "Du général au particulier ; ne pas se limiter à la dent traumatisée",
+            "**Menton** touché : chercher une fracture condylienne (douleur devant l'oreille, ouverture limitée ou déviée, asymétrie, malocclusion nouvelle)",
+            "**Palper** (mobilité de la dent et de l'os alvéolaire) ; examiner l'occlusion : une interférence peut orienter vers l'extraction",
+            "Lèvres, joues, langue, plancher, palais, gencive, freins : abrasion, plaie, hématome, œdème, corps étranger ; **irriguer** au sérum physiologique et éliminer les débris",
+            "Dent ou fragment manquant : ingestion, inhalation, impaction, expulsion, fragment dans la lèvre (radiographie des tissus mous)"
+          ] },
+          { t: "**Examen de la dent**", sub: [
+            "Occlusion, mobilité, position et couleur, douleur à la percussion (le plus souvent positive juste après le choc ; un son métallique évoque une ankylose), saignement du sulcus",
+            { t: "**Dent permanente** : test de sensibilité au froid, pour avoir un état de référence ; positif = bon signe, négatif = ne prouve pas la nécrose", v: "permanente", soin: "Test de sensibilité au froid, pour avoir un état de référence ; positif = bon signe, négatif = ne prouve pas la nécrose" },
+            { t: "**Dent temporaire** : pas de test de sensibilité (peu fiable, non recommandé)", v: "temporaire", soin: "Pas de test de sensibilité (peu fiable, non recommandé)" }
+          ] },
+          { t: "**Photographies** extra-orales et intra-orales", sub: ["Fortement recommandées : état initial, suivi des tissus mous et de la couleur, valeur médico-légale"] },
+          { t: "**Certificat médical initial (CMI)**", sub: [
+            "À rédiger **systématiquement** : lésions décrites de façon précise et objective, soins réalisés et prévisibles, **réserves pronostiques** (surtout pour la dent permanente en développement)",
+            "Circonstances et doléances rapportées entre guillemets, sans conclure sur la responsabilité d'un tiers",
+            "**Le remettre au représentant légal** et en conserver un double"
           ] }
-        ], materiel: ["gants", "sérum physiologique", { t: "test au froid", v: "permanente" }], validation: "l'examen" },
+        ], materiel: ["gants", "sérum physiologique", { t: "test au froid", v: "permanente" }, "appareil photo", "certificat médical initial"], validation: "l'examen" },
         { cas: "Pour toutes les dents", titre: "Temps 2 – Imagerie et diagnostic", details: [
-          { t: "**Dent temporaire**", v: "temporaire", soin: "**Radiographie** rétro-alvéolaire ou occlusale", sub: ["Capteur de taille 0, technique du parallélisme, ou cliché occlusal", "Pas de radiographie pour une fracture de l'émail ou une commotion"] },
-          { t: "**Dent permanente**", v: "permanente", soin: "**Radiographies**", sub: ["Un cliché périapical parallèle, plus deux clichés sous d'autres incidences (verticale ou horizontale) et un cliché occlusal selon la lésion", "CBCT seulement si les clichés ne suffisent pas à planifier le traitement (fracture radiculaire ou corono-radiculaire)"] },
+          { t: "**Dent temporaire**", v: "temporaire", soin: "**Radiographie** rétro-alvéolaire ou occlusale", sub: ["Rétro-alvéolaire (capteur de taille 0, technique du parallélisme) **ou** occlusale (capteur de taille 2)", "Pas de radiographie pour une fracture de l'émail ou une commotion typique et isolée", "Si une radiographie de suivi est prévue : technique reproductible (angulateur, collimation rectangulaire)"] },
+          { t: "**Dent permanente**", v: "permanente", soin: "**Radiographies**", sub: ["IADT 2020 : un cliché rétro-alvéolaire parallèle plus deux clichés sous d'autres incidences (verticale ou horizontale) et un cliché occlusal selon la lésion ; AAE 2026 : trois clichés rétro-alvéolaires parallèles et un occlusal", "Angulateur pour la reproductibilité ; sur dent immature, la radiographie montre aussi un défaut d'édification radiculaire", "CBCT seulement si les clichés ne suffisent pas à planifier le traitement (fracture radiculaire ou corono-radiculaire, luxation latérale)"] },
           { t: "**Radiographie des tissus mous** si un fragment est suspecté dans la lèvre ou la joue" },
-          { t: "**Poser le diagnostic** pour chaque dent", sub: ["Lésion des tissus durs (fracture) et du parodonte (luxation), souvent associées", { t: "Dent temporaire : position de la racine par rapport au **germe** de la dent permanente", v: "temporaire" }] }
+          { t: "**Radioprotection**", sub: ["Justifier chaque cliché, éviter les reprises", "Parent qui tient l'enfant : hors du faisceau, avec un **tablier plombé**", "Collier thyroïdien non systématique : si la thyroïde ne peut pas être exclue du faisceau"] },
+          { t: "**Poser le diagnostic** pour chaque dent", sub: ["Lésion des tissus durs (fracture) et du parodonte (luxation), souvent associées ; une fracture coronaire peut cacher une commotion ou une subluxation", "Blessure combinée (fracture et luxation) : le risque de nécrose augmente, **suivre le calendrier de la luxation**", { t: "Dent temporaire : position de la racine par rapport au **germe** de la dent permanente (clichés sous plusieurs angulations pour apprécier le sens du déplacement)", v: "temporaire" }] }
         ], materiel: ["radiographies", "tablier plombé"], validation: "le diagnostic" },
 
         { cas: "Dent temporaire", titre: "Temps 3 – Fractures", details: [
-          { t: "**Émail seul**", sub: ["Régulariser les bords tranchants", "Pas de radiographie ni de suivi"] },
-          { t: "**Émail et dentine**, sans exposition de la pulpe", sub: ["Recouvrir la dentine exposée de verre ionomère ou de composite", "La perte de substance peut être restaurée au composite tout de suite ou plus tard"] },
-          { t: "**Pulpe exposée**", sub: [
-            "Conserver la pulpe par **pulpotomie partielle** : voir [la fiche Pulpotomie sur dent temporaire](#/pedodontie/pulpotomie-temporaire) ; pulpotomie cervicale si l'exposition est large",
-            "Selon la maturité et la coopération de l'enfant ; souvent **aucun traitement en urgence** si une orientation rapide (quelques jours) est possible"
+          { t: "**Émail seul**", sub: ["Abstention, ou polissage en cas de bord coupant ou de gêne ; restauration de l'éclat de l'émail seulement en cas de demande esthétique (les parents sont souvent plus demandeurs que l'enfant)", "Pas de radiographie ni de suivi systématiques"] },
+          { t: "**Émail et dentine**, sans exposition de la pulpe", sub: ["**Recouvrir toute la dentine exposée** de composite ou de verre ionomère (CVI ou CVIMAR) ; le choix dépend de l'isolation possible, de la proximité de la pulpe et de la coopération", "Examiner la profondeur de la fracture pour exclure une exposition pulpaire", "Le collage du fragment n'est pas la stratégie citée par l'IADT pour la dent temporaire", "Radiographie initiale facultative ; contrôle clinique à 6-8 semaines"] },
+          { t: "**Fracture avec exposition pulpaire** : **on réalise toujours un geste** (pas d'abstention)", sub: [
+            "**Pulpotomie partielle** (dent restaurable et vitale), sous champ opératoire : hémostase, coiffage direct par ciment bioactif (**Biodentine**, MTA), voire CVI/CVIMAR, composite ou hydroxyde de calcium ; **IRM** encore utilisé au service. Voir [la fiche Pulpotomie sur dent temporaire](#/pedodontie/pulpotomie-temporaire)",
+            "**Pulpotomie cervicale** si l'exposition est plus importante (dent restaurable et vitale)",
+            "**Pulpectomie** si la préservation pulpaire n'est pas indiquée, la dent restaurable, le stade radiculaire et la coopération suffisants : ciment résorbable (oxyde de zinc-iodoforme-Ca(OH)₂ type Endoflas, eugénol, Ca(OH)₂-iodoforme type Vitapex)",
+            "**Avulsion** si la dent n'est pas restaurable ou si le rapport bénéfice-risque d'un traitement pulpaire est défavorable",
+            "Choix selon la restaurabilité, la vitalité et l'hémostase, le stade radiculaire et le délai avant l'exfoliation, la coopération et la possibilité de suivi. **Ne pas vouloir tout sauver** : quel bénéfice d'une pulpectomie mal réalisée, dans les hurlements, qui finit en extraction ?"
           ] },
           { t: "**Fracture corono-radiculaire**", sub: [
-            "Souvent aucun traitement en urgence si adressage rapide",
-            "Sinon, retirer le fragment mobile, puis restaurer si la dent est conservable (verre ionomère, pulpotomie ou traitement canalaire si pulpe exposée)",
-            "Dent non conservable : extraire les fragments mobiles **sans léser le germe**, laisser un fragment radiculaire ferme ou extraire la dent entière"
+            "**Retirer le fragment mobile**, puis évaluer la restaurabilité",
+            "Sans exposition pulpaire, dent restaurable : couvrir la dentine exposée au **CVI**, puis restauration coronaire",
+            "Avec exposition pulpaire, dent restaurable : pulpotomie partielle, pulpotomie cervicale ou pulpectomie (mêmes critères que ci-dessus)",
+            "Dent non restaurable : **extraction** ; un fragment radiculaire apical ferme peut être laissé en place, sans léser le germe"
           ] },
           { t: "**Fracture radiculaire**", sub: [
-            "Fragment coronaire non déplacé : aucun traitement",
-            "Déplacé mais peu mobile : le laisser se repositionner seul, même avec une gêne occlusale",
-            "Déplacé, très mobile et gênant l'occlusion, sous anesthésie : soit extraire **seulement le fragment coronaire** (l'apex se résorbe), soit le repositionner doucement et le stabiliser par une **contention souple de 4 semaines**"
+            "Fragment coronaire non déplacé : abstention",
+            "Déplacé, sans gêne occlusale majeure et peu mobile : le laisser se repositionner seul",
+            "Déplacé, très mobile et gênant l'occlusion, sous anesthésie : soit **repositionnement doux et contention souple de 4 semaines** si la coopération le permet, soit extraction du **seul fragment coronaire** (le fragment apical reste en place). L'abstention peut aussi être un bon choix : quel bénéfice d'une contention dans la salive, qui se détache en quelques jours et qu'on doit déposer sans coopération ?"
           ] },
-          { t: "**Fracture alvéolaire**", sub: ["Repositionner sous anesthésie le segment mobile ou gênant l'occlusion", "**Contention souple de 4 semaines** sur les dents voisines non lésées"] }
-        ], materiel: ["verre ionomère ou composite", "anesthésie locale", "contention souple"], validation: "le geste choisi" },
+          { t: "**Fracture alvéolaire** (plusieurs dents bougent ensemble quand on en mobilise une)", sub: ["Repositionner doucement le segment déplacé, **contention souple de 4 semaines** collée aux dents voisines non traumatisées", "Adresser à une équipe expérimentée en traumatologie pédiatrique : une anesthésie générale peut être nécessaire selon l'étendue et la coopération"] }
+        ], materiel: ["verre ionomère ou composite", "Biodentine", "IRM", "anesthésie locale", "contention souple"], validation: "le geste choisi" },
         { cas: "Dent temporaire", titre: "Temps 4 – Luxations", details: [
-          { t: "**Commotion ou subluxation**", sub: ["Aucun traitement, observation"] },
-          { t: "**Extrusion**", sub: ["Pas de gêne à l'occlusion : laisser la dent se repositionner seule", "Dent très mobile ou sortie de plus de 3 mm : extraction sous anesthésie"] },
+          { t: "**Commotion ou subluxation**", sub: ["Abstention thérapeutique, avec surveillance", "La mobilité doit diminuer ; sa persistance ou son augmentation est défavorable (une succion non nutritive ou un nouveau choc l'entretiennent)", "Subluxation : radiographie initiale ; commotion typique et isolée : pas de radiographie de référence"] },
+          { t: "**Extrusion**", sub: ["Abstention si la dent ne gêne pas l'occlusion et n'est pas excessivement mobile : repositionnement spontané, souvent dans les 6 mois", "Dent excessivement mobile, gênant l'occlusion ou sortie de plus de 3 mm : **extraction** sous anesthésie", "Le **repositionnement dans l'alvéole n'est plus recommandé** (IADT)"] },
           { t: "**Luxation latérale**", sub: [
-            "Peu ou pas de gêne à l'occlusion : laisser la dent se repositionner seule (en général en moins de 6 mois)",
-            "Déplacement important, sous anesthésie : extraction s'il y a un risque d'ingestion ou d'inhalation, sinon repositionnement doux ; **contention souple de 4 semaines** si la dent est instable"
+            "Pas ou peu de gêne à l'occlusion : abstention, repositionnement spontané (souvent en moins de 6 mois)",
+            "Dent très déplacée, gênant l'occlusion ou risque d'ingestion ou d'inhalation : **extraction** sous anesthésie ; alternative : repositionnement doux, puis **contention souple de 4 semaines** si la dent est instable"
           ] },
           { t: "**Intrusion**", sub: [
-            "**Laisser la dent se ré-ériger seule**, quelle que soit la direction du déplacement (souvent en 6 mois, parfois 1 an)",
-            "**Adressage rapide** (quelques jours) à une équipe habituée aux traumatismes de l'enfant",
-            "**Ne pas extraire d'emblée**, même si la racine est dirigée vers le germe"
+            "**Abstention : laisser la dent se ré-ériger seule**, quelle que soit la direction de l'impaction (souvent en 6 mois, parfois 1 an)",
+            "**Adressage rapide** (dans les jours qui suivent) à une équipe habituée aux traumatismes de l'enfant",
+            "**Ne pas extraire d'emblée**, même si l'apex est dirigé vers le germe permanent"
           ] }
         ], materiel: ["anesthésie locale", "contention souple"], validation: "le geste choisi" },
         { cas: "Dent temporaire", titre: "Temps 5 – Avulsion et information des parents", details: [
-          { t: "**Ne pas réimplanter la dent temporaire**", sub: ["Risque d'inhalation, charge de soins pour un jeune enfant, atteinte possible du germe"] },
-          { t: "**Retrouver la dent**", sub: ["Si elle n'est pas apportée : radiographie pour vérifier qu'elle n'est pas **intrusée**", "Introuvable : urgences médicales, surtout s'il y a des signes respiratoires (inhalation)"] },
-          { t: "**Informer les parents** des conséquences possibles sur la dent permanente", sub: ["Surtout après intrusion, avulsion ou fracture alvéolaire : malformation, retard ou trouble d'éruption", "Le noter dans le dossier"] }
+          { t: "**Ne jamais réimplanter une dent temporaire**", sub: ["Elle peut léser le germe ou perturber son éruption", "Charge de soins disproportionnée pour un bénéfice non démontré (réimplantation, contention, dépose, traitement canalaire)", "Une dent réimplantée et instable expose au risque d'**aspiration**, la principale complication médicale redoutée"] },
+          { t: "**Retrouver la dent**", sub: ["Si elle n'est pas apportée, ne pas conclure d'emblée à l'expulsion : chercher une **impaction**, une inclusion dans les tissus mous, une aspiration ; **radiographie intra-orale** pour exclure l'impaction", "Introuvable : urgences médicales, surtout s'il y a des signes respiratoires (palper les tissus mous, penser aux fosses nasales)"] },
+          { t: "**Informer les parents** des conséquences possibles sur la dent permanente", sub: ["Surtout après intrusion, expulsion ou fracture alvéolaire : défaut de l'émail, dilacération, trouble d'éruption, plus rarement arrêt de l'édification radiculaire ou séquestration du germe", "Le noter dans le dossier et dans le CMI"] }
         ], materiel: ["radiographies"] },
 
         { cas: "Dent permanente immature (apex ouvert)", titre: "Temps 3 – Fractures", details: [
-          { t: "**Fêlure de l'émail**", sub: ["Fêlure importante : mordançage et résine adhésive pour limiter la coloration", "Sinon aucun traitement"] },
+          { t: "**Fêlure de l'émail**", sub: ["Abstention dans la majorité des cas", "Fêlure importante : mordançage et résine adhésive pour limiter la coloration et la contamination bactérienne", "Pas de suivi si on est certain qu'il s'agit d'une fêlure isolée"] },
           { t: "**Émail seul ou émail et dentine** sans exposition de la pulpe", sub: [
-            "**Fragment retrouvé** : le recoller (s'il est sec, le réhydrater 20 minutes dans l'eau ou le sérum avant)",
-            "Sinon : composite, ou verre ionomère sur la dentine exposée",
-            "Dentine à moins de 0,5 mm de la pulpe (rosée, sans saignement) : fond d'hydroxyde de calcium, puis verre ionomère"
+            "**Fragment retrouvé** : le recoller (s'il est sec, le **réhydrater 15 à 20 minutes** dans l'eau ou le sérum avant)",
+            "Sinon : composite, ou verre ionomère sur la dentine exposée (provisoire si la restauration définitive est différée) ; défaut minime de l'émail : polissage",
+            "Dentine à moins de 0,5 mm de la pulpe (pulpe rose, sans saignement) : fond d'**hydroxyde de calcium** recouvert d'un verre ionomère avant la restauration ; **pas de composite au contact direct de la pulpe**"
           ] },
           { t: "**Exposition de la pulpe** : la **préserver**", sub: [
-            "**Coiffage** ou **pulpotomie partielle** pour permettre à la racine de poursuivre sa formation",
-            "Hydroxyde de calcium non durcissant ou silicate de calcium non colorant (**Biodentine**) sur la plaie pulpaire",
-            "Fragment recollé après réhydratation, sinon restauration provisoire (verre ionomère ou composite), puis définitive"
+            "**Coiffage direct** ou **pulpotomie partielle** (de préférence si l'exposition est importante ou la prise en charge différée) avec un **silicate de calcium hydraulique non colorant** (**Biodentine**) ; hydroxyde de calcium possible ; **pas d'IRM**",
+            "**Pulpotomie cervicale** si l'hémostase n'est pas obtenue en **5 minutes**",
+            "Puis reconstitution coronaire étanche ou recollage du fragment (réhydraté)",
+            "Pulpe nécrosée, ou ancrage corono-radiculaire nécessaire : traitement endodontique, ou **apexification ou revitalisation** sur dent immature",
+            "Une thérapeutique conservatrice reste possible même si la consultation est retardée"
           ] },
           { t: "**Fracture corono-radiculaire**", sub: [
-            "Stabiliser provisoirement le fragment mobile aux dents voisines ou au fragment non mobile",
-            "Sans exposition pulpaire : retirer le fragment mobile, restaurer (verre ionomère ou composite)",
-            "Avec exposition pulpaire : **pulpotomie partielle** (digue difficile, mais à essayer)",
-            "Options à discuter plus tard : extrusion orthodontique ou chirurgicale, selon l'âge et la coopération"
+            "Protéger la dentine ou la pulpe exposée en attendant le traitement définitif",
+            "**Stabiliser** provisoirement le fragment mobile aux dents voisines (quelques jours), ou le **retirer** (± gingivectomie) puis restaurer : protection au **CVI**, ou restauration au composite si la limite est accessible",
+            "Avec exposition pulpaire : retrait du fragment, puis thérapeutique pulpaire conservatrice ou endodontique avant restauration (isolation difficile, à essayer)",
+            "Plan ultérieur selon la coopération, l'accessibilité de la limite cervicale et les compétences : **extrusion orthodontique**, **extrusion chirurgicale**, réimplantation intentionnelle, enfouissement radiculaire, extraction, autotransplantation"
           ] },
           { t: "**Fracture radiculaire**", sub: [
-            "**Repositionner dès que possible** le fragment coronaire déplacé, contrôler à la radiographie",
-            "**Contention passive et souple de 4 semaines** (jusqu'à 4 mois si la fracture est cervicale)",
-            "**Aucun traitement canalaire** le jour de l'accident ; ne pas retirer un fragment cervical non mobile",
-            "Surveiller la cicatrisation et la pulpe pendant au moins 1 an ; nécrose du fragment coronaire seul : traitement de ce fragment (apexification possible)"
+            "Fragment **non déplacé et non mobile** : abstention, pas de contention systématique, surveillance clinique et radiographique",
+            "Fragment **déplacé ou mobile** : **repositionnement précoce**, contrôle radiographique, **contention passive et souple de 4 semaines** (jusqu'à 4 mois si la fracture est cervicale)",
+            "**Aucun traitement canalaire** le jour de l'accident ; cicatrisation favorable dans environ 80 % des cas",
+            "Nécrose et infection du fragment coronaire seul : traitement endodontique **jusqu'à la ligne de fracture**, sans instrumenter le fragment apical (souvent vital)"
           ] },
-          { t: "**Fracture alvéolaire**", sub: ["Repositionner le segment, **contention passive et souple de 4 semaines**, suturer les plaies gingivales", "Pas de traitement canalaire le jour de l'accident"] }
+          { t: "**Fracture alvéolaire**", sub: ["Repositionner le segment, **contention passive et souple de 4 semaines**, suturer les plaies gingivales", "Pas de traitement canalaire d'emblée : surveiller le statut pulpaire de toutes les dents du segment"] }
         ], materiel: ["Biodentine", "verre ionomère", "composite", "contention souple", "digue"], astuce: "Une dent immature dont la pulpe est conservée continue à former sa racine : toujours essayer de la préserver.", validation: "le traitement" },
         { cas: "Dent permanente immature (apex ouvert)", titre: "Temps 4 – Luxations", details: [
-          { t: "**Commotion**", sub: ["Aucun traitement", "Surveiller la pulpe pendant au moins 1 an"] },
-          { t: "**Subluxation**", sub: ["Normalement aucun traitement", "Contention passive et souple de 2 semaines au plus, seulement si la dent est très mobile ou douloureuse à la morsure"] },
-          { t: "**Extrusion**", sub: ["Sous anesthésie, **repousser doucement** la dent dans son alvéole", "**Contention passive et souple de 2 semaines** (4 semaines de plus si fracture de l'os marginal)"] },
+          { t: "**Commotion**", sub: ["Abstention", "Vérifier le statut pulpaire sur une durée longue : une réponse négative peut persister 8 semaines, voire 3 à 6 mois, sans prouver la nécrose"] },
+          { t: "**Subluxation**", sub: ["Abstention dans la majorité des cas", "**Contention passive et souple de 2 semaines au plus**, seulement si la dent est très mobile ou douloureuse à la mastication"] },
+          { t: "**Extrusion**", sub: ["Sous anesthésie, **repousser doucement** la dent dans son alvéole (au doigt ou au davier), contrôle radiographique", "**Contention souple de 2 semaines** (4 semaines de plus, soit 6 en tout, si fracture de l'os marginal)", "Pas d'endodontie précoce sur dent immature : la revascularisation spontanée est attendue"] },
           { t: "**Luxation latérale**", sub: [
-            "Sous anesthésie, **dégager la dent de sa position verrouillée** puis la remettre doucement en place par pression digitale",
-            "**Contention passive et souple de 4 semaines** (4 semaines de plus si fracture de la paroi alvéolaire)",
-            "Évaluation endodontique vers 2 semaines : une **revascularisation spontanée** est possible ; en cas de nécrose avec résorption inflammatoire, traitement adapté à la dent immature"
+            "Sous anesthésie, **déverrouiller la dent** de sa position osseuse puis la replacer doucement par pression digitale ; contrôle radiographique",
+            "**Contention souple de 4 semaines** (plus longtemps si fracture alvéolaire importante) ; suturer les lacérations gingivales",
+            "**Revascularisation spontanée** possible : traiter seulement si nécrose infectée ou résorption inflammatoire (traitement adapté à la dent immature)"
           ] },
           { t: "**Intrusion**", sub: [
-            "**Laisser la dent se ré-ériger seule**, quel que soit le degré d'intrusion",
-            "**Sans ré-éruption à 8 semaines** : traction orthodontique",
-            "Surveiller la pulpe : revascularisation possible ; en cas de nécrose avec résorption inflammatoire, traitement adapté à la dent immature dès que la position le permet"
+            "**Abstention : ré-éruption spontanée attendue**, quelle que soit la profondeur de l'intrusion",
+            "**Sans ré-éruption à 4 semaines** : traction orthodontique, pour éviter une ankylose définitive",
+            "**Pas d'endodontie précoce** (surtout pas sur dent immature) : traiter seulement en cas de nécrose ou d'infection (régénération ou apexification) ; exception : intrusion associée à une fracture coronaire, endodontie immédiate ou précoce envisageable (IADT)"
           ] }
         ], materiel: ["anesthésie locale", "contention souple"], validation: "le geste choisi" },
         { cas: "Dent permanente immature (apex ouvert)", titre: "Temps 5 – Avulsion", details: [
           { t: "**Sur les lieux de l'accident** (conseil par téléphone)", sub: [
-            "Prendre la dent par la **couronne**, sans toucher la racine, la rincer au lait, au sérum ou à la salive si elle est sale",
-            "**La remettre immédiatement dans son alvéole**, l'enfant mordant dans une compresse",
-            "Impossible : la placer dans du **lait**, un milieu de conservation (HBSS) ou de la **salive**, ou du sérum physiologique, et consulter sans attendre ; l'eau est un mauvais milieu, mais meilleure que la dent séchée à l'air"
+            "S'assurer que c'est une **dent permanente** ; garder le calme",
+            "Prendre la dent par la **couronne**, ne pas toucher la racine ; si elle est sale, la rincer au lait, au sérum ou à la salive, **sans frotter ni désinfecter**",
+            "**La remettre immédiatement dans son alvéole**, l'enfant mordant dans une compresse ou un mouchoir",
+            "Impossible : la placer dès que possible dans du **lait**, puis HBSS, salive recueillie ou sérum physiologique (l'eau est un mauvais milieu, mais meilleure que la dent séchée à l'air), et consulter sans attendre"
           ] },
-          { t: "**Dent déjà remise en place**", sub: [
+          { t: "**Classer la dent** selon le temps passé à sec et le milieu", sub: ["**Groupe A** : réimplantée sur place en moins de 15 minutes, cellules du ligament probablement viables", "**Groupe B** : milieu adapté et moins de 60 minutes à sec, cellules viables mais compromises", "**Groupe C** : plus de 60 minutes à sec, cellules considérées comme non viables"] },
+          { t: "**Groupe A : dent déjà remise en place**", sub: [
             "Nettoyer la zone (eau, sérum ou chlorhexidine), **vérifier la position** en bouche et à la radiographie, laisser la dent en place",
-            "Dent remise dans un mauvais alvéole ou tournée : la repositionner dans les 48 h"
+            "Mal positionnée ou dans le mauvais alvéole : la corriger sous anesthésie par une légère pression digitale ; elle peut être ressortie et réimplantée jusqu'à **48 h** après le traumatisme"
           ] },
-          { t: "**Dent conservée hors de la bouche depuis moins de 60 minutes**", sub: [
-            "Retirer les débris en agitant la dent dans le milieu de conservation ou en l'arrosant de sérum ; la laisser dans le milieu pendant l'examen",
+          { t: "**Groupe B : moins de 60 minutes à sec**", sub: [
+            "Retirer les débris en secouant doucement la dent dans son milieu ou au filet de sérum ; la laisser dans le milieu pendant l'examen",
             "**Anesthésie locale**, de préférence sans vasoconstricteur",
             "Irriguer l'alvéole au sérum, retirer le caillot, repositionner la paroi si elle est fracturée",
-            "**Réimplanter lentement** par pression digitale, **vérifier** la position (clinique et radiographie)"
+            "**Réimplanter lentement** par pression digitale douce ou au davier, **vérifier** la position (clinique et radiographie)"
           ] },
-          { t: "**Plus de 60 minutes, dent sèche**", sub: ["La réimplantation reste presque toujours la bonne décision (conserver l'os, garder des options)", "Pronostic réservé : **ankylose** probable, à expliquer à l'enfant et aux parents"] },
+          { t: "**Groupe C : plus de 60 minutes à sec**", sub: ["Même technique de réimplantation : elle reste presque toujours la bonne décision (maintenir esthétique et fonction, préserver l'os, garder des options)", "Pronostic parodontal défavorable : **ankylose** et résorption de remplacement très probables ; chez l'enfant, surveiller l'**infraposition** (décoronation à discuter plus tard)"] },
           { t: "**Contention et suites**", sub: [
-            "**Contention passive et souple de 2 semaines** : fil de 0,4 mm au plus ou fil de nylon (0,13 à 0,25 mm), sur les faces vestibulaires, composite **loin de la gencive** ; 4 semaines si fracture alvéolaire",
-            "Suturer les plaies gingivales, **antibiotique systémique**, vérifier le tétanos",
-            "**Pas de traitement canalaire d'emblée** : le but est la **revascularisation** de la pulpe et la poursuite de la formation radiculaire ; traiter seulement s'il y a nécrose, infection ou résorption à un contrôle (apexification, revitalisation ou traitement canalaire)"
+            "**Contention passive et souple de 2 semaines** (fil de 0,4 mm au plus, ou nylon de 0,13 à 0,25 mm), composite **loin de la gencive** ; 4 semaines si fracture alvéolaire ; suturer les plaies gingivales",
+            "**Antibiotique, tétanos** : voir « Médicaments » ci-dessus",
+            "**Pas de traitement canalaire d'emblée** : l'objectif est la **revascularisation** spontanée de la pulpe et la poursuite de l'édification radiculaire ; le risque de résorption inflammatoire (très rapide chez l'enfant) reste à surveiller",
+            "**Nécrose infectée** : revitalisation ou apexification. **Résorption inflammatoire** : urgence endodontique, traitement canalaire immédiat avec hydroxyde de calcium 3 à 4 semaines",
+            "Antibiotique topique sur la racine avant réimplantation : **non recommandé**"
           ] }
         ], materiel: ["anesthésie locale", "sérum physiologique", "contention souple", "sutures"], astuce: "Chaque minute compte : la réimplantation immédiate est le meilleur traitement.", validation: "la réimplantation" },
 
         { cas: "Pour toutes les dents", titre: "Temps 6 – Consignes et rendez-vous", details: [
-          { t: "**Consignes aux parents**", sub: ["Voir la section « Consignes »", "Remettre le calendrier des contrôles (voir [l'annexe](#annexe-0))"] },
-          { t: "**Noter dans le dossier**", sub: ["Lésions de chaque dent, traitement fait, radiographies", "Information donnée sur le risque pour la dent permanente"] }
+          { t: "**Consignes aux parents**", sub: ["Voir la section « Consignes »", "Remettre le calendrier des contrôles (voir [l'annexe](#annexe-0)) : **les contrôles sont à respecter même sans symptôme**"] },
+          { t: "**Noter dans le dossier**", sub: ["Lésions de chaque dent, traitement fait, radiographies et photographies", "Information donnée sur le risque pour la dent permanente ; consentement ; CMI remis"] }
         ], materiel: ["dossier"] }
       ],
       suivi: [
-        "**Le suivi est obligatoire** après un traumatisme : le calendrier dépend de la lésion et de la dent (voir [l'annexe](#annexe-0))",
-        "**À chaque contrôle** : douleur, couleur, mobilité, percussion, fistule ou gonflement ; sensibilité pulpaire pour les dents permanentes",
-        "**Dent temporaire** : la couleur grise peut s'atténuer en semaines ou en mois ; **pas de traitement canalaire** d'une dent colorée sans signe d'infection",
-        "**Dent permanente immature** : vérifier à la radiographie que la **racine continue de se former** ; un canal qui s'oblitère après réimplantation est attendu et correspond à la cicatrisation de la pulpe",
-        "**Signes défavorables** : fistule, gonflement, mobilité, résorption, absence d'édification radiculaire : prise en charge spécialisée"
+        "**Le suivi est obligatoire** après un traumatisme : le calendrier dépend de la lésion et de la dent (voir [l'annexe](#annexe-0)) ; **blessure combinée** (fracture et luxation) : calendrier de la luxation",
+        "**À chaque contrôle** : douleur, couleur, mobilité, percussion, fistule ou gonflement ; sensibilité pulpaire pour les dents permanentes ; photographies ; radiographie seulement si la clinique évoque une complication (hors clichés programmés)",
+        "**Dent temporaire** : une dyschromie est la séquelle la plus fréquente ; **une dyschromie isolée n'est pas une indication de traitement**. Gris foncé persistant : n'évoque une infection que s'il s'y ajoute au moins un autre signe clinique ou radiographique. Jaunâtre : en général une oblitération pulpaire, évolution favorable",
+        "**Dent permanente immature** : vérifier que la **racine continue de se former** ; un canal qui s'oblitère après réimplantation est attendu et correspond à la cicatrisation pulpaire",
+        "**Signes défavorables** : fistule, gonflement, mobilité croissante, résorption, absence d'édification radiculaire, pas de ré-éruption ou de réalignement, ankylose (son métallique, infraposition) : prise en charge spécialisée",
+        "**Après avulsion ou intrusion d'une dent temporaire** : suivre l'éruption de la dent permanente (contrôle vers 6 ans)",
+        "**Suivi long** : un suivi pluridisciplinaire peut s'étendre sur des années (pédodontiste, endodontiste, orthodontiste, chirurgien oral, implantologue) ; ne pas clore trop vite le dossier d'assurance, les réserves du CMI portent sur l'évolution à long terme"
       ],
       consignes: [
-        "**Soigner la zone** : nettoyer avec une brosse souple ou un coton ; bain de bouche à la **chlorhexidine sans alcool** deux fois par jour (0,12 % ; 1 semaine pour une dent temporaire, 2 semaines après réimplantation).",
-        "**Alimentation molle** quelques jours (jusqu'à 2 semaines après réimplantation), sans mordre dans les aliments durs.",
-        "**Pas de sport de contact** pendant la cicatrisation.",
-        "**Douleur** : paracétamol ou ibuprofène à la dose de l'âge.",
-        "**Revenir vite** en cas de gonflement, de bouton sur la gencive, de dent qui bouge davantage ou qui change de couleur.",
-        "**Venir à tous les contrôles** : l'enfant peut ne pas se plaindre alors qu'une infection est présente.",
-        "**Vaccin antitétanique** : vérifier le carnet de santé."
+        "**Soigner la zone** : nettoyer doucement avec une brosse souple ou un coton-tige ; **chlorhexidine 0,12 % sans alcool**, deux fois par jour, 7 jours pour une dent temporaire (7 à 14 jours pour une dent permanente, si l'enfant sait recracher ; 2 semaines après réimplantation).",
+        "**Alimentation molle** quelques jours, sans mordre avec la dent traumatisée.",
+        "**Éviter un nouveau choc** : pas de sport de contact ni d'activité à risque pendant la cicatrisation ; réduire ou arrêter le pouce et la tétine.",
+        "**Douleur** : paracétamol, 15 mg/kg par prise, toutes les 6 heures si besoin, sans dépasser 60 mg/kg par jour.",
+        "**Revenir vite** en cas de douleur persistante ou croissante, de refus de manger ou de mordre, de gonflement de la gencive, de bouton sur la gencive, de dent qui bouge davantage ou qui change durablement de couleur.",
+        "**Venir à tous les contrôles**, même en l'absence de symptôme : l'enfant peut ne pas se plaindre alors qu'une infection est présente.",
+        "**Vaccin antitétanique** : vérifier le carnet de santé.",
+        "**Lèvre blessée** : après cicatrisation complète, un massage des zones touchées favorise la vascularisation et évite la fibrose."
       ],
       complications: [
-        { t: "**Dent temporaire**", sub: ["Nécrose, abcès, fistule, coloration persistante", "**Atteinte de la dent permanente** : malformation, retard ou trouble d'éruption, surtout après intrusion ou avulsion"] },
+        { t: "**Dent temporaire**", sub: [
+          "**Dyschromie** (la plus fréquente), oblitération canalaire",
+          "**Nécrose pulpaire et infection** : douleur ou sensibilité persistante, fistule, abcès, mobilité croissante, radioclarté péri-apicale, résorption infectieuse : pulpectomie si la dent est restaurable et le suivi possible, sinon extraction",
+          "**Résorptions** : inflammatoire externe (supprimer la source infectieuse), de remplacement avec **ankylose** (pas de rééruption, infraocclusion, aucun traitement pulpaire ne l'arrête), de surface (réparation, simple surveillance), atypique (surveillance)"
+        ] },
+        { t: "**Séquelles pour la dent permanente** (surtout après intrusion ou expulsion)", sub: [
+          "**Défauts de l'émail** (les plus fréquents) : opacité délimitée, hypoplasie localisée (dent de Turner)",
+          "**Dilacération** coronaire ou radiculaire, duplication ou angulation radiculaire, malformation de type odontome (rare)",
+          "**Arrêt de l'édification radiculaire**, séquestration du germe (rare et sévère, après un traumatisme très précoce ou une infection chronique de la dent temporaire)",
+          "**Troubles de l'éruption** : ectopique, retardée ou impaction, précoce"
+        ] },
         { t: "**Dent permanente immature**", sub: [
-          "**Nécrose pulpaire** et arrêt de l'édification radiculaire",
-          "**Résorption inflammatoire** : très rapide chez l'enfant",
-          "**Ankylose** (résorption de remplacement) : infraposition de la dent, trouble de croissance de l'os alvéolaire",
+          "**Nécrose pulpaire** et arrêt de l'édification radiculaire (racine courte, parois fines, dent fragile)",
+          "**Résorption inflammatoire externe** liée à l'infection : très rapide chez l'enfant, parfois dès 3 à 4 semaines ; traitement canalaire sans délai",
+          "**Ankylose** et résorption de remplacement : infraposition de la dent, trouble de croissance de l'os alvéolaire ; ne pas tracter une dent ankylosée en orthodontie ; décoronation à discuter",
+          "**Transient apical breakdown** : dyschromie et réponse négative transitoires après luxation, qui peuvent mimer une nécrose ; l'évolution confirme le diagnostic, **pas d'endodontie** si elle se confirme",
           "Oblitération canalaire, coloration"
         ] },
         "**Angoisse** de l'enfant et stress post-traumatique : limiter les gestes invasifs au premier rendez-vous"
@@ -1018,20 +1074,23 @@ window.DISCIPLINES.push({
       erreurs: [
         "**Réimplanter une dent temporaire**",
         "**Extraire d'emblée** une dent temporaire intrusée ou luxée, ou multiplier les extractions au premier rendez-vous",
-        "**Traiter le canal** d'une dent permanente immature le jour de l'accident, sans signe d'infection",
-        "**Laisser sécher** la dent avulsée ou la conserver dans l'eau du robinet",
-        "**Toucher la racine** d'une dent avulsée ou la frotter",
+        "**Vouloir tout sauver** sur une dent temporaire (pulpectomie sous cris), ou au contraire **s'abstenir** devant une exposition pulpaire de dent temporaire",
+        "**Traiter le canal** d'une dent permanente immature le jour de l'accident, sans signe d'infection ; conclure à la nécrose sur un **seul test de sensibilité négatif**",
+        "**Poser un composite ou de l'IRM** au contact de la pulpe d'une dent permanente",
+        "**Laisser sécher** la dent avulsée, la **frotter** ou la désinfecter, la conserver dans l'eau du robinet",
         "**Contention rigide**, trop longue, ou **colle sur la gencive**",
         "**Oublier de chercher** la dent ou le fragment manquant",
-        "**Oublier le tétanos** et la suspicion de maltraitance quand le récit ne colle pas",
+        "**Oublier** le consentement, le **certificat médical initial**, les photographies, le tétanos, et la suspicion de maltraitance quand le récit ne colle pas",
         "**Ne pas revoir** l'enfant ou ne pas prévenir les parents des risques pour la dent permanente"
       ],
       references: [
+        "Cours de traumatologie de la **dent temporaire** (Dr R. Hainot, avec le concours du Dr J. Chum, UE1-EC1) : prise en charge, certificat médical initial, maltraitance, thérapeutiques, suivi, complications",
+        "Cours de traumatologie de la **dent permanente** (Dr R. Hainot, OD4, 2026-2027) : dents immatures, évaluation pulpaire, résorptions, thérapeutiques, avulsion, antibiotiques, suivi ; références citées : IADT 2020, ESE 2021 et 2023, EAPD 2025, AAE 2026, HAS 2026",
         "[Day PF et al. IADT guidelines for the management of traumatic dental injuries: 3. Injuries in the primary dentition. Dent Traumatol 2020](https://doi.org/10.1111/edt.12576) : dent temporaire",
         "[Bourguignon C et al. IADT guidelines for the management of traumatic dental injuries: 1. Fractures and luxations. Dent Traumatol 2020](https://doi.org/10.1111/edt.12578) : fractures et luxations de la dent permanente, dent immature",
         "[Fouad AF et al. IADT guidelines for the management of traumatic dental injuries: 2. Avulsion of permanent teeth. Dent Traumatol 2020](https://doi.org/10.1111/edt.12573) : avulsion, dent à apex ouvert, contention, suivi",
         "[Levin L et al. IADT guidelines for the management of traumatic dental injuries: General introduction. Dent Traumatol 2020](https://doi.org/10.1111/edt.12574)",
-        "Les produits du service pour la contention, les doses d'antibiotiques et l'équipe d'orientation restent à confirmer avec l'encadrant."
+        "Les produits du service pour la contention et l'équipe d'orientation restent à confirmer avec l'encadrant."
       ]
     }
   ]

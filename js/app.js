@@ -648,7 +648,7 @@
     return true;
   }
 
-  var DUR_SKIP = /\/\s*min\b|mW|par jour|en continu|au plus|au maximum|maximum|séance|\bmL\b|×|jours?\b|semaines?|mois\b|\bans\b|°/i;
+  var DUR_SKIP = /\/\s*min\b|moins de|plus de|mW|par jour|en continu|au plus|au maximum|maximum|séance|\bmL\b|×|jours?\b|semaines?|mois\b|\bans\b|°/i;
   function parseDurs(raw) {
     var t = String(raw || '').replace(/[\d\s]+(?:à\s*[\d\s]+)?oscillations\s*\/\s*min/i, ' ');
     var out = [];
