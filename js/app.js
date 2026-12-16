@@ -520,7 +520,7 @@
       el('p', { class: 'kicker', text: d.nom + ' · Fiche ' + pad2(pi) + '/' + pad2(d.protocoles.length) }),
       el('h1', { text: p.titre }),
       el('div', { class: 'chips' }, chips), el('div', { class: 'actions' }, actions),
-      (p.anim && window.renderAvulsionAnim) ? el('a', { class: 'anim-card', href: '#/animation/' + p.anim }, [el('span', { class: 'anim-ico' }, [icon('play', 22)]), el('span', { class: 'anim-txt' }, [el('b', { text: 'Animation pas à pas' }), el('small', { text: 'Les temps de l\'acte en coupe, animés : anesthésie, luxation, extraction, suture' })]), icon('arrow', 18)]) : null
+      (p.anim && window.renderAvulsionAnim) ? el('a', { class: 'anim-card', href: '#/animation/' + p.anim }, [el('span', { class: 'anim-ico' }, [icon('play', 22)]), el('span', { class: 'anim-txt' }, [el('b', { text: 'Animation pas à pas' }), el('small', { text: 'Les temps de l\'acte en 3D, à faire tourner : anesthésie, luxation, extraction, suture' })]), icon('arrow', 18)]) : null
     ]));
 
     // sections
@@ -1468,11 +1468,22 @@
     var wrap = el('div', { class: 'wrap av-page' });
     wrap.appendChild(crumbs([{ href: '#/', label: 'Accueil' }, { href: '#/chirurgie/avulsion-simple', label: 'Avulsion dentaire simple' }, { label: 'Animation' }]));
     wrap.appendChild(el('h1', { class: 'pt-h1', text: 'Avulsion dentaire simple, pas à pas' }));
-    wrap.appendChild(el('p', { class: 'pt-lead', text: 'Les six temps de l\'avulsion en coupe, animés. Avancez à votre rythme ou lancez la lecture automatique.' }));
+    wrap.appendChild(el('p', { class: 'pt-lead', text: 'Les six temps de l\'avulsion, en 3D : tournez le schéma avec le doigt ou la souris, avancez à votre rythme ou lancez la lecture automatique.' }));
     var host = el('div', { class: 'av' });
     wrap.appendChild(host);
     wrap.appendChild(el('p', null, [el('a', { class: 'btn', href: '#/chirurgie/avulsion-simple' }, [icon('book', 18), el('span', { text: 'Voir la fiche complète' })])]));
-    window.renderAvulsionAnim(host);
+    // version 3D chargée à la demande (≈ 800 Ko) ; sinon repli sur le schéma 2D animé
+    function fallback() { host.textContent = ''; window.renderAvulsionAnim(host); }
+    function start3d() { var ok = false; try { ok = window.renderAvulsion3D(host); } catch (e) { console.error(e); } if (!ok) fallback(); }
+    if (window.renderAvulsion3D) start3d();
+    else {
+      host.appendChild(el('p', { class: 'av-loading', text: 'Chargement de la 3D…' }));
+      var me = document.querySelector('script[src^="js/app.js"]'), ver = me && /\?.*/.exec(me.getAttribute('src'));
+      var sc = document.createElement('script'); sc.src = 'js/vendor/avulsion3d.js' + (ver ? ver[0] : '');
+      sc.onload = function () { host.textContent = ''; start3d(); };
+      sc.onerror = function () { host.textContent = ''; fallback(); };
+      document.head.appendChild(sc);
+    }
     mount(wrap);
   }
 
