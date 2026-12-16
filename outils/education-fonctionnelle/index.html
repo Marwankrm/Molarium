@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aide à la consultation — Éducation fonctionnelle</title>
+<meta name="claude:search" content="Outil de dépistage et d'orientation pour consultation pédodontique : trois questionnaires cochables (ventilation et sommeil, structures crânio-faciales, fonctions oro-myofaciales) qui évaluent des seuils d'alerte et rédigent des courriers d'adressage motivés pour ORL, orthodontiste et rééducateur. Fonctionne entièrement dans le navigateur, sans enregistrement. Style doux dentaire, cartes arrondies, tons menthe et bleu nuit.">
+<script>try{if(window.self!==window.top||/[?&]embed\b/.test(location.search))document.documentElement.classList.add('embed')}catch(e){document.documentElement.classList.add('embed')}</script>
+<style>
+@font-face{font-family:"Space Grotesk";font-style:normal;font-weight:300 700;font-display:swap;src:url(../../css/fonts/space-grotesk-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Azeret Mono";font-style:normal;font-weight:100 900;font-display:swap;src:url(../../css/fonts/azeret-mono-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Figtree";font-style:normal;font-weight:300 900;font-display:swap;src:url(../../css/fonts/figtree-latin-wght-normal.woff2) format("woff2")}
+:root{
+  color-scheme:light;
+  --bg:#fff; --surface-2:#f4f9fa; --ink:#0a1a28; --muted:#52627a; --line:#e1e9ee; --line-soft:#edf3f6;
+  --brand:#0e7c8a; --brand-strong:#0a5a66; --brand-deep:#06303a; --brand-soft:#eaf6f8; --brand-mid:#c8e6eb; --brand-line:#c3e2e7;
+  --danger:#b4232b; --danger-bg:#fff0f1; --danger-line:#f3b9bc;
+  --corner:30px 30px 30px 8px; --radius:20px;
+  --shadow-1:0 1px 2px rgba(6,48,58,.06),0 14px 30px -14px rgba(6,48,58,.28);
+  --shadow-2:0 2px 6px rgba(6,48,58,.08),0 26px 50px -20px rgba(6,48,58,.4);
+  --display:"Space Grotesk","Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"Azeret Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --topbar-h:68px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font-family:var(--font);font-size:1.03rem;color:var(--ink);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+::selection{background:#cfeaee}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--brand) 70%,#fff);outline-offset:3px}
+h1,h2,h3{font-family:var(--display)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.kicker{font:600 .72rem/1.2 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--brand);margin:0 0 14px}
+
+/* annonce + barre */
+.beta-bar{background:var(--brand-deep);color:rgba(255,255,255,.88);font-size:.78rem;padding:7px 32px;text-align:center}
+.beta-bar strong{color:#fff}
+.topbar{position:sticky;top:0;z-index:80;background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);box-shadow:0 1px 0 var(--line)}
+.topbar-in{max-width:1240px;margin:0 auto;height:var(--topbar-h);padding:0 32px;display:flex;align-items:center;gap:26px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand-mark{width:42px;height:42px;border-radius:14px 14px 14px 5px;background:var(--brand);display:grid;place-items:center}
+.brand-mark svg{width:27px;height:27px}
+.brand-txt{display:flex;flex-direction:column}
+.brand-txt strong{font-family:var(--display);font-weight:700;font-size:1.25rem;letter-spacing:-.04em;line-height:1}
+.brand-txt small{font:600 .58rem var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--brand);margin-top:4px}
+.mainnav{display:flex;gap:4px;margin-left:auto}
+.mainnav a{display:inline-flex;align-items:center;height:42px;padding:0 16px;border-radius:999px;font:600 .95rem var(--font);color:var(--ink);text-decoration:none;transition:.15s}
+.mainnav a:hover{background:var(--brand-soft);color:var(--brand-strong)}
+@media(max-width:700px){.mainnav{display:none}.topbar-in,.wrap{padding:0 18px}.beta-bar{padding:7px 18px}}
+
+/* bandeau */
+.hero{position:relative;overflow:hidden;color:#fff;border-radius:0 0 64px 8px;padding:56px 0 64px;background:
+  linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/44px 44px,
+  linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px) 0 0/44px 44px,
+  linear-gradient(125deg,#041f26 0%,#0a4a56 62%,#0e7c8a 135%)}
+.hero .wrap{position:relative;z-index:1}
+.hero .kicker{color:#7fe0ec}
+.hero h1{margin:0;font-weight:700;letter-spacing:-.045em;font-size:clamp(2.1rem,5vw,3.7rem);line-height:1;max-width:20ch}
+.hero p.lead{color:rgba(255,255,255,.82);max-width:62ch;margin:18px 0 0;font-size:1.04rem}
+.hero-art{position:absolute;right:max(24px,calc(50% - 600px));top:50%;transform:translateY(-50%);width:300px;height:300px;color:#fff;opacity:.09;pointer-events:none}
+.hero-art svg{width:100%;height:100%}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.hero-chips span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:4px 14px;font-weight:600;font-size:.84rem}
+.privacy{margin:30px 0 0;display:flex;gap:14px;align-items:flex-start;background:var(--brand-soft);border-radius:var(--corner);padding:16px 22px;font-size:.9rem;color:var(--brand-deep)}
+.privacy b{color:var(--brand-deep)}
+.privacy .ic{font-size:1.25rem;line-height:1.3}
+
+/* mise en page */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:30px;align-items:start;margin-top:34px}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}.aside{position:static!important}}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--corner);box-shadow:var(--shadow-1);padding:28px;margin-bottom:28px}
+.card h2{margin:0 0 4px;font-weight:650;letter-spacing:-.03em;font-size:1.4rem;color:var(--ink);display:flex;align-items:center;gap:12px}
+.card .sub{margin:0 0 18px;color:var(--muted);font-size:.92rem}
+.chip-ic{width:42px;height:42px;flex:none;border-radius:14px 14px 14px 5px;display:grid;place-items:center;font-size:1.15rem;background:var(--brand-soft)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:640px){.grid2,.grid3{grid-template-columns:1fr!important}.card{padding:20px}}
+label.f,div.f{display:block;font:600 .7rem var(--mono);color:var(--brand);text-transform:uppercase;letter-spacing:.1em}
+label.f span.n{font-family:var(--font);font-weight:500;text-transform:none;letter-spacing:0;color:var(--muted);font-size:.78rem}
+.inp{display:block;width:100%;margin-top:7px;padding:12px 16px;border:1px solid transparent;border-radius:999px;background:var(--surface-2);font:500 .98rem var(--font);color:var(--ink);transition:.15s;text-transform:none;letter-spacing:0}
+select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--brand) 50%),linear-gradient(135deg,var(--brand) 50%,transparent 50%);background-position:calc(100% - 22px) 52%,calc(100% - 16px) 52%;background-size:6px 6px;background-repeat:no-repeat;padding-right:38px}
+.inp:focus{outline:none;background-color:#fff;border-color:var(--brand);box-shadow:0 0 0 4px rgba(14,124,138,.14)}
+.agebox{margin-top:7px;padding:12px 16px;border-radius:999px;background:var(--brand-soft);color:var(--brand-strong);font:700 .98rem var(--font);min-height:46px;text-transform:none;letter-spacing:0}
+
+/* questionnaires */
+.qhead{display:flex;align-items:flex-start;gap:12px;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+.qhead .l{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.qhead h2{margin:0}
+.qhead .tag{font:600 .68rem var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border-radius:999px;background:var(--brand-soft);color:var(--brand-strong);white-space:nowrap}
+.meter{font:700 .8rem var(--mono);padding:6px 14px;border-radius:999px;background:var(--brand-soft);color:var(--brand-strong);transition:.2s;white-space:nowrap}
+.meter.warn{background:var(--danger-bg);color:var(--danger)}
+.rule{font-size:.84rem;color:var(--muted);margin:0 0 16px;padding:10px 16px;background:var(--surface-2);border-radius:14px 14px 14px 5px}
+.item{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 4px 14px 0;border-top:1px solid var(--line-soft);transition:.15s}
+.item:first-of-type{border-top:0}
+.item.on{background:linear-gradient(90deg,var(--brand-soft),transparent);box-shadow:inset 4px 0 0 var(--brand);padding-left:16px;border-radius:0 12px 12px 0}
+.item .t{font-weight:600;color:var(--ink);font-size:.98rem}
+.item .h{font-size:.82rem;color:var(--muted)}
+.badge-alert{display:inline-block;font:700 .62rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--danger);padding:2px 9px;border-radius:999px;margin-right:8px;vertical-align:2px}
+.seg{display:inline-flex;flex:none;border-radius:999px;background:var(--surface-2);padding:3px}
+.seg button{border:0;background:transparent;padding:7px 18px;font-weight:700;cursor:pointer;color:var(--muted);min-width:58px;border-radius:999px;transition:.15s}
+.seg button.sel-no{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(6,48,58,.15)}
+.seg button.sel-yes{background:var(--brand-deep);color:#fff}
+.seg button:focus-visible{outline-offset:1px}
+@media(max-width:520px){.item{flex-direction:column;align-items:stretch;gap:8px}.seg{align-self:flex-start}}
+.toggle-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+
+/* synthèse */
+.aside{position:sticky;top:86px}
+.aside .card{padding:22px}
+.parcours{border-radius:22px 22px 22px 8px;padding:18px;font:700 1rem var(--display);letter-spacing:-.01em;text-align:center;transition:.2s}
+.parcours small{display:block;font:500 .82rem var(--font);opacity:.85;margin-top:3px;letter-spacing:0}
+.parcours.p0{background:var(--brand-soft);color:var(--brand-strong)}
+.parcours.p1{background:var(--brand);color:#fff}
+.parcours.p2{background:var(--brand-deep);color:#fff;box-shadow:0 0 0 4px var(--brand-mid)}
+.sp{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line-soft)}
+.sp:last-of-type{border-bottom:0}
+.sp .i{width:40px;height:40px;border-radius:14px 14px 14px 5px;background:var(--brand-soft);display:grid;place-items:center;font-size:1.1rem;flex:none}
+.sp .n{font:650 .95rem var(--display);color:var(--ink);line-height:1.2}
+.sp .s{font:600 .72rem var(--mono);color:var(--brand-strong);margin-top:2px}
+.sp.alert .s{color:var(--danger)}
+.sp.alert .i{background:var(--danger-bg)}
+.sp .go{margin-left:auto;border:0;background:var(--surface-2);border-radius:999px;padding:7px 14px;font-size:.8rem;font-weight:700;cursor:pointer;color:var(--brand-strong);transition:.15s}
+.sp .go:hover{background:var(--brand-soft)}
+.btn{border-radius:999px;border:1px solid var(--brand);background:var(--brand);color:#fff;padding:10px 20px;font-weight:700;cursor:pointer;transition:.15s}
+.btn:hover{background:var(--brand-strong);border-color:var(--brand-strong)}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-strong)}
+.btn.danger{background:#fff;color:var(--danger);border-color:var(--danger-line)}
+.btn.danger:hover{background:var(--danger-bg);border-color:var(--danger)}
+.btn.danger.armed{background:var(--danger);color:#fff;border-color:var(--danger)}
+.btn.sm{padding:8px 14px;font-size:.85rem}
+.note{font-size:.78rem;color:var(--muted);margin:12px 0 0}
+
+/* courriers */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tab{border:0;background:var(--surface-2);border-radius:999px;padding:10px 18px;font:650 .92rem var(--font);cursor:pointer;display:flex;align-items:center;gap:8px;color:var(--ink);transition:.15s}
+.tab:hover{background:var(--brand-soft)}
+.tab.act{background:var(--brand-deep);color:#fff}
+.tab .dot{width:9px;height:9px;border-radius:50%;background:#c6d6de}
+.tab.rec .dot{background:var(--danger);box-shadow:0 0 0 3px rgba(180,35,43,.25)}
+.status{padding:12px 18px;border-radius:14px 14px 14px 5px;font-size:.9rem;font-weight:600;margin-bottom:16px}
+.status.rec{background:var(--brand-soft);color:var(--brand-strong)}
+.status.no{background:var(--surface-2);color:var(--muted)}
+.lt-tools{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.edited-banner{display:none;align-items:center;gap:10px;flex-wrap:wrap;background:var(--danger-bg);border:1px solid var(--danger-line);border-radius:14px 14px 14px 5px;padding:8px 14px;font-size:.85rem;margin-bottom:12px;color:var(--danger)}
+.edited-banner.show{display:flex}
+.paper-wrap{background:var(--surface-2);border-radius:22px 22px 22px 8px;padding:24px;overflow:auto}
+#paper{background:#fff;max-width:760px;margin:0 auto;padding:46px 54px;min-height:520px;box-shadow:var(--shadow-2);font-family:Georgia,"Times New Roman",serif;font-size:.98rem;line-height:1.6;color:#1a1a1a;border-radius:4px}
+#paper:focus{outline:2px solid rgba(14,124,138,.5)}
+#paper .l-head{border-bottom:1.5px solid #1a1a1a;padding-bottom:10px;margin-bottom:22px;font-size:.92rem}
+#paper .l-head b{font-size:1.08rem;color:#1a1a1a}
+#paper p{margin:0 0 12px}
+#paper .l-meta{text-align:right}
+#paper h4{margin:20px 0 6px;font:700 1rem Georgia,"Times New Roman",serif;text-decoration:underline;text-underline-offset:3px;color:#1a1a1a}
+#paper ul{margin:0 0 14px;padding-left:20px}
+#paper li{margin-bottom:10px}
+#paper li::marker{color:#1a1a1a}
+#paper .why{display:block;color:#3a3a3a;font-size:.92rem;font-style:italic}
+#paper .l-foot{margin-top:24px;padding-top:10px;border-top:1px solid #ddd;font:400 .78rem var(--font);color:#666}
+#paper .ph{background:#fff6d6;border-radius:3px;padding:0 3px}
+@media(max-width:640px){#paper{padding:26px 20px}.paper-wrap{padding:10px}}
+
+.dom-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:26px 0 10px;padding-bottom:10px;border-bottom:2px solid var(--brand-deep)}
+.dom-head h3{margin:0;font-weight:650;letter-spacing:-.02em;font-size:1.15rem}
+.meter.sm{font-size:.72rem;padding:4px 12px}
+.meter.mid{background:#fff6e0;color:#8a5a00}
+.grp{font:600 .7rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--brand);margin:18px 0 4px}
+.grp.alert{color:var(--danger)}
+.item .grow{flex:1;min-width:0}
+.item.alert.on{background:linear-gradient(90deg,var(--danger-bg),transparent);box-shadow:inset 4px 0 0 var(--danger)}
+details.ask summary{cursor:pointer;font-size:.8rem;font-weight:700;color:var(--brand-strong);margin-top:3px;list-style:none;display:inline-block}
+details.ask summary::-webkit-details-marker{display:none}
+details.ask summary::before{content:"＋ "}
+details.ask[open] summary::before{content:"− "}
+details.ask ul{margin:6px 0 4px;padding-left:18px;font-size:.85rem;color:var(--muted)}
+details.ask li{margin:3px 0}
+.chks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(max-width:640px){.chks{grid-template-columns:1fr}}
+.chk{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px 14px 14px 5px;background:var(--surface-2);cursor:pointer;font-size:.9rem;font-weight:600;transition:.15s}
+.chk:hover{background:var(--brand-soft)}
+.chk input{width:18px;height:18px;accent-color:var(--brand);flex:none}
+
+/* pied de page */
+.footer{margin-top:60px;background:var(--brand-deep);color:rgba(255,255,255,.78);border-radius:64px 8px 0 0;padding:40px 0 44px;font-size:.88rem}
+.footer strong{color:#fff}
+.footer p{margin:0 0 8px;max-width:80ch}
+.footer .muted{color:rgba(255,255,255,.6)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--brand-deep);color:#fff;padding:12px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;font-size:.9rem;max-width:90vw;z-index:99}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ----- mode intégré dans Dentadi (?embed ou page dans un cadre) ----- */
+.embed{--topbar-h:0px;scroll-padding-top:14px}
+.embed .beta-bar,.embed .topbar,.embed .hero{display:none}
+.embed .aside{top:14px}
+.embed body{padding-top:6px}
+@media print{
+  body{background:#fff}
+  body *{visibility:hidden}
+  #paper,#paper *{visibility:visible}
+  #paper{position:absolute;left:0;top:0;width:100%;max-width:none;box-shadow:none;padding:0;min-height:0}
+  .paper-wrap{background:none;padding:0}
+  #paper .ph{background:none}
+}
+</style>
+</head>
+<body>
+<div class="beta-bar" role="note"><strong>Outil d’aide au dépistage</strong> · ne remplace pas le jugement clinique : à valider par le praticien et l’encadrant.</div>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#top" aria-label="Aide à la consultation, accueil">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="96 40 190 310" fill="none" stroke="#fff" stroke-width="22" stroke-linejoin="round"><path d="M104 118C104 62 148 40 190 56C232 40 276 62 276 118C276 158 260 178 256 216C252 264 244 308 228 336C222 346 210 340 206 324C200 298 196 264 190 248C184 264 180 298 174 324C170 340 158 346 152 336C136 308 128 264 124 216C120 178 104 158 104 118Z"/></svg></span>
+      <span class="brand-txt"><strong>Dentadi</strong><small>Éducation fonctionnelle</small></span>
+    </a>
+    <nav class="mainnav" aria-label="Navigation">
+      <a href="#patient">Patient</a><a href="#q-orl">Questionnaires</a><a href="#actions">Actions</a><a href="#courriers">Courriers</a>
+    </nav>
+  </div>
+</header>
+<section class="hero" id="top">
+  <div class="hero-art" aria-hidden="true"><svg viewBox="10 24 360 340" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"><path d="M104 118C104 62 148 40 190 56C232 40 276 62 276 118C276 158 260 178 256 216C252 264 244 308 228 336C222 346 210 340 206 324C200 298 196 264 190 248C184 264 180 298 174 324C170 340 158 346 152 336C136 308 128 264 124 216C120 178 104 158 104 118Z"/></svg></div>
+  <div class="wrap">
+    <p class="kicker">Dépistage &amp; orientation · CHU Dijon Bourgogne</p>
+    <h1>Aide à la consultation — Éducation fonctionnelle</h1>
+    <p class="lead">Repérez les signes en consultation, obtenez l’orientation recommandée et générez un courrier d’adressage motivé pour l’ORL, l’orthodontiste ou le rééducateur.</p>
+    <div class="hero-chips"><span>🌬️ Ventilation &amp; sommeil</span><span>🦴 Structures crânio-faciales</span><span>👅 Oro-myofacial</span></div>
+  </div>
+</section>
+<div class="wrap">
+    <div class="privacy" role="note">
+      <div class="ic">🔒</div>
+      <div><b>Secret professionnel respecté.</b> Cette page fonctionne uniquement dans votre navigateur : aucune donnée patient n’est envoyée, enregistrée ni stockée (pas de cookie, pas de sauvegarde automatique). Tout disparaît à la fermeture ou à l’actualisation de la page. Seules vos coordonnées de praticien peuvent être mémorisées sur cet appareil.</div>
+    </div>
+
+  <div class="layout">
+    <main>
+      <!-- Patient -->
+      <section class="card" id="patient">
+        <h2><span class="chip-ic">👤</span> Patient &amp; contexte</h2>
+        <p class="sub">Aucun champ n’est conservé : les données restent sur cet écran.</p>
+        <div class="grid2">
+          <label class="f">Nom &amp; prénom du patient<input class="inp" id="f-nom" autocomplete="off" placeholder="ex. Léa Martin"></label>
+          <label class="f">Date de naissance<input class="inp" id="f-dob" type="date" autocomplete="off"></label>
+          <label class="f">Date de consultation<input class="inp" id="f-date" type="date" autocomplete="off"></label>
+          <div class="f">Âge<div class="agebox" id="age">—</div></div>
+          <label class="f">Médecin traitant / pédiatre <span class="n">(copie du courrier)</span><input class="inp" id="f-med" autocomplete="off" placeholder="Dr …"></label>
+          <label class="f">Motif / contexte<input class="inp" id="f-motif" list="motifs" autocomplete="off" value="Examen prévention (EBD 3-24 ans)"></label>
+          <datalist id="motifs"><option value="Examen prévention (EBD 3-24 ans)"><option value="Première consultation"><option value="Contrôle de suivi"><option value="Adressé par un confrère"></datalist>
+        </div>
+      </section>
+
+      <div id="questionnaires"></div>
+
+      <!-- Actions -->
+      <section class="card" id="actions">
+        <h2><span class="chip-ic">✨</span> 4. Actions au fauteuil &amp; conseils aux parents</h2>
+        <p class="sub">Conseils simples au fauteuil (prévention / interception) et dispositifs EF Line (Orthoplus). Ces éléments sont repris dans les courriers lorsqu’ils sont renseignés.</p>
+        <div class="f" style="margin-bottom:6px">Conseils remis</div>
+        <div class="chks" id="conseils">
+          <label class="chk"><input type="checkbox" data-c="vent"><span>Ventilation : hygiène nasale, mouchage, ventilation nasale</span></label>
+          <label class="chk"><input type="checkbox" data-c="succ"><span>Succion / parafonctions : conscientisation, arrêt progressif</span></label>
+          <label class="chk"><input type="checkbox" data-c="mast"><span>Mastication : alimentation variée et plus « dure »</span></label>
+          <label class="chk"><input type="checkbox" data-c="repos"><span>Position de repos : langue au palais, lèvres closes</span></label>
+        </div>
+        <div class="grid2" style="margin-top:18px">
+          <label class="f">Éducateur fonctionnel prescrit
+            <select class="inp" id="f-ef"><option>Aucun</option><option>EF Kid</option><option>EF T Pro</option><option>EF Start</option><option>EF Profil</option><option>EF T Slim</option><option>EF Classe II</option><option>EF Classe III</option><option>EF Guide</option><option>EF Spécifique (Intercepteur labial / Exerlangue)</option><option>EF TMJ</option><option>Autre</option></select>
+          </label>
+          <label class="f">Typologie faciale observée
+            <select class="inp" id="f-typo"><option value="">Non renseignée</option><option value="mésofaciale (normodivergente)">Méso : étage nasal = étage buccal (équilibré)</option><option value="dolichofaciale (hyperdivergente)">Dolicho : étage buccal &gt; étage nasal (+ haut, – large)</option><option value="brachyfaciale (hypodivergente)">Brachy : étage buccal &lt; étage nasal (+ large, – haut)</option></select>
+          </label>
+          <label class="f">Position de repos physiologique <span class="n">(langue au palais + lèvres closes)</span>
+            <select class="inp" id="f-repos"><option value="">Non évaluée</option><option value="ok">Conforme</option><option value="ko">Non conforme</option></select>
+          </label>
+          <label class="f">Contrôle prévu <span class="n">(toutes les 4 à 6 semaines)</span><input class="inp" id="f-ctrl" type="date" autocomplete="off"></label>
+        </div>
+        <p class="note">Éducateur fonctionnel : 1 à 2 h dans la journée et toute la nuit, associé à de courts exercices de rééducation. L’observance conditionne le résultat.</p>
+      </section>
+
+      <!-- Letters -->
+      <section class="card" id="courriers">
+        <h2><span class="chip-ic">✉️</span> Courriers d’adressage</h2>
+        <p class="sub">Générés en direct d’après vos réponses, avec le motif de chaque adressage. Le texte reste modifiable avant impression.</p>
+        <div class="tabs" id="tabs"></div>
+        <div class="status" id="lstatus"></div>
+        <div class="grid3" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+          <label class="f">Destinataire <span class="n">(facultatif)</span><input class="inp" id="f-dest" autocomplete="off" placeholder="Facultatif — laissé vide si inconnu"></label>
+          
+          <label class="f" style="display:flex;align-items:flex-end;gap:8px;text-transform:none;letter-spacing:0;font-size:.9rem;font-weight:600;color:var(--ink)"><input type="checkbox" id="f-anon" style="width:18px;height:18px;margin-bottom:12px"> <span style="margin-bottom:10px">Initiales seulement dans le courrier</span></label>
+        </div>
+        <details style="margin-top:14px" id="prat-details">
+          <summary style="cursor:pointer;font-weight:700;color:var(--teal-d)">Vos coordonnées de praticien (mémorisées sur cet appareil)</summary>
+          <div class="grid2" style="margin-top:12px">
+            <label class="f">Nom &amp; prénom<input class="inp" id="p-nom" autocomplete="off" placeholder="Dr Prénom Nom"></label>
+            <label class="f">Titre<input class="inp" id="p-titre" autocomplete="off" value="Chirurgien-Dentiste"></label>
+            <label class="f">Établissement / service<input class="inp" id="p-adr" autocomplete="off" value="CHU Dijon Bourgogne — Service d’odontologie"></label>
+            <label class="f">Téléphone &amp; e-mail <span class="n">(facultatif)</span><input class="inp" id="p-contact" autocomplete="off"></label>
+          </div>
+        </details>
+        <div class="lt-tools">
+          <button class="btn" id="b-print" type="button">🖨️ Imprimer / PDF</button>
+          <button class="btn ghost" id="b-copy" type="button">📋 Copier le texte</button>
+          <button class="btn ghost" id="b-doc" type="button">⬇️ Télécharger (Word)</button>
+        </div>
+        <div class="edited-banner" id="edited">✏️ Ce courrier a été modifié à la main : il ne suit plus vos réponses. <button class="btn sm ghost" id="b-regen" type="button">Régénérer</button></div>
+        <div class="paper-wrap"><div id="paper" contenteditable="true" spellcheck="false" autocorrect="off" autocapitalize="off" aria-label="Courrier d'adressage modifiable"></div></div>
+        <p class="note">Courrier d’aide à la décision issu d’un questionnaire de dépistage : il ne constitue pas un diagnostic et doit être relu, adapté et signé par le praticien.</p>
+      </section>
+    </main>
+
+    <aside class="aside">
+      <div class="card">
+        <div class="parcours p0" id="parcours"></div>
+        <div id="sp-list" style="margin-top:8px"></div>
+        <p class="note"><b>Seuils (grille de synthèse)</b> · Ventilation : ≥ 2 alertes → ORL · Sommeil : ≥ 1 alerte → ORL + médecin du sommeil · Structures : ≥ 1 alerte → orthodontiste · Fonctions : ≥ 2 alertes → rééducateur. Parcours d’après l’arbre décisionnel.</p>
+        <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn danger sm" id="b-reset" type="button">🗑️ Nouveau patient (tout effacer)</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+  <footer class="footer"><div class="wrap"><p><strong>Usage professionnel.</strong> Outil d’aide à la consultation : il ne remplace ni le jugement clinique du praticien, ni les recommandations officielles en vigueur.</p><p class="muted">Contenu d’après le guide « L’éducation fonctionnelle » (Objectif Prévention, UFSBD / SFODF, avec Orthoplus, novembre 2026). Aucune donnée patient n’est collectée.</p></div></footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+'use strict';
+/* =====================================================================
+   Contenu d'après « L'éducation fonctionnelle » — Objectif Prévention
+   (UFSBD / SFODF, avec Orthoplus), novembre 2026 :
+   pages 5-7 « En consultation, quoi repérer ? », page 8 grille de synthèse,
+   page 9 arbre décisionnel, pages 10-15 « À qui adresser et pourquoi ? »
+   ===================================================================== */
+const DOMAINS = {
+ vent:{name:'Ventilation',thr:2,rule:"≥ 2 signes d'alerte : contrôle ORL",act:"un contrôle ORL dès 2 signes d'alerte",
+  signs:[
+   {id:'v1',label:'Ventilation orale ou mixte persistante',ask:["L'enfant a-t-il tendance à garder la bouche ouverte, en journée et/ou pendant le sommeil ?"],
+    letter:'Une ventilation orale ou mixte persistante',why:"La ventilation nasale stricte, de jour comme de nuit, est la ventilation physiologique ; une ventilation orale ou mixte est dite « dyspraxique » et conditionne l'ensemble des fonctions oro-faciales."},
+   {id:'v2',label:'Lèvres ouvertes au repos',ask:["Au repos, les lèvres restent-elles spontanément entrouvertes ?","Paraissent-elles hypotoniques, larges ou sèches ?"],
+    letter:'Des lèvres entrouvertes au repos (incompétence labiale)',why:"Marqueur clinique fréquent d'une ventilation orale et d'une hypotonie labiale, souvent associé à une posture linguale basse."},
+   {id:'v3',label:'Congestion nasale fréquente',ask:["L'enfant est-il souvent congestionné ou enrhumé ? Sait-il se moucher seul ?","Bénéficie-t-il d'un suivi ORL ? A-t-il ou a-t-il eu un traitement médicamenteux pour des troubles ORL ou respiratoires ?","A-t-il déjà consulté un allergologue ? Existe-t-il un terrain allergique familial ?"],
+    letter:'Une congestion nasale fréquente',why:"Même sans obstacle anatomique majeur, une obstruction nasale fonctionnelle limite le passage de l'air par le nez et favorise une ventilation orale qui s'installe dans le temps."},
+   {id:'v4',label:"Signes évocateurs d'allergie",ask:["Éternuements répétés, congestion nasale chronique, écoulement nasal, toux ou sifflements respiratoires ?","A-t-il ou a-t-il eu de l'asthme ?"],
+    letter:"Des signes évocateurs d'allergie (éternuements, rhinorrhée, toux, sifflements ou asthme)",why:"Une allergie respiratoire ou un asthme a un impact sur la ventilation nasale et la qualité du sommeil ; en cas de doute, un bilan spécialisé (ORL, pneumologue, allergologue) est préférable."},
+   {id:'v5',label:'Hypertrophie amygdalienne suspectée ou connue',ask:["L'examen clinique évoque-t-il une hypertrophie amygdalienne ?","Classification de Friedman : 0 = luette et piliers visibles · 1 = amygdales cachées dans la loge · 2 = dépassent la loge · 3 = dépassent largement la loge sans se toucher sur la ligne médiane · 4 = jointes au niveau de la luette."],
+    letter:'Une hypertrophie amygdalienne suspectée ou connue',why:"Elle peut réduire le calibre des voies aériennes supérieures ; elle ne constitue pas à elle seule une indication chirurgicale, son retentissement devant être évalué par le médecin ORL."}
+  ],
+  alerts:[
+   {id:'va1',label:'Obstruction nasale persistante',letter:'Une obstruction nasale persistante',why:"Une obstruction chronique impose de rechercher une cause anatomique (cornets, végétations adénoïdes) ou inflammatoire avant d'entreprendre une rééducation oro-myofonctionnelle."},
+   {id:'va2',label:'Ventilation orale quasi permanente',letter:'Une ventilation orale quasi permanente',why:"Installée dans le temps, elle peut contribuer au maintien d'altérations des fonctions oro-faciales et de la croissance crânio-faciale."},
+   {id:'va3',label:'Hypertrophie amygdalienne associée à des symptômes respiratoires',letter:'Une hypertrophie amygdalienne associée à des symptômes respiratoires',why:"L'association d'amygdales volumineuses et de symptômes respiratoires évoque une obstruction des voies aériennes supérieures à explorer."},
+   {id:'va4',label:'Association à des troubles respiratoires du sommeil',letter:'Une association à des troubles respiratoires du sommeil',why:"Une ventilation orale associée à des troubles respiratoires du sommeil justifie un bilan ORL."}
+  ]},
+ somm:{name:'Sommeil',thr:1,rule:"≥ 1 signe d'alerte : contrôle ORL et médecin du sommeil",act:"un contrôle ORL et un avis du médecin du sommeil dès 1 signe d'alerte",
+  signs:[
+   {id:'s1',label:'Ronflements réguliers',ask:["L'enfant ronfle-t-il régulièrement ou présente-t-il une ventilation bruyante la nuit et/ou pendant les siestes ?"],letter:'Des ronflements réguliers',why:"Un ronflement habituel témoigne d'une résistance au passage de l'air pendant le sommeil."},
+   {id:'s2',label:'Respiration bruyante pendant le sommeil',ask:[],letter:'Une respiration bruyante pendant le sommeil',why:"Elle traduit un passage de l'air gêné pendant la nuit."},
+   {id:'s3',label:'Sommeil agité',ask:["Bouge-t-il beaucoup pendant la nuit ?","Présente-t-il des réveils fréquents ou des cauchemars réguliers ?"],letter:'Un sommeil agité',why:"Il est fréquemment associé à une fragmentation du sommeil par effort respiratoire nocturne."},
+   {id:'s4',label:'Transpiration nocturne importante',ask:["L'enfant transpire-t-il beaucoup pendant son sommeil ou a-t-il tendance à se découvrir fréquemment ?"],letter:'Une transpiration nocturne importante',why:"Elle peut traduire un effort respiratoire pendant le sommeil."},
+   {id:'s5',label:'Réveils nocturnes fréquents',ask:[],letter:'Des réveils nocturnes fréquents',why:"Ils témoignent d'un sommeil non réparateur."},
+   {id:'s6',label:"Difficultés d'endormissement",ask:["S'endort-il facilement le soir ou, au contraire, lutte-t-il contre l'endormissement ?"],letter:"Des difficultés d'endormissement",why:"Elles participent au tableau de sommeil de mauvaise qualité."},
+   {id:'s7',label:'Énurésie ou nycturie',ask:["Présente-t-il une énurésie nocturne ?","Se réveille-t-il pendant la nuit pour uriner ? Boit-il régulièrement la nuit ?"],letter:'Une énurésie ou une nycturie',why:"Elles sont fréquemment associées à des troubles respiratoires du sommeil."},
+   {id:'s8',label:'Fatigue ou somnolence diurne',ask:["L'enfant paraît-il fatigué au réveil ?"],letter:'Une fatigue ou une somnolence diurne',why:"Retentissement diurne d'un sommeil non réparateur."},
+   {id:'s9',label:"Troubles de l'attention, de la concentration ou du comportement",ask:["Rencontre-t-il des difficultés dans les apprentissages ?","Présente-t-il une agitation inhabituelle ou des difficultés à se poser et à se concentrer ?","Des troubles neurodéveloppementaux (TDAH…) ont-ils été suspectés ou diagnostiqués ?"],letter:"Des troubles de l'attention, de la concentration ou du comportement",why:"Ils peuvent être le reflet d'un sommeil de mauvaise qualité et sont à replacer dans leur contexte."}
+  ],
+  alerts:[
+   {id:'sa1',label:'Pauses respiratoires observées',ask:["Les parents ont-ils déjà observé des pauses respiratoires ou des reprises inspiratoires marquées pendant le sommeil ?","Ont-ils également remarqué des grincements dentaires nocturnes ?"],letter:'Des pauses respiratoires observées pendant le sommeil',why:"Signe d'alerte évocateur d'un syndrome d'apnées obstructives du sommeil de l'enfant : il justifie à lui seul un contrôle ORL et un avis du médecin du sommeil."},
+   {id:'sa2',label:"Reprises inspiratoires marquées / sensation d'étouffement",letter:"Des reprises inspiratoires marquées ou une sensation d'étouffement",why:"Elles traduisent des efforts respiratoires nocturnes importants."},
+   {id:'sa3',label:'Ronflements fréquents associés à une ventilation orale nocturne',letter:'Des ronflements fréquents associés à une ventilation orale nocturne',why:"Cette association oriente vers une obstruction des voies aériennes supérieures pendant le sommeil."},
+   {id:'sa4',label:'Retentissement diurne important',letter:'Un retentissement diurne important',why:"Un retentissement scolaire, comportemental ou une somnolence marquée est un élément de gravité à prendre en compte."}
+  ]},
+ stru:{name:'Structures crânio-faciales',thr:1,rule:"≥ 1 signe d'alerte : avis orthodontique",act:"un avis orthodontique dès 1 signe d'alerte",
+  signs:[
+   {id:'t1',label:'Asymétrie faciale / déviation du menton',ask:[],letter:'Une asymétrie faciale ou une déviation du menton',why:"Elle peut traduire une déviation mandibulaire fonctionnelle ou une asymétrie de croissance à évaluer."},
+   {id:'t2',label:'Profil convexe ou concave',ask:[],letter:'Un profil convexe ou concave',why:"Il oriente vers un décalage sagittal des bases osseuses."},
+   {id:'t3',label:'Rétrognathie ou prognathie mandibulaire suspectée',ask:[],letter:'Une rétrognathie ou une prognathie mandibulaire suspectée',why:"Anomalie sagittale à objectiver par le bilan orthodontique."},
+   {id:'t4',label:'Tendance faciale verticale ou horizontale marquée',ask:["Typologie : méso (étage nasal = étage buccal, croissance équilibrée) · dolicho (étage buccal > étage nasal, croissance verticale dominante) · brachy (étage buccal < étage nasal, croissance horizontale dominante)."],letter:'Une tendance faciale verticale ou horizontale marquée',why:"La typologie faciale oriente le pronostic de croissance et le choix des dispositifs."},
+   {id:'t5',label:'Incompétence labiale au repos',ask:[],letter:'Une incompétence labiale au repos',why:"Elle est souvent associée à une ventilation orale et à des malpositions de repos."}
+  ],
+  alerts:[
+   {id:'ta1',label:'Palais étroit',ask:["Palais étroit ou ogival (par opposition à un palais rond, large ou en U).","Arcade étroite : absence de diastèmes, encombrement antérieur."],letter:'Un palais étroit (insuffisance transversale)',why:"Marqueur d'insuffisance transversale du maxillaire, souvent associé à la ventilation orale et à la posture linguale basse ; l'interception est d'autant plus efficace que la croissance est active."},
+   {id:'ta2',label:'Béance antérieure',ask:["Sens vertical : béance antérieure."],letter:'Une béance antérieure',why:"Anomalie du sens vertical fréquemment entretenue par une dysfonction (interposition linguale, succion, ventilation orale) dont la cause doit être recherchée."},
+   {id:'ta3',label:'Supraclusion',ask:["Sens vertical : recouvrement incisif augmenté."],letter:'Une supraclusion (recouvrement incisif augmenté)',why:"Anomalie du sens vertical dont l'évolution et le retentissement sur la croissance doivent être évalués."},
+   {id:'ta4',label:'Tendance classe II ou classe III',ask:["Sens antéropostérieur : classe II ou classe III dentaire.","À la panoramique : rhizalyse inhabituelle des deuxièmes molaires temporaires liée à l'éruption des premières molaires permanentes ?"],letter:'Une tendance à la classe II ou à la classe III dentaire',why:"Un décalage sagittal repéré tôt permet de choisir le moment optimal d'une prise en soins interceptive."},
+   {id:'ta5',label:'Surplomb augmenté ou inversé',ask:["Surplomb augmenté : proalvéolie / biproalvéolie, incisives en éventail.","Surplomb inversé : occlusion inversée antérieure. Rétrusion incisive : version linguale / rétroalvéolie. Rétrognathie / prognathie."],letter:'Un surplomb augmenté ou inversé',why:"Un surplomb augmenté expose les incisives aux traumatismes et peut traduire une dysfonction ; un surplomb inversé évoque une classe III à évaluer précocement."},
+   {id:'ta6',label:'Occlusion inversée antérieure ou postérieure',ask:["Sens transversal : occlusion inversée latérale (uni ou bilatérale)."],letter:'Une occlusion inversée antérieure ou postérieure',why:"Un articulé croisé, surtout avec déviation mandibulaire, peut retentir sur la croissance et la symétrie faciale ; sa correction précoce est généralement recommandée."}
+  ]},
+ fonc:{name:'Fonctions oro-myofaciales',thr:2,rule:"≥ 2 signes d'alerte : évaluation spécialisée (kinésithérapeute ou orthophoniste formé)",act:"une évaluation spécialisée (kinésithérapeute ou orthophoniste formé en rééducation oro-myofonctionnelle) dès 2 signes d'alerte",
+  signs:[
+   {id:'f1',label:'Posture linguale basse ou interposition linguale',ask:["Au repos, la langue est-elle visible entre les dents ?","Envahit-elle le secteur incisif et/ou les bords occlusaux latéraux ?"],letter:'Une posture linguale basse ou une interposition linguale',why:"Une langue qui ne repose pas au palais prive le maxillaire de son moteur de croissance transversale et favorise l'étroitesse palatine ainsi que la ventilation orale."},
+   {id:'f2',label:'Déglutition atypique suspectée',ask:["Observer la déglutition salivaire, éventuellement lèvres légèrement entrouvertes.","Existe-t-il une interposition linguale, une contraction excessive des lèvres ou du menton, une projection de la tête, une langue visible en position antérieure au moment de la déglutition ?"],letter:'Une déglutition atypique suspectée',why:"Des déglutitions répétées avec interposition linguale exercent des forces anormales sur les arcades et peuvent compromettre la stabilité d'un traitement orthodontique."},
+   {id:'f3',label:'Difficultés alimentaires / sélectivité des textures',ask:["L'enfant présente-t-il une sélectivité alimentaire ? Accepte-t-il les textures dures et fibreuses adaptées à son âge ?","Alimentation du nourrisson difficile : adaptation du lait, abandon de l'allaitement, reflux gastro-œsophagien, coliques ?","Pendant les repas : mange-t-il la bouche ouverte ? mastication bruyante ? facilement distrait ? rapidement ou très lentement ?"],letter:'Des difficultés alimentaires ou une sélectivité des textures',why:"Une mastication pauvre prive les maxillaires d'une stimulation nécessaire à leur croissance et peut révéler un déséquilibre fonctionnel."},
+   {id:'f4',label:'Trouble articulatoire de type sigmatisme',ask:["L'enfant est-il facilement intelligible ?","Sigmatisme antérieur : antériorisation des sons ch > s et j > z, langue visible sur t, d, n ; interposition linguale lors de la phonation.","Sigmatisme latéral : fuite d'air latérale sur certains phonèmes (chuintement : s, z, ch, j)."],letter:'Un trouble articulatoire de type sigmatisme',why:"Le sigmatisme est le plus souvent lié à une position linguale inadaptée et relève d'une prise en charge rééducative."},
+   {id:'f5',label:'Parafonctions persistantes : succion, mordillements, interposition…',ask:["L'enfant conserve-t-il une habitude de succion : tétine, pouce, autre doigt ou doudou ? Succion de structures intra-orales : langue, lèvres ou joues ?","Tendance à mordiller des objets ou ses vêtements, à porter fréquemment des objets à la bouche, à se lécher régulièrement les lèvres ? Irritation périorale évocatrice d'un pourléchage ?","À noter : certaines parafonctions intra-orales sont discrètes et peuvent passer inaperçues."],letter:"Des parafonctions persistantes (succion, mordillements, interposition…)",why:"Au-delà de 3 ans, la succion non nutritive entretient des déformations dento-squelettiques et des schémas moteurs inadaptés."},
+   {id:'f6',label:'Bruxisme rapporté',ask:[],letter:'Un bruxisme rapporté',why:"À replacer dans son contexte fonctionnel (ventilation, sommeil, parafonctions)."},
+   {id:'f7',label:'Mobilité linguale réduite / frein lingual restrictif suspecté',ask:["À l'examen : le frein paraît-il anatomiquement court ? La langue prend-elle une forme en cœur à la protrusion ? L'élévation linguale paraît-elle limitée ? Des tensions apparaissent-elles lors de l'élévation manuelle ? L'ouverture buccale avec l'apex lingual maintenu au palais est-elle nettement réduite par rapport à l'ouverture maximale ?","Attention : l'aspect anatomique du frein ne suffit pas à conclure à une restriction fonctionnelle ; l'évaluation (outil TABBY) tient compte de la mobilité linguale et du retentissement fonctionnel."],letter:'Une mobilité linguale réduite ou une suspicion de frein lingual restrictif',why:"Un frein restrictif peut empêcher l'élévation de la langue, donc la posture haute, la déglutition efficace et parfois l'articulation."}
+  ],
+  alerts:[
+   {id:'fa1',label:'Limitation importante de la mobilité linguale avec retentissement fonctionnel',letter:'Une limitation importante de la mobilité linguale avec retentissement fonctionnel',why:"Le retentissement fonctionnel (posture, déglutition, alimentation, articulation) justifie une évaluation spécialisée."},
+   {id:'fa2',label:'Malposition linguale persistante associée à une anomalie dento-alvéolaire',letter:'Une malposition linguale persistante associée à une anomalie dento-alvéolaire',why:"La persistance de la malposition entretient la dysmorphose et en compromet la stabilité."},
+   {id:'fa3',label:'Parafonction importante ou persistante avec retentissement clinique',letter:'Une parafonction importante ou persistante avec retentissement clinique',why:"Une parafonction installée et visible cliniquement nécessite une prise en charge rééducative."}
+  ]}
+};
+const SPECS = {
+ orl:{icon:'🌬️',num:1,title:'Ventilation & sommeil',target:'Cible ORL',tab:'ORL',domains:['vent','somm'],
+  objet:"Demande de bilan ORL",
+  intro:"Lors de l'anamnèse et de l'examen clinique de la sphère oro-faciale, j'ai relevé les éléments suivants concernant la ventilation et le sommeil :",
+  request:"Je vous l'adresse pour un bilan ORL à la recherche d'un obstacle ventilatoire, avant toute rééducation myofonctionnelle."},
+ odf:{icon:'🦴',num:2,title:'Structures crânio-faciales',target:'Cible ODF',tab:'Orthodontiste',domains:['stru'],
+  objet:"Demande d'avis orthodontique",
+  intro:"L'examen clinique des structures crânio-faciales et de l'occlusion a mis en évidence les éléments suivants :",
+  request:"Je vous l'adresse pour un bilan orthodontique et l'opportunité d'une prise en soins interceptive."},
+ reed:{icon:'👅',num:3,title:'Fonctions oro-myofaciales',target:'Rééducateur',tab:'Rééducateur',domains:['fonc'],
+  objet:"Demande de bilan oro-myofonctionnel",
+  intro:"Lors de mon examen fonctionnel, j'ai observé les déséquilibres oro-myofonctionnels suivants :",
+  request:"Je vous l'adresse pour un bilan oro-myofonctionnel et une rééducation si nécessaire."}
+};
+const KEYS=['orl','odf','reed'];
+const CONSEILS={vent:"ventilation (hygiène nasale, mouchage, ventilation nasale)",succ:"succion et parafonctions (conscientisation, arrêt progressif)",mast:"mastication (alimentation variée et plus « dure »)",repos:"position de repos physiologique (langue au palais, lèvres closes)"};
+
+/* ---------- État ---------- */
+const $=s=>document.querySelector(s);
+const answers={}; let curTab='orl';
+const letters={orl:'',odf:'',reed:''}; const edited={orl:false,odf:false,reed:false};
+Object.values(DOMAINS).forEach(d=>[...d.signs,...d.alerts].forEach(i=>answers[i.id]=false));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const todayISO=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const addDaysISO=(iso,n)=>{const d=new Date(iso+'T12:00:00');d.setDate(d.getDate()+n);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const fmtDate=iso=>{if(!iso)return '';const [y,m,d]=iso.split('-');return d+'/'+m+'/'+y};
+const plur=(n,a,b)=>n+' '+(n>1?b:a);
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),3200)}
+
+/* ---------- Questionnaires ---------- */
+function itemHTML(i,alert){
+ const ask=(i.ask&&i.ask.length)?`<details class="ask"><summary>Que repérer ?</summary><ul>${i.ask.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></details>`:'';
+ return `<div class="item ${alert?'alert':''}" id="it-${i.id}">
+   <div class="grow"><div class="t">${alert?'<span class="badge-alert">Alerte</span>':''}${esc(i.label)}</div>${ask}</div>
+   <div class="seg" data-id="${i.id}" role="group" aria-label="${esc(i.label)}"><button type="button" data-v="0" class="sel-no">Non</button><button type="button" data-v="1">Oui</button></div>
+  </div>`;
+}
+function buildQuestionnaires(){
+ const host=$('#questionnaires');
+ host.innerHTML=KEYS.map(k=>{const S=SPECS[k];return `
+ <section class="card" id="q-${k}">
+  <div class="qhead"><div class="l"><span class="chip-ic">${S.icon}</span><h2>${S.num}. ${S.title}</h2><span class="tag">${S.target}</span></div><span class="meter" id="m-${k}"></span></div>
+  ${S.domains.map(dk=>{const D=DOMAINS[dk];return `
+   <div class="dom-head"><h3>${S.domains.length>1?D.name:'Signes à repérer'}</h3><span class="meter sm" id="md-${dk}"></span></div>
+   <div class="rule">🎯 <b>Si ${D.rule}</b></div>
+   <div class="grp">Signes à repérer</div>
+   ${D.signs.map(i=>itemHTML(i,false)).join('')}
+   <div class="grp alert">⚠️ Signes d’alerte nécessitant une vigilance particulière</div>
+   ${D.alerts.map(i=>itemHTML(i,true)).join('')}`}).join('')}
+ </section>`}).join('');
+ host.addEventListener('click',e=>{
+  const b=e.target.closest('.seg button'); if(!b)return;
+  const id=b.parentNode.dataset.id; answers[id]=b.dataset.v==='1'; refreshSeg(b.parentNode,answers[id]); update();
+ });
+}
+function refreshSeg(seg,on){
+ seg.querySelector('[data-v="0"]').className=on?'':'sel-no';
+ seg.querySelector('[data-v="1"]').className=on?'sel-yes':'';
+ const it=seg.closest('.item'); if(it) it.classList.toggle('on',on);
+ seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.v==='1')===on)));
+}
+
+/* ---------- Calculs (grille de synthèse p.8, arbre décisionnel p.9) ---------- */
+function domState(dk){
+ const D=DOMAINS[dk];
+ const A=D.alerts.filter(i=>answers[i.id]).length, C=D.signs.filter(i=>answers[i.id]).length;
+ return {A,C,n:A+C,trig:A>=D.thr};
+}
+function specState(k){
+ const ds=SPECS[k].domains.map(dk=>({dk,...domState(dk)}));
+ const A=ds.reduce((a,d)=>a+d.A,0), C=ds.reduce((a,d)=>a+d.C,0);
+ return {ds,A,C,n:A+C,trig:ds.some(d=>d.trig)};
+}
+function evals(){const r={};KEYS.forEach(k=>r[k]=specState(k));return r}
+function parcours(E){
+ const A=KEYS.reduce((a,k)=>a+E[k].A,0), C=KEYS.reduce((a,k)=>a+E[k].C,0);
+ const concerned=KEYS.filter(k=>E[k].n>0);
+ const withAlert=KEYS.filter(k=>E[k].A>0);
+ if(A>=2) return {lvl:2,list:concerned};
+ if(A===1) return {lvl:1,list:withAlert};
+ if(C>=2) return {lvl:2,list:concerned};
+ if(C===1) return {lvl:1,list:concerned};
+ return {lvl:0,list:[]};
+}
+function ageInfo(){
+ const dob=$('#f-dob').value, ref=$('#f-date').value||todayISO();
+ if(!dob) return null;
+ const a=new Date(dob+'T12:00:00'), b=new Date(ref+'T12:00:00');
+ let m=(b.getFullYear()-a.getFullYear())*12+b.getMonth()-a.getMonth(); if(b.getDate()<a.getDate()) m--;
+ if(m<0) return null;
+ const y=Math.floor(m/12), mm=m%12;
+ if(y===0) return mm+' mois';
+ if(y<3&&mm>0) return y+(y>1?' ans':' an')+' et '+mm+' mois';
+ return y+(y>1?' ans':' an');
+}
+function patientName(){
+ const n=$('#f-nom').value.trim(); if(!n) return null;
+ if($('#f-anon').checked) return n.split(/[\s-]+/).filter(Boolean).map(w=>w[0].toUpperCase()+'.').join('');
+ return n;
+}
+
+/* ---------- Interface ---------- */
+function meterText(st,thrOk){
+ if(st.trig) return {cls:'warn',txt:'⚠️ '+plur(st.A,'alerte','alertes')+' · '+plur(st.C,'signe','signes')+' — avis recommandé'};
+ if(st.n) return {cls:'mid',txt:plur(st.A,'alerte','alertes')+' · '+plur(st.C,'signe','signes')+' — contrôle / surveillance'};
+ return {cls:'',txt:'✓ RAS — surveillance'};
+}
+function update(){
+ const E=evals(), P=parcours(E);
+ $('#age').textContent=ageInfo()||'—';
+ KEYS.forEach(k=>{
+  const m=$('#m-'+k), t=meterText(E[k]); m.className='meter '+t.cls; m.textContent=t.txt;
+  E[k].ds.forEach(d=>{const x=meterText(d), el=$('#md-'+d.dk); el.className='meter sm '+x.cls; el.textContent=x.txt});
+ });
+ const p=$('#parcours'), names=P.list.map(k=>SPECS[k].tab).join(' + ');
+ if(P.lvl===2){p.className='parcours p2';p.innerHTML='🔀 ORIENTATION PLURIDISCIPLINAIRE<small>'+esc(names)+'</small>'}
+ else if(P.lvl===1){p.className='parcours p1';p.innerHTML='🎯 ORIENTATION CIBLÉE<small>'+esc(names)+'</small>'}
+ else{p.className='parcours p0';p.innerHTML='✅ PRÉVENTION &amp; SURVEILLANCE<small>Aucun signe repéré</small>'}
+ $('#sp-list').innerHTML=KEYS.map(k=>{const S=SPECS[k],e=E[k];
+  const s=e.trig?'⚠️ Avis recommandé':(e.n?'Contrôle / surveillance':'✓ RAS');
+  return `<div class="sp ${e.trig?'alert':''}"><div class="i">${S.icon}</div><div><div class="n">${S.target}</div><div class="s">${s} · ${e.A} alerte${e.A>1?'s':''} · ${e.C} signe${e.C>1?'s':''}</div></div><button class="go" data-go="${k}" type="button">Courrier</button></div>`}).join('');
+ $('#tabs').innerHTML=KEYS.map(k=>`<button type="button" class="tab ${k===curTab?'act':''} ${E[k].trig?'rec':''}" data-tab="${k}"><span class="dot"></span>${SPECS[k].icon} ${SPECS[k].tab}</button>`).join('');
+ KEYS.forEach(k=>{if(!edited[k]) letters[k]=genLetter(k,E)});
+ renderPaper(E);
+}
+function renderPaper(E){
+ E=E||evals();
+ const k=curTab, e=E[k], st=$('#lstatus');
+ st.className='status '+(e.trig?'rec':'no');
+ st.textContent=e.trig?'✅ Courrier recommandé d’après la grille de synthèse — prêt à relire, imprimer ou enregistrer en PDF.'
+  :(e.n?'ℹ️ Seuil d’alerte non atteint pour cette spécialité : le courrier reste possible (contrôle / surveillance), mais il n’est pas systématiquement recommandé.':'ℹ️ Aucun signe coché pour cette spécialité.');
+ const paper=$('#paper');
+ if(document.activeElement!==paper||!edited[k]) paper.innerHTML=letters[k];
+ $('#edited').classList.toggle('show',edited[k]);
+}
+
+/* ---------- Courriers ---------- */
+function ph(t){return '<span class="ph">'+esc(t)+'</span>'}
+function reasonFor(k,E){
+ const e=E[k];
+ if(!e.n) return "Aucun signe coché à ce jour.";
+ const parts=[];
+ e.ds.forEach(d=>{
+  if(d.trig){const D=DOMAINS[d.dk];parts.push(plur(d.A,"signe d'alerte","signes d'alerte")+(d.dk==='vent'?' ventilatoire'+(d.A>1?'s':''):d.dk==='somm'?' du sommeil':''))}
+ });
+ if(parts.length) return "Seuil d'alerte atteint : "+parts.join(' et ')+".";
+ return "Signes isolés, seuil d'alerte non atteint : demande de contrôle.";
+}
+function genLetter(k,E){
+ const S=SPECS[k], e=E[k];
+ const pn=$('#p-nom').value.trim(), pt=$('#p-titre').value.trim(), pa=$('#p-adr').value.trim(), pc=$('#p-contact').value.trim();
+ const name=patientName(), age=ageInfo(), dest=$('#f-dest').value.trim();
+ const date=fmtDate($('#f-date').value||todayISO());
+ let body='';
+ e.ds.forEach(d=>{
+  const D=DOMAINS[d.dk];
+  const al=D.alerts.filter(i=>answers[i.id]), si=D.signs.filter(i=>answers[i.id]);
+  if(!al.length&&!si.length) return;
+  if(S.domains.length>1) body+=`<p style="margin:10px 0 2px"><b>${D.name} :</b></p>`;
+  body+='<ul>'+al.map(i=>`<li>${esc(i.label)} <i>(signe d’alerte)</i></li>`).join('')+si.map(i=>`<li>${esc(i.label)}</li>`).join('')+'</ul>';
+ });
+ if(!body) body='<p><i>(Aucun signe coché.)</i></p>';
+
+ let request=esc(S.request);
+ if(k==='orl'&&e.ds.find(d=>d.dk==='somm').trig) request+=" Avis du médecin du sommeil à envisager.";
+
+ const ctx=[]; const typo=$('#f-typo').value, repos=$('#f-repos').value, ef=$('#f-ef').value, ctrl=$('#f-ctrl').value;
+ if(k==='odf'&&typo) ctx.push('typologie '+esc(typo));
+ if(k==='reed'&&repos) ctx.push(repos==='ok'?'position de repos conforme':'position de repos non conforme');
+ const cs=[...document.querySelectorAll('#conseils input:checked')].map(c=>CONSEILS[c.dataset.c]);
+ if(cs.length) ctx.push('conseils remis : '+cs.join(', '));
+ if(ef!=='Aucun'&&k!=='orl') ctx.push(esc(ef)+' prescrit'+(ctrl?', contrôle le '+fmtDate(ctrl):''));
+ const ctxP=ctx.length?`<p><b>Déjà fait :</b> ${ctx.join(' ; ')}.</p>`:'';
+
+ const cross=[];
+ KEYS.filter(o=>o!==k&&E[o].trig).forEach(o=>{
+  cross.push(o==='orl'?'un avis ORL':o==='odf'?'un avis orthodontique':'un bilan oro-myofonctionnel');
+ });
+ const crossP=cross.length?`<p>Par ailleurs, ${cross.join(' et ')} ${cross.length>1?'sont':'est'} demandé${cross.length>1?'s':''}.</p>`:'';
+ const copie=$('#f-med').value.trim();
+ const head=(pn?esc(pn):ph('Dr [Votre nom]'));
+ return `
+ <div class="l-head"><b>${head}</b>${pt?' — '+esc(pt):''}${(pa||pc)?'<br>'+[pa,pc].filter(Boolean).map(esc).join(' • '):''}</div>
+ <div class="l-meta"><p>Le ${date}${dest?'<br>À l’attention du '+esc(dest):''}</p></div>
+ <p><b>Objet :</b> ${esc(S.objet)}</p>
+ <p>Cher(e) Confrère,</p>
+ <p>Je vous adresse <b>${name?esc(name):ph('[Nom Prénom du patient]')}</b>, ${age?'âgé(e) de '+esc(age):ph('âgé(e) de [Âge]')}, vu(e) ce jour en consultation de prévention.</p>
+ <h4>Signes repérés :</h4>
+ ${body}
+ <h4>Motif de l’adressage :</h4>
+ <p>${reasonFor(k,E)} ${request}</p>
+ ${ctxP}
+ ${crossP}
+ <p>Confraternellement,</p>
+ <p>${head}</p>
+ ${copie?`<p style="font-size:.9rem">Copie à : ${esc(copie)}</p>`:''}
+ <div class="l-foot">Repérage selon le guide UFSBD / SFODF « L’éducation fonctionnelle » (2026). Aide à la décision, ne constitue pas un diagnostic. Document confidentiel.</div>`;
+}
+
+/* ---------- Événements ---------- */
+function bind(){
+ document.addEventListener('input',e=>{
+  if(e.target.id==='paper'){letters[curTab]=e.target.innerHTML;edited[curTab]=true;$('#edited').classList.add('show');return}
+  if(e.target.matches('input,select')){
+   if(e.target.id==='f-date'){ $('#f-ctrl').value=addDaysISO($('#f-date').value||todayISO(),35) }
+   if(e.target.id.startsWith('p-')) savePrat();
+   update();
+  }
+ });
+ document.addEventListener('click',e=>{
+  const tb=e.target.closest('[data-tab]'); if(tb){curTab=tb.dataset.tab;update();return}
+  const go=e.target.closest('[data-go]'); if(go){curTab=go.dataset.go;update();$('#courriers').scrollIntoView({behavior:'smooth',block:'start'});return}
+ });
+ $('#b-regen').addEventListener('click',()=>{edited[curTab]=false;update();toast('Courrier régénéré d’après vos réponses.')});
+ $('#b-print').addEventListener('click',()=>{try{window.print()}catch(_){}toast('Si l’impression ne s’ouvre pas (aperçu intégré), ouvrez le fichier HTML dans votre navigateur.')});
+ $('#b-copy').addEventListener('click',async()=>{
+  const txt=$('#paper').innerText;
+  try{await navigator.clipboard.writeText(txt);toast('Courrier copié dans le presse-papiers.')}
+  catch(_){try{const r=document.createRange();r.selectNodeContents($('#paper'));const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges();toast('Courrier copié.')}catch(__){toast('Copie impossible : sélectionnez le texte manuellement.')}}
+ });
+ $('#b-doc').addEventListener('click',()=>{
+  try{
+   const html='<html><head><meta charset="utf-8"><style>body{font-family:Georgia,serif;font-size:11pt;line-height:1.5}h4{color:#000;text-decoration:underline;font-size:11pt}.why{color:#3a3a3a;font-style:italic;display:block}.l-meta{text-align:right}</style></head><body>'+$('#paper').innerHTML+'</body></html>';
+   const blob=new Blob(['﻿',html],{type:'application/msword'});
+   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='courrier-'+curTab+'.doc';document.body.appendChild(a);a.click();a.remove();
+   toast('Si le téléchargement ne démarre pas (aperçu intégré), ouvrez le fichier HTML dans votre navigateur.');
+  }catch(_){toast('Téléchargement indisponible ici : utilisez « Copier le texte ».')}
+ });
+ let armed=false,tmr;
+ $('#b-reset').addEventListener('click',e=>{
+  const b=e.currentTarget;
+  if(!armed){armed=true;b.classList.add('armed');b.textContent='Confirmer l’effacement ?';tmr=setTimeout(()=>{armed=false;b.classList.remove('armed');b.textContent='🗑️ Nouveau patient (tout effacer)'},4000);return}
+  clearTimeout(tmr);armed=false;b.classList.remove('armed');b.textContent='🗑️ Nouveau patient (tout effacer)';resetPatient();
+ });
+}
+function resetPatient(){
+ ['f-nom','f-dob','f-med','f-dest','f-typo','f-repos'].forEach(id=>$('#'+id).value='');
+ $('#f-motif').value='Examen prévention (EBD 3-24 ans)'; $('#f-ef').value='Aucun'; $('#f-anon').checked=false;
+ document.querySelectorAll('#conseils input').forEach(c=>c.checked=false);
+ $('#f-date').value=todayISO(); $('#f-ctrl').value=addDaysISO(todayISO(),35);
+ KEYS.forEach(k=>edited[k]=false);
+ Object.keys(answers).forEach(id=>{answers[id]=false;refreshSeg(document.querySelector('.seg[data-id="'+id+'"]'),false)});
+ document.querySelectorAll('details.ask').forEach(d=>d.open=false);
+ curTab='orl'; update(); window.scrollTo({top:0,behavior:'smooth'}); toast('Toutes les données patient ont été effacées.');
+}
+function savePrat(){try{localStorage.setItem('ef_prat',JSON.stringify({n:$('#p-nom').value,t:$('#p-titre').value,a:$('#p-adr').value,c:$('#p-contact').value}))}catch(_){}}
+function loadPrat(){try{const o=JSON.parse(localStorage.getItem('ef_prat')||'null');if(o){$('#p-nom').value=o.n||'';$('#p-titre').value=o.t||'';$('#p-adr').value=o.a||'';$('#p-contact').value=o.c||''}}catch(_){}}
+
+buildQuestionnaires();
+document.querySelectorAll('.seg').forEach(s=>refreshSeg(s,false));
+$('#f-date').value=todayISO(); $('#f-ctrl').value=addDaysISO(todayISO(),35);
+loadPrat(); bind(); update();
+})();
+</script>
+</body>
+</html>

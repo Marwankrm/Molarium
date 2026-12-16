@@ -954,3 +954,22 @@ li.has-img>.li-body>ul{margin-top:4px}
 .soin-act .txt>.inj img{height:84px;max-width:112px}
 @media (max-width:420px){.inj img{height:74px;max-width:96px}li.has-img{gap:10px}.soin-act .txt>.inj img{height:70px;max-width:92px}}
 @media print{.inj img{height:60px;border-color:#bbb}}
+
+/* ===== Dépistage des troubles de la sphère orale (outil intégré) ===== */
+.dep-card{display:flex;align-items:center;gap:16px;margin:0 0 20px;padding:18px 20px;border-radius:24px 24px 24px 7px;background:var(--brand-soft);box-shadow:inset 0 0 0 1.5px var(--brand-line);color:var(--ink);text-decoration:none;transition:background .2s,box-shadow .2s,transform .12s}
+.dep-card:hover{background:#fff;box-shadow:inset 0 0 0 2px var(--brand)}
+.dep-card:active{transform:scale(.99)}
+.dep-ic{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:18px 18px 18px 6px;background:var(--brand);color:#fff}
+.dep-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.dep-txt strong{font:700 1.05rem/1.25 var(--display);letter-spacing:-.01em;color:var(--brand-strong)}
+.dep-txt small{font-size:.86rem;line-height:1.4;color:var(--muted)}
+.dep-go{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--brand-strong);box-shadow:inset 0 0 0 1.5px var(--brand-line)}
+.dep-wrap{padding-top:18px;padding-bottom:30px}
+.dep-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+.dep-note{display:flex;align-items:flex-start;gap:6px;margin:0;font-size:.86rem;line-height:1.4;color:var(--muted);max-width:62ch}
+.dep-note svg{flex:none;margin-top:.15em;color:var(--brand)}
+.dep-frame{display:block;width:100%;height:calc(100vh - 190px);height:calc(100dvh - 190px);min-height:560px;border:1.5px solid var(--line);border-radius:22px 22px 22px 6px;background:#fff}
+@media (max-width:760px){.dep-frame{height:calc(100vh - 230px);height:calc(100dvh - 230px);border-radius:16px 16px 16px 5px}.dep-wrap{padding-left:10px;padding-right:10px}.dep-card{padding:14px 14px}}
+@media print{.dep-bar,.dep-card{display:none}.dep-frame{height:auto;border:0}}
+
+.mainnav a,.mainnav button{white-space:nowrap}

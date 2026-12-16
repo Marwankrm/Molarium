@@ -232,6 +232,7 @@
     $sidebar.appendChild(link('#/favoris', 'star', 'Favoris', favs.length || null, /favoris/.test(route)));
     if (window.MATERIAUX) $sidebar.appendChild(link('#/materiaux', 'box', 'Matériaux', MAT_TOTAL || null, /materiaux/.test(route)));
     if (window.CONSEILS) $sidebar.appendChild(link('#/conseils', 'clip', 'Fiche patient', null, /conseils/.test(route)));
+    $sidebar.appendChild(link('#/depistage', 'tasks', 'Dépistage', null, /depistage/.test(route)));
     $sidebar.appendChild(el('div', { class: 'side-title', text: 'Disciplines' }));
     DISCIPLINES.forEach(function (d) {
       var on = d.id === active;
@@ -430,7 +431,35 @@
       if (p.groupe && p.groupe !== lastG) { list.appendChild(el('h2', { class: 'plist-group', text: p.groupe })); lastG = p.groupe; }
       list.appendChild(protoCard(p, false));
     });
-    out.appendChild(el('div', { class: 'wrap' }, [list]));
+    out.appendChild(el('div', { class: 'wrap' }, [d.id === 'pedodontie' ? depCard() : null, list]));
+    mount(out, true);
+  }
+
+  // ---------- dépistage des troubles de la sphère orale : outil intégré ----------
+  var DEP_URL = 'outils/education-fonctionnelle/index.html';
+  function depCard() {
+    return el('a', { class: 'dep-card', href: '#/depistage' }, [
+      el('span', { class: 'dep-ic' }, [icon('tasks', 24, '2')]),
+      el('span', { class: 'dep-txt' }, [
+        el('strong', { text: 'Outil : dépistage des troubles de la sphère orale' }),
+        el('small', { text: 'Ventilation et sommeil, structures crânio-faciales, fonctions oro-myofaciales : orientation recommandée et courrier d\'adressage.' })
+      ]),
+      el('span', { class: 'dep-go' }, [icon('arrow', 20, '2.4')])
+    ]);
+  }
+  function renderDepistage() {
+    setTitle('Dépistage des troubles de la sphère orale'); setDisc(null); refreshChrome(null, null);
+    var out = document.createDocumentFragment();
+    out.appendChild(band({ cls: 'band-disc', art: discIco('pedodontie'), crumbs: [{ href: '#/', label: 'Accueil' }, { label: 'Dépistage' }], kicker: 'Odontologie pédiatrique', title: 'Dépistage des troubles de la sphère orale',
+      extra: [el('p', { class: 'band-sub', text: 'Trois questionnaires à cocher en consultation (ventilation et sommeil, structures crânio-faciales, fonctions oro-myofaciales), l\'orientation recommandée et des courriers d\'adressage motivés pour l\'ORL, l\'orthodontiste ou le rééducateur.' })] }));
+    var frame = el('iframe', { class: 'dep-frame', src: DEP_URL + '?embed=1', title: 'Aide à la consultation : éducation fonctionnelle', loading: 'lazy' });
+    out.appendChild(el('div', { class: 'wrap dep-wrap' }, [
+      el('div', { class: 'dep-bar' }, [
+        el('p', { class: 'dep-note' }, [icon('warn', 16, '2'), document.createTextNode(' Outil d\'aide à la décision : à valider avec l\'encadrant avant tout adressage.')]),
+        el('a', { class: 'btn', href: DEP_URL, target: '_blank', rel: 'noopener' }, [icon('arrow', 16, '2.2'), el('span', { text: 'Ouvrir en plein écran' })])
+      ]),
+      frame
+    ]));
     mount(out, true);
   }
 
@@ -1545,7 +1574,7 @@
   $navDisc.addEventListener('focusout', function (e) { if (!$navDisc.contains(e.relatedTarget)) openMega(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') openMega(false); });
   function markNav() {
-    var h = location.hash || '#/', which = (h === '#/' || h === '#' || h === '') ? 'home' : /^#\/materiaux/.test(h) ? 'materiaux' : /^#\/conseils/.test(h) ? 'conseils' : /^#\/favoris/.test(h) ? 'favoris' : (/^#\/recherche/.test(h) ? '' : 'disc');
+    var h = location.hash || '#/', which = (h === '#/' || h === '#' || h === '') ? 'home' : /^#\/materiaux/.test(h) ? 'materiaux' : /^#\/conseils/.test(h) ? 'conseils' : /^#\/depistage/.test(h) ? 'depistage' : /^#\/favoris/.test(h) ? 'favoris' : (/^#\/recherche/.test(h) ? '' : 'disc');
     Array.prototype.forEach.call(document.querySelectorAll('#mainnav [data-nav]'), function (n) { n.classList.toggle('on', n.getAttribute('data-nav') === which); });
   }
   buildMega();
@@ -1631,6 +1660,7 @@
     $q.value = '';
     if (!parts.length) return renderHome();
     if (parts[0] === 'favoris') return renderFavs();
+    if (parts[0] === 'depistage') return renderDepistage();
     if (parts[0] === 'conseils') return renderConseils(parts[1]);
     if (parts[0] === 'materiaux') { renderMateriaux(); if (parts[1]) setTimeout(function () { var dd = document.getElementById('mat-' + parts[1]); if (dd) { dd.setAttribute('open', ''); dd.scrollIntoView({ block: 'start' }); } }, 80); return; }
     var d = findDisc(parts[0]);

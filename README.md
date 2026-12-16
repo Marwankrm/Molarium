@@ -72,3 +72,7 @@ Un seul fichier de style, `css/v6.css`, chargé après `style.css` (les ancienne
 ## Instruments et produits cliquables
 
 Dans le « Déroulement » d'une fiche, les noms de produits et d'instruments sont soulignés en pointillés : un clic ouvre une fenêtre avec la photo et les caractéristiques tirées de la page Matériaux. Un produit est reconnu grâce au champ `alias` de son entrée dans `data/materiaux.js` (liste de mots à repérer). Pour ajouter un instrument : créer l'entrée dans `data/materiaux.js` avec ses `alias`, et sa photo dans `data/materiaux-img.js`.
+
+## Outil de dépistage intégré
+
+La page « Dépistage » (`#/depistage`) intègre l'outil « Aide à la consultation : éducation fonctionnelle » (dossier `outils/education-fonctionnelle/`), copie du dépôt `Marwankrm/aide-consultation-education-fonctionnelle`. Il fonctionne entièrement dans le navigateur : aucune donnée patient n'est envoyée ni enregistrée.
