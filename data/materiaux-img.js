@@ -232,12 +232,6 @@ window.MATERIAUX_IMG = {
   "page": "https://www.fag-dentaire.com/produit/articulateur-dentaire-magnetique/",
   "note": "Photo de l'articulateur Quick Master B2 magnétique (FAG Dentaire)."
  },
- "g-cem-linkforce-gc": {
-  "f": "img/materiaux/g-cem-linkforce-gc.jpg",
-  "credit": "GC (site GC Europe)",
-  "page": "https://gc.dental/europe/en/products/gcemlinkforce",
-  "note": "Photo du kit G-CEM LinkForce (GC) : seringue de ciment, primaire et adhésif, embouts."
- },
  "c-nes-de-papier-protaper-gold-et-maxima-": {
   "f": "img/materiaux/c-nes-de-papier-protaper-gold-et-maxima-.jpg",
   "credit": "Dentsply Sirona",
@@ -267,5 +261,11 @@ window.MATERIAUX_IMG = {
   "credit": "DD Group (revendeur)",
   "page": "https://www.ddgroup.com/impression-materials/vps/icm135--express-2-handmix-putty-soft-refill-ref.-36843/",
   "note": "Express 2 Putty Soft (3M ESPE) : boîte, pots de base et de catalyseur, cuillères doseuses."
+ },
+ "g-premio-bond-gc": {
+  "f": "img/materiaux/g-premio-bond-gc.jpg",
+  "credit": "GC (site GC Europe)",
+  "page": "https://gc.dental/europe/en/products/gpremiobond",
+  "note": "Photo du G-Premio Bond (GC) : flacon, unidoses et applicateurs."
  }
 };
