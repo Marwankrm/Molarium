@@ -250,12 +250,6 @@ window.MATERIAUX_IMG = {
   "page": "https://www.ddgroup.com/impression-materials/polyether/ide422--impregum-penta-soft-quick-intro-kit-ref.-31770/",
   "note": "Kit d'introduction Impregum Penta Soft Quick (3M ESPE) : boîte, cartouches et adhésif."
  },
- "impregum-f-3m": {
-  "f": "img/materiaux/impregum-f-3m.jpg",
-  "credit": "DD Group (revendeur)",
-  "page": "https://www.ddgroup.com/impression-materials/polyether/ide015--impregum-f-double-pack-ref.-31710/",
-  "note": "Coffret Impregum F (Solventum, ex-3M) : pâte de base, catalyseur et bloc de mélange."
- },
  "express-2-3m-espe-putty-soft-light-body-": {
   "f": "img/materiaux/express-2-3m-espe-putty-soft-light-body-.jpg",
   "credit": "DD Group (revendeur)",

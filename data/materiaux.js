@@ -1354,26 +1354,6 @@ window.MATERIAUX = {
      ]
     },
     {
-     "id": "impregum-f-3m",
-     "nom": "Impregum F (3M)",
-     "type": "Polyéther de consistance moyenne, hydrophile",
-     "statut": "abs",
-     "ind": [
-      "Notice **non trouvée**"
-     ],
-     "ci": [],
-     "met": [
-      "Pour les polyéthers 3M en général : ne pas dépasser les temps de la notice, ne pas réfrigérer"
-     ],
-     "ret": [
-      "Demander la notice de la boîte"
-     ],
-     "src": [],
-     "alias": [
-      "Impregum F"
-     ]
-    },
-    {
      "id": "impregum-penta-soft-3m",
      "nom": "Impregum Penta Soft Quick (3M) ; Penta Soft",
      "type": "Polyéther de consistance moyenne à prise rapide (Pentamix), rapport 5 de pâte base pour 1 de catalyseur",
