@@ -942,3 +942,15 @@ button.inst:hover,button.inst:focus-visible{background:var(--brand-soft);color:v
   .pt-long .pt-sec li{margin:2.5px 0}
   .pt-long .pt-small{font-size:9pt}
 }
+
+/* ===== Schémas des traumatismes, à côté du nom de la lésion ===== */
+.inj{display:inline-flex;align-items:flex-start;gap:6px;flex:none}
+.inj img{display:block;height:88px;width:auto;max-width:130px;object-fit:contain;padding:3px;background:#fff;border:1px solid var(--line);border-radius:12px 12px 12px 4px}
+li.has-img{display:flex;gap:12px;align-items:flex-start;list-style:none;margin-left:-1.1em}
+li.has-img>.inj{margin-top:2px}
+li.has-img>.li-body{flex:1;min-width:0}
+li.has-img>.li-body>ul{margin-top:4px}
+.soin-act .txt>.inj{float:right;margin:0 0 6px 10px}
+.soin-act .txt>.inj img{height:84px;max-width:112px}
+@media (max-width:420px){.inj img{height:74px;max-width:96px}li.has-img{gap:10px}.soin-act .txt>.inj img{height:70px;max-width:92px}}
+@media print{.inj img{height:60px;border-color:#bbb}}

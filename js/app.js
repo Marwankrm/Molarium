@@ -43,10 +43,22 @@
     box.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   function plain(text) { return String(text).replace(/\*\*([^*]+)\*\*/g, '$1').replace(/\[\[([^\]]+)\]\]/g, '$1').replace(/\[([^\[\]]+)\]\((?:https?:\/\/|#\/|#annexe-)[^)\s]+\)/g, '$1'); }
+  // schémas (petites images) placés à côté du nom d'un traumatisme
+  function injImgs(img, txt) {
+    var M = window.TRAUMA_IMG; if (!M || !img) return null;
+    var list = Array.isArray(img) ? img : [img], box = el('span', { class: 'inj', role: 'img', 'aria-label': 'Schéma : ' + String(plain(txt || '')).split(/[:(,]/)[0].trim().slice(0, 70) });
+    list.forEach(function (n) { var m = M[n]; if (m) box.appendChild(el('img', { src: m.f, alt: '', loading: 'lazy', decoding: 'async', width: String(m.w || ''), height: String(m.h || '') })); });
+    return box.children.length ? box : null;
+  }
   function ul(items) {
     return el('ul', null, items.map(function (t) {
       var obj = t && typeof t === 'object', txt = obj ? t.t : t;
-      var li = el('li', null, obj ? [rich(txt), ul(t.sub || [])] : [rich(txt)]);
+      var fig = obj ? injImgs(t.img, txt) : null, li;
+      if (fig) {
+        li = el('li', { class: 'has-img' }, [fig, el('div', { class: 'li-body' }, [rich(txt), ul(t.sub || [])])]);
+      } else {
+        li = el('li', null, obj ? [rich(txt), ul(t.sub || [])] : [rich(txt)]);
+      }
       if (/^\*\*\d+\./.test(txt)) li.className = 'num';
       return li;
     }));
@@ -631,7 +643,7 @@
     (items || []).forEach(function (it) {
       if (it && typeof it === 'object') {
         if (!varMatch(it.v, c)) return;
-        var o = { t: varText(it, c) }; if (it.sub) o.sub = varList(it.sub, c); out.push(o);
+        var o = { t: varText(it, c) }; if (it.img) o.img = it.img; if (it.sub) o.sub = varList(it.sub, c); out.push(o);
       } else out.push(it);
     });
     return out;
@@ -1074,6 +1086,7 @@
         dets(cur).forEach(function (dj, j) {
           var t = dj.item, obj = t && typeof t === 'object', txt = obj ? t.t : t;
           var txtBox = el('div', { class: 'txt' }, [el('div', { class: 'main' }, [rich(txt)])]);
+          var figS = obj ? injImgs(t.img, txt) : null; if (figS) txtBox.insertBefore(figS, txtBox.firstChild);
           if (obj && t.sub && t.sub.length) txtBox.appendChild(ul(t.sub));
           addChips(txtBox, plain(txt).replace(/\s+/g, ' ').trim());
           var row = el('div', { class: 'soin-act', role: 'checkbox', tabindex: '0', 'aria-checked': 'false' }, [el('span', { class: 'box' }, [icon('check', 22, '3.2')]), txtBox]);
