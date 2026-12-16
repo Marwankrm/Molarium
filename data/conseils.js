@@ -80,36 +80,31 @@ window.CONSEILS = {
       contact: ["**Un écoulement du nez qui devient jaune ou verdâtre**, ou une **douleur dans la joue ou sous l'œil** (sinus)", "**Du liquide qui passe de la bouche vers le nez**, ou de l'air qui passe quand vous parlez"]
     }
   ],
-  // Socle commun : valable pour tous les actes
-  commun: [
+  // Socle commun : valable pour tous les actes. Présentation en blocs : règles d'or, trois cartes, « normal / saignement ».
+  regles: {
+    faire: [
+      "**Mordre sur la compresse** pendant 20 à 30 minutes, sans la mâcher. Ne l'enlevez pas pour regarder.",
+      "**Dormir la tête surélevée** (2 oreillers).",
+      "**Poche de glace** enveloppée dans un linge, sur la joue, **par périodes de 30 minutes** avec des pauses, le jour de l'intervention.",
+      "**Prendre les médicaments** contre la douleur comme prescrits, **dès le retour à la maison, avant la fin de l'anesthésie**.",
+      "**Vous reposer.**"
+    ],
+    eviter: [
+      "**Tabac et alcool** pendant au moins 24 heures. Le tabac fait saigner et ralentit la guérison : le mieux est de ne pas fumer pendant au moins 3 jours.",
+      "**Paille**, **cracher**, **rincer la bouche avec force** : cela peut déloger le caillot.",
+      "**Toucher la plaie** avec la langue ou les doigts.",
+      "**Efforts et sport intense** pendant au moins 24 heures, jusqu'à 3 jours si l'intervention était importante.",
+      "**Vous mordre** la lèvre, la joue ou la langue : la bouche reste engourdie quelques heures."
+    ]
+  },
+  cartes: [
     {
-      titre: "Les premières heures",
+      titre: "Alimentation",
       items: [
-        "**Mordez sur la compresse** pendant 20 à 30 minutes, sans la mâcher. Ne l'enlevez pas pour regarder.",
-        "Votre bouche reste **engourdie quelques heures** : faites attention de **ne pas vous mordre** la lèvre, la joue ou la langue.",
-        "**Pas de tabac ni d'alcool** pendant au moins 24 heures. Le tabac fait saigner et ralentit la guérison : le mieux est de ne pas fumer pendant au moins 3 jours.",
-        "**Pas de paille**, ne **crachez pas**, ne **rincez pas la bouche avec force** : cela peut déloger le caillot.",
-        "**Ne touchez pas** la plaie avec la langue ni avec les doigts.",
-        "**Reposez-vous** : pas d'effort ni de sport intense pendant au moins 24 heures, jusqu'à 3 jours si l'intervention était importante.",
-        "**Dormez la tête surélevée** (2 oreillers)."
-      ]
-    },
-    {
-      titre: "Si la plaie saigne",
-      items: [
-        "Un **léger suintement rose** dans la salive pendant 24 à 48 heures est **normal**.",
-        "S'il saigne : pliez une **compresse propre et humide**, posez-la sur la plaie et **mordez fort pendant 20 à 30 minutes**, sans la changer ni regarder.",
-        "Si le saignement **ne s'arrête pas**, contactez-nous ou rendez-vous aux **urgences**."
-      ]
-    },
-    {
-      titre: "Gonflement et douleur",
-      items: [
-        "Un **gonflement**, une **gêne pour ouvrir la bouche** et parfois un **bleu** sur la joue sont **normaux** les premiers jours.",
-        "Le jour de l'intervention, mettez une **poche de glace** enveloppée dans un linge sur la joue, **par périodes de 30 minutes**, avec des pauses.",
-        "Prenez les **médicaments contre la douleur** comme prescrits, **dès le retour à la maison, avant la fin de l'anesthésie**.",
-        "**Paracétamol** : ne dépassez pas **4 g par jour**, en 4 prises (adulte).",
-        "**Pas d'aspirine.** Un anti-inflammatoire (ibuprofène) **seulement s'il vous a été prescrit** ou conseillé, et jamais en cas de fièvre ou d'infection."
+        "Le jour de l'intervention : aliments **froids ou tièdes et mous** (compote, yaourt, purée, soupe tiède, œufs brouillés).",
+        "**Évitez** les aliments chauds, épicés, durs, croustillants ou qui s'incrustent (graines, pépins).",
+        "**Mâchez du côté opposé** à la plaie.",
+        "Buvez **souvent et doucement**, sans paille ; reprenez **peu à peu** une alimentation normale."
       ]
     },
     {
@@ -120,23 +115,31 @@ window.CONSEILS = {
       ]
     },
     {
-      titre: "Alimentation",
+      titre: "Douleur et médicaments",
       items: [
-        "Le jour de l'intervention : aliments **froids ou tièdes et mous** (compote, yaourt, purée, soupe tiède, œufs brouillés).",
-        "**Évitez** les aliments chauds, épicés, durs, croustillants ou qui s'incrustent (graines, pépins).",
-        "**Mâchez du côté opposé** à la plaie.",
-        "Buvez **souvent et doucement**, sans paille.",
-        "Reprenez **peu à peu** une alimentation normale."
-      ]
-    },
-    {
-      titre: "Les fils",
-      items: [
-        "S'il y a des fils, ils sont **résorbables** : ils tombent **tout seuls en 1 à 2 semaines**. Il n'y a **pas besoin de les retirer**.",
-        "Si un fil se détache plus tôt, **ne vous inquiétez pas**."
+        "**Paracétamol** : ne dépassez pas **4 g par jour**, en 4 prises (adulte).",
+        "**Pas d'aspirine.**",
+        "Un anti-inflammatoire (ibuprofène) **seulement s'il vous a été prescrit** ou conseillé, et jamais en cas de fièvre ou d'infection."
       ]
     }
   ],
+  normal: {
+    titre: "Ce qui est normal",
+    items: [
+      "Un **léger suintement rose** dans la salive pendant 24 à 48 heures.",
+      "Un **gonflement**, une **gêne pour ouvrir la bouche** et parfois un **bleu** sur la joue, les premiers jours.",
+      "**Les fils** (s'il y en a) sont **résorbables** : ils tombent **tout seuls en 1 à 2 semaines**, sans qu'il soit nécessaire de les retirer.",
+      "**Si un fil se détache plus tôt, ne vous inquiétez pas** : il sert surtout à maintenir les bords de la gencive pendant les premiers jours, et la plaie est alors déjà assez refermée pour tenir seule. Contactez-nous seulement si elle se rouvre ou saigne."
+    ]
+  },
+  saignement: {
+    titre: "Si la plaie saigne",
+    etapes: [
+      "Pliez une **compresse propre et humide** et posez-la sur la plaie.",
+      "**Mordez fort pendant 20 à 30 minutes**, sans la changer ni regarder.",
+      "Si le saignement **ne s'arrête pas**, contactez-nous ou rendez-vous aux **urgences**."
+    ]
+  },
   // Quand consulter (socle) ; chaque acte peut ajouter des signes (champ « contact »)
   contactCommun: [
     "**De la fièvre** (plus de 38 °C) ou des frissons",

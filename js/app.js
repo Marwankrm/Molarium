@@ -1495,11 +1495,13 @@
     // --- la feuille remise au patient (imprimée) ---
     var sheet = el('article', { class: 'pt-sheet', 'aria-label': 'Fiche remise au patient' });
     function blank(v, minw) { var at = { class: 'pt-fill' + (v ? '' : ' empty'), text: v || '' }; if (minw) at.style = 'min-width:' + minw; return el('span', at); }
-    function sec(n, titre, items, cls) {
-      var box = el('section', { class: 'pt-sec' + (cls ? ' ' + cls : '') }, [
-        el('h3', null, [n != null ? el('span', { class: 'pt-n', text: String(n) }) : null, document.createTextNode(titre)])
-      ]);
-      box.appendChild(el('ul', null, items.map(function (t) { return el('li', null, [rich(t)]); })));
+    function listOf(items, tag) { return el(tag || 'ul', null, items.map(function (t) { return el('li', null, [rich(t)]); })); }
+    function block(titre, items, cls, opt) {
+      opt = opt || {};
+      var box = el('section', { class: 'pt-box' + (cls ? ' ' + cls : '') }, [el('h3', null, [opt.ic ? el('span', { class: 'pt-ic' }) : null, document.createTextNode(titre)])]);
+      var l = opt.steps ? listOf(items, 'ol') : listOf(items);
+      if (opt.cols && items.length > 3) l.classList.add('cols');
+      box.appendChild(l);
       return box;
     }
     function paintSheet() {
@@ -1510,27 +1512,38 @@
       ]));
       sheet.appendChild(el('h2', { class: 'pt-title', text: 'Après votre intervention : ' + acte.titre.charAt(0).toLowerCase() + acte.titre.slice(1) }));
       sheet.appendChild(el('p', { class: 'pt-intro', text: acte.intro }));
-      var grid = el('div', { class: 'pt-grid' });
-      var n = 0;
-      if (acte.specifique) grid.appendChild(sec(null, acte.specifique.titre, acte.specifique.items, 'pt-spec'));
-      if (anti) grid.appendChild(sec(null, C.modules.antibiotiques.titre, C.modules.antibiotiques.items, 'pt-mod'));
-      if (thromb) grid.appendChild(sec(null, C.modules.antithrombotiques.titre, C.modules.antithrombotiques.items, 'pt-mod'));
-      C.commun.forEach(function (s) { n++; grid.appendChild(sec(n, s.titre, s.items)); });
-      var contact = C.contactCommun.concat(acte.contact || []);
-      var alert = el('section', { class: 'pt-alert' }, [
-        el('h3', { text: 'Contactez-nous si vous avez' }),
-        el('ul', null, contact.map(function (t) { return el('li', null, [rich(t)]); })),
-        el('p', { class: 'pt-tel' }, [document.createTextNode('Téléphone du service : '), blank(tel, '9em')]),
-        el('p', { class: 'pt-urg' }, [rich(C.urgence)]),
-        el('p', { class: 'pt-small' }, [document.createTextNode('En dehors des horaires d\'ouverture, vous pouvez vous présenter aux urgences dentaires.')])
-      ]);
-      grid.appendChild(alert);
-      sheet.appendChild(grid);
-      sheet.classList.toggle('pt-long', sheet.querySelectorAll('li').length >= 34);
-      sheet.appendChild(el('footer', { class: 'pt-foot' }, [
-        el('p', { class: 'pt-rdv' }, [el('strong', { text: 'Rendez-vous de contrôle : ' }), blank(rdv, '14em'), document.createTextNode(' (en général à 7 jours)')]),
-        el('p', { class: 'pt-small', text: 'Ces conseils ne remplacent pas l\'avis de votre chirurgien-dentiste : en cas de doute, suivez toujours les indications de votre soignant.' })
+      // 1. votre intervention, antibiotiques, anticoagulants
+      var top = el('div', { class: 'pt-row pt-top' });
+      if (acte.specifique) top.appendChild(block(acte.specifique.titre, acte.specifique.items, 'pt-spec', { cols: true }));
+      if (anti) top.appendChild(block(C.modules.antibiotiques.titre, C.modules.antibiotiques.items, 'pt-mod'));
+      if (thromb) top.appendChild(block(C.modules.antithrombotiques.titre, C.modules.antithrombotiques.items, 'pt-mod', { cols: true }));
+      if (top.children.length) sheet.appendChild(top);
+      // 2. les règles d'or : à faire / à éviter
+      sheet.appendChild(el('div', { class: 'pt-row pt-rules' }, [
+        block('À faire', C.regles.faire, 'pt-do', { ic: true }),
+        block('À éviter', C.regles.eviter, 'pt-dont', { ic: true })
       ]));
+      // 3. alimentation, hygiène, douleur
+      sheet.appendChild(el('div', { class: 'pt-row pt-cards' }, C.cartes.map(function (c) { return block(c.titre, c.items, 'pt-card'); })));
+      // 4. ce qui est normal / si la plaie saigne
+      sheet.appendChild(el('div', { class: 'pt-row pt-duo' }, [
+        block(C.normal.titre, C.normal.items, 'pt-normal'),
+        block(C.saignement.titre, C.saignement.etapes, 'pt-bleed', { steps: true })
+      ]));
+      // 5. quand nous contacter
+      var contact = C.contactCommun.concat(acte.contact || []);
+      sheet.appendChild(el('section', { class: 'pt-alert pt-row' }, [
+        el('div', { class: 'pt-alert-l' }, [el('h3', { text: 'Contactez-nous si vous avez' }), listOf(contact)]),
+        el('div', { class: 'pt-alert-r' }, [
+          el('p', { class: 'pt-tel' }, [document.createTextNode('Téléphone du service : '), blank(tel, '9em')]),
+          el('p', { class: 'pt-urg' }, [rich(C.urgence)]),
+          el('p', { class: 'pt-small', text: 'En dehors des horaires d\'ouverture, vous pouvez vous présenter aux urgences dentaires. Ces conseils ne remplacent pas l\'avis de votre chirurgien-dentiste.' })
+        ])
+      ]));
+      sheet.appendChild(el('footer', { class: 'pt-foot' }, [
+        el('p', { class: 'pt-rdv' }, [el('strong', { text: 'Rendez-vous de contrôle : ' }), blank(rdv, '14em'), document.createTextNode(' (en général à 7 jours)')])
+      ]));
+      sheet.classList.toggle('pt-long', sheet.querySelectorAll('li').length >= 40);
     }
     paintSheet();
     wrap.appendChild(sheet);
