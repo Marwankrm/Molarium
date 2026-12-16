@@ -791,7 +791,8 @@ window.MATERIAUX = {
      "type": "Composite fluide « bulk fill » photopolymérisable",
      "statut": "part",
      "ind": [
-      "Base en classes I et II, **couches de 4 mm** au plus, à recouvrir d'un composite universel (laisser au moins 2 mm)"
+      "Base en classes I et II, **couches de 4 mm** au plus, à recouvrir d'un composite universel (laisser au moins 2 mm)",
+      "**Au service : reconstitution du faux-moignon** autour d'un tenon fibré (feuille « Scellement du tenon fibré… au composite Bulk Fill » : le composite Bulk Fill du service est le SDR flow+)"
      ],
      "ci": [
       "Hypersensibilité aux résines méthacrylates"
@@ -800,7 +801,8 @@ window.MATERIAUX = {
       "Lumière bleue 440-480 nm ; temps selon la teinte (tableau de la notice, non lu)"
      ],
      "ret": [
-      "Manipuler le moins possible : l'instrument perturbe l'auto-nivellement"
+      "Manipuler le moins possible : l'instrument perturbe l'auto-nivellement",
+      "Pour le faux-moignon, la notice demande de **recouvrir le SDR flow+** d'un composite universel (au moins 2 mm) : à valider avec l'encadrant"
      ],
      "src": [
       {

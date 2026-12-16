@@ -99,7 +99,7 @@ window.DISCIPLINES.push({
         "Désobturation : **Gates 1, 2, 3** et **Largo 1, 2, 3** ; **forets cylindro-coniques Itena** (de la couleur du tenon)",
         "Tenon fibré",
         "**Silane Silan-IT** (Itena) pour le tenon fibré ; ciment résine auto-adhésif **RelyX Unicem 2** (3M) avec embout mélangeur et **Endo Tip** ; pointes de papier, alcool",
-        "Adhésif **G-Premio Bond** et composite **Bulk Fill** de reconstitution ; lampe à photopolymériser"
+        "Adhésif **G-Premio Bond** et composite fluide bulk fill **SDR flow+** de reconstitution ; lampe à photopolymériser"
       ],
       alertes: [
         "Conserver au moins **4 à 5 mm de gutta-percha** apicale pour l'étanchéité.",
@@ -130,12 +130,12 @@ window.DISCIPLINES.push({
         ], materiel: ["Silan-IT", "RelyX Unicem 2 + embout mélangeur + Endo Tip", "lampe à photopolymériser"] },
         { titre: "Temps 3 – Reconstitution coronaire en phase plastique", details: [
           "**Après stabilisation du tenon**, appliquer l'**adhésif G-Premio Bond**",
-          "Réaliser le **faux-moignon** au **composite Bulk Fill** de reconstitution, selon les recommandations du fabricant",
+          "Réaliser le **faux-moignon** au composite bulk fill **SDR flow+** de reconstitution, selon les recommandations du fabricant",
           "**Photopolymériser chaque incrément** si nécessaire",
           "**Finaliser la forme** avant la préparation prothétique (matrice si nécessaire)",
           "Contrôle de l'occlusion",
           "**Préparation de la couronne dans la même séance si le temps le permet** (voir la fiche couronne), sinon à la séance suivante"
-        ], materiel: ["G-Premio Bond", "composite Bulk Fill", "matrice et cales", "fraises de finition"] }
+        ], materiel: ["G-Premio Bond", "SDR flow+ (composite bulk fill)", "matrice et cales", "fraises de finition"] }
       ],
       consignes: [
         "Signaler toute douleur, gonflement ou sensation de dent haute après la pose.",
