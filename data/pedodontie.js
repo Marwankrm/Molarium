@@ -805,6 +805,7 @@ window.DISCIPLINES.push({
     },
     {
       id: "traumatologie-urgence",
+      cmi: true,
       titre: "Traumatologie dentaire en urgence : dent temporaire et dent permanente immature",
       resume: "Conduite à tenir devant un traumatisme dentaire de l'enfant : urgence médicale écartée, consentement, examen, imagerie, certificat médical initial, puis traitement d'urgence selon la dent (temporaire ou permanente à apex ouvert) et le type de lésion, avec les contrôles à prévoir. D'après le cours de traumatologie (Dr Hainot) et l'IADT 2020.",
       duree: "30 à 60 min",
@@ -900,7 +901,7 @@ window.DISCIPLINES.push({
           ] },
           { t: "**Photographies** extra-orales et intra-orales", sub: ["Fortement recommandées : état initial, suivi des tissus mous et de la couleur, valeur médico-légale"] },
           { t: "**Certificat médical initial (CMI)**", sub: [
-            "À rédiger **systématiquement** : lésions décrites de façon précise et objective, soins réalisés et prévisibles, **réserves pronostiques** (surtout pour la dent permanente en développement)",
+            "À rédiger **systématiquement**, avec l'assistant [Rédiger le certificat](#/cmi) : lésions décrites de façon précise et objective, soins réalisés et prévisibles, **réserves pronostiques** (surtout pour la dent permanente en développement)",
             "Circonstances et doléances rapportées entre guillemets, sans conclure sur la responsabilité d'un tiers",
             "**Le remettre au représentant légal** et en conserver un double"
           ] }

@@ -1783,55 +1783,68 @@ window.MATERIAUX = {
  "choix": [
   {
    "t": "Scellement définitif d'une couronne",
-   "x": "**Fuji PLUS** (GC, capsule) avec son Conditioner : couronnes à base métallique, zircone, résine, inlays, onlays et tenons. Pour les couronnes pédiatriques préformées, la notice ne les cite pas : usage cohérent avec la littérature, à valider (voir la fiche Couronne pédiatrique préformée). **Panavia V5** ou **G-CEM LinkForce** pour le collage."
+   "x": "**Fuji PLUS** (GC, capsule) avec son Conditioner : couronnes à base métallique, zircone, résine, inlays, onlays et tenons. Pour les couronnes pédiatriques préformées, la notice ne les cite pas : usage cohérent avec la littérature, à valider (voir la fiche Couronne pédiatrique préformée). **Panavia V5** ou **G-CEM LinkForce** pour le collage.",
+   "cat": "provisoires"
   },
   {
    "t": "Séance de prophylaxie : vernis fluoré",
-   "x": "**Duraphat** pour la **prévention des caries** (sillons, marges, appareils orthodontiques), dose 0,25 mL en denture temporaire, 0,40 mL en mixte, jusqu'à 0,75 mL en définitive ; **Profluorid Varnish** (notice : hypersensibilité). Polissage avant le vernis avec **CleanPolish**. 4 heures sans brosser ni mastiquer après le vernis."
+   "x": "**Duraphat** pour la **prévention des caries** (sillons, marges, appareils orthodontiques), dose 0,25 mL en denture temporaire, 0,40 mL en mixte, jusqu'à 0,75 mL en définitive ; **Profluorid Varnish** (notice : hypersensibilité). Polissage avant le vernis avec **CleanPolish**. 4 heures sans brosser ni mastiquer après le vernis.",
+   "cat": "prevention"
   },
   {
    "t": "Provisoire d'un accès endodontique",
-   "x": "**IRM** ou **CVI photopolymérisable** (choix du service). Lire les limites : l'IRM contient de l'**eugénol** (le retirer avant un composite ou un ciment résine) ; en laboratoire, aucun matériau n'est parfait et une **double couche** améliore l'étanchéité. Pas d'essai clinique trouvé comparant IRM et CVI."
+   "x": "**IRM** ou **CVI photopolymérisable** (choix du service). Lire les limites : l'IRM contient de l'**eugénol** (le retirer avant un composite ou un ciment résine) ; en laboratoire, aucun matériau n'est parfait et une **double couche** améliore l'étanchéité. Pas d'essai clinique trouvé comparant IRM et CVI.",
+   "cat": "endo"
   },
   {
    "t": "Obturation canalaire",
-   "x": "**Pulp Canal Sealer EWT** (ciment ZOE, digue, ne pas trop remplir). **Retraitement** : **Desocclusol Orange** (solvant, mode d'emploi à obtenir)."
+   "x": "**Pulp Canal Sealer EWT** (ciment ZOE, digue, ne pas trop remplir). **Retraitement** : **Desocclusol Orange** (solvant, mode d'emploi à obtenir).",
+   "cat": "endo"
   },
   {
    "t": "Mise en forme canalaire",
-   "x": "**Glyde File Prep** avec l'hypochlorite : lubrifie les limes ; irriguer toutes les 2 limes."
+   "x": "**Glyde File Prep** avec l'hypochlorite : lubrifie les limes ; irriguer toutes les 2 limes.",
+   "cat": "endo"
   },
   {
    "t": "Protection de la pulpe",
-   "x": "**Coiffage direct et pulpotomie** (enfant et adulte) : **Biodentine**, très utilisée au service ; **Dycal** (hydroxyde de calcium) possible. **Coiffage indirect ou liner** : **Biodentine**, **Dycal** ou **Calcimol LC** (photopolymérisable, pas à moins de 0,5 mm de la pulpe). **Base** : **CVI** (Fuji II LC, Ionofil Molar AC), jamais sur la pulpe directement."
+   "x": "**Coiffage direct et pulpotomie** (enfant et adulte) : **Biodentine**, très utilisée au service ; **Dycal** (hydroxyde de calcium) possible. **Coiffage indirect ou liner** : **Biodentine**, **Dycal** ou **Calcimol LC** (photopolymérisable, pas à moins de 0,5 mm de la pulpe). **Base** : **CVI** (Fuji II LC, Ionofil Molar AC), jamais sur la pulpe directement.",
+   "cat": "restauration"
   },
   {
    "t": "Restauration directe",
-   "x": "**Composite** (Filtek, Tetric EvoFlow, SDR flow+ en base de 4 mm) avec adhésif **G-Premio Bond**. **CVI** : **EQUIA Forte** (classes I, II, V), **Ionofil Molar AC** (classe V, classe II non occlusale), **Fuji II LC** (classes III, V). Conditionner la dentine au **Cavity Conditioner** avant un CVI."
+   "x": "**Composite** (Filtek, Tetric EvoFlow, SDR flow+ en base de 4 mm) avec adhésif **G-Premio Bond**. **CVI** : **EQUIA Forte** (classes I, II, V), **Ionofil Molar AC** (classe V, classe II non occlusale), **Fuji II LC** (classes III, V). Conditionner la dentine au **Cavity Conditioner** avant un CVI.",
+   "cat": "restauration"
   },
   {
    "t": "Couronne provisoire et scellement provisoire",
-   "x": "**Unifast Trad** pour fabriquer la couronne, **Temp-Bond NE** pour la sceller (sans eugénol, mais des traces sont possibles ; en cas d'allergie à l'eugénol, éviter le Temp-Bond classique)."
+   "x": "**Unifast Trad** pour fabriquer la couronne, **Temp-Bond NE** pour la sceller (sans eugénol, mais des traces sont possibles ; en cas d'allergie à l'eugénol, éviter le Temp-Bond classique).",
+   "cat": "provisoires"
   },
   {
    "t": "Tenon et reconstitution",
-   "x": "**Dentoclic** : voie **indirecte** (métallique pour l'empreinte, calcinable pour le labo) ou **directe** (titane scellé). Calcinable jamais en direct."
+   "x": "**Dentoclic** : voie **indirecte** (métallique pour l'empreinte, calcinable pour le labo) ou **directe** (titane scellé). Calcinable jamais en direct.",
+   "cat": "provisoires"
   },
   {
    "t": "Empreinte secondaire en prothèse complète",
-   "x": "**Repin** (ZOE) dans le porte-empreinte individuel, après le **joint périphérique à la pâte de Kerr verte**."
+   "x": "**Repin** (ZOE) dans le porte-empreinte individuel, après le **joint périphérique à la pâte de Kerr verte**.",
+   "cat": "prothese"
   },
   {
    "t": "Empreinte de préparation unitaire",
-   "x": "**Impregum Penta Soft Quick** (polyéther, 1 min de travail et 3 min en bouche) ou silicone **Express 2** en putty/wash."
+   "x": "**Impregum Penta Soft Quick** (polyéther, 1 min de travail et 3 min en bouche) ou silicone **Express 2** en putty/wash.",
+   "cat": "prothese"
   },
   {
    "t": "Enregistrement de l'occlusion",
-   "x": "Chez l'**édenté** : **Aluwax** ou **pâte de Kerr** (pratique du service), vérifier la DVO au compas. Le **Futar D** (silicone) est une option plus précise, avec une prise rigide."
+   "x": "Chez l'**édenté** : **Aluwax** ou **pâte de Kerr** (pratique du service), vérifier la DVO au compas. Le **Futar D** (silicone) est une option plus précise, avec une prise rigide.",
+   "cat": "prothese"
   },
   {
    "t": "Rebasage",
-   "x": "**GC Reline** (dur), **Coe-Soft** (souple temporaire), **F.I.T.T.** (tissus à remettre en état)."
+   "x": "**GC Reline** (dur), **Coe-Soft** (souple temporaire), **F.I.T.T.** (tissus à remettre en état).",
+   "cat": "prothese"
   }
  ]
 };

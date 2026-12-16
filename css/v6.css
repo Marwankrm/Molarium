@@ -979,3 +979,74 @@ li.has-img>.li-body>ul{margin-top:4px}
 @media print{.dep-bar,.dep-card{display:none}.dep-frame{height:auto;border:0}}
 
 .mainnav a,.mainnav button{white-space:nowrap}
+
+/* ===== Matériaux : menu des catégories, situations mises en évidence ===== */
+.mat-menu{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0 0 18px;border-bottom:1px solid var(--line)}
+.mat-tab{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:7px 16px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:.92rem;font-weight:650;line-height:1.2;cursor:pointer;text-align:left}
+.mat-tab .n{font:600 .74rem var(--mono);color:var(--muted);background:var(--brand-soft);border-radius:999px;padding:2px 8px}
+.mat-tab:hover{border-color:var(--brand)}
+.mat-tab.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.mat-tab.on .n{background:rgba(255,255,255,.22);color:#fff}
+@media(max-width:700px){.mat-menu{flex-wrap:nowrap;overflow-x:auto;margin-left:-4px;padding-bottom:10px}.mat-tab{flex:none;white-space:nowrap}}
+.mat-sec{scroll-margin-top:80px}
+#mat-choix{margin-bottom:26px}
+#mat-choix .cnt{margin-left:auto;margin-right:8px}
+.mchoix{grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.mc{border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:0 14px 14px 0;padding:12px 16px 14px}
+.mc h3{display:block;margin:-12px -16px 10px -16px;padding:9px 16px;border-radius:0 13px 0 0;background:var(--brand-soft);color:var(--brand-strong);font-size:1.04rem;font-weight:750;letter-spacing:-.01em;border-bottom:1px solid #c6e3e8}
+
+/* ===== Certificat médical initial (assistant) ===== */
+.cmi-page{max-width:860px}
+.cmi-steps{list-style:none;margin:18px 0 22px;padding:0;display:flex;gap:6px;overflow-x:auto}
+.cmi-steps li{flex:1 0 auto}
+.cmi-steps button{width:100%;display:flex;align-items:center;gap:8px;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:.84rem;font-weight:650;color:var(--muted);cursor:pointer;white-space:nowrap}
+.cmi-steps .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--brand-soft);color:var(--brand-strong);font:700 .75rem var(--mono)}
+.cmi-steps .on button{border-color:var(--brand);color:var(--ink);background:var(--brand-soft)}
+.cmi-steps .on .n{background:var(--brand);color:#fff}
+.cmi-steps .done .n{background:var(--brand);color:#fff}
+.cmi-h2{font-size:1.5rem;margin:0 0 14px}
+.cmi-h3{font-size:1.1rem;margin:26px 0 10px;padding-top:14px;border-top:1px solid var(--line)}
+.cmi-note{margin:0 0 14px;color:var(--muted)}
+.cmi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px 16px;margin-bottom:12px}
+.cmi-q{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;min-width:0}
+.cmi-grid>.cmi-q{margin-bottom:0}
+.cmi-ql{font-weight:700;font-size:.95rem}
+.cmi-q small{color:var(--muted);font-size:.8rem;line-height:1.4}
+.cmi-q input,.cmi-q select,.cmi-q textarea{width:100%;font:inherit;font-size:1rem;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.cmi-q textarea{resize:vertical;min-height:84px}
+.cmi-q input:focus,.cmi-q select:focus,.cmi-q textarea:focus{outline:3px solid var(--brand-soft);border-color:var(--brand)}
+.cmi-chips{display:flex;flex-wrap:wrap;gap:6px}
+.cmi-chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;min-height:38px;font:inherit;font-size:.88rem;font-weight:600;color:var(--ink);cursor:pointer}
+.cmi-chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.cmi-rows{display:grid;gap:8px;margin-bottom:12px}
+.cmi-row{display:grid;grid-template-columns:minmax(180px,1fr) 2fr;gap:6px 14px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.cmi-check{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:.95rem;cursor:pointer}
+.cmi-check input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--brand)}
+.cmi-card{position:relative;border:1.5px solid var(--line);border-left:4px solid var(--brand);border-radius:0 14px 14px 0;padding:14px 16px;margin-bottom:12px;background:#fff}
+.cmi-del{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;font:inherit;font-size:.82rem;color:var(--danger);cursor:pointer}
+.cmi-numrow{display:flex;gap:10px;align-items:center}
+.cmi-numrow input{max-width:120px}
+.cmi-badge{padding:3px 10px;border-radius:999px;background:var(--brand-soft);color:var(--brand-strong);font-size:.8rem;font-weight:700;white-space:nowrap}
+.cmi-age{align-self:end;padding-bottom:12px;color:var(--brand-strong);font-weight:650;font-size:.9rem}
+.cmi-ctrl{display:flex;gap:10px;justify-content:space-between;margin:26px 0 12px;padding-top:16px;border-top:1px solid var(--line)}
+.cmi-ctrl .btn:only-child{margin-left:auto}
+.cmi-issues ul{margin:6px 0 0;padding-left:1.2em}
+.cmi-msg{align-self:center;color:var(--brand-strong);font-weight:650}
+.cmi-sheet{background:#fff;border:1px solid var(--line);border-radius:6px;padding:28px 32px;margin:14px 0;font-size:.97rem;line-height:1.55;box-shadow:0 10px 30px -22px rgba(0,0,0,.4)}
+.cmi-title{margin:0;font-size:1.5rem;text-align:center;letter-spacing:.04em;text-transform:uppercase}
+.cmi-sub{margin:2px 0 18px;text-align:center;color:var(--muted)}
+.cmi-sec h3{margin:16px 0 4px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--brand-strong);border-bottom:1px solid var(--line);padding-bottom:3px}
+.cmi-sec p{margin:4px 0}
+.cmi-sign{margin-top:26px;display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.cmi-sign p{margin:0}
+.cmi-sig{min-width:220px;min-height:90px;border-top:1px solid var(--line);padding-top:4px;color:var(--muted);font-size:.85rem;text-align:center}
+.cmi-disc{margin-top:8px}
+@media(max-width:600px){.cmi-row{grid-template-columns:1fr}.cmi-sheet{padding:18px 16px}.cmi-sign{flex-direction:column}}
+@media print{
+  .cmi-np{display:none!important}
+  .cmi-page{max-width:none!important}
+  .cmi-sheet{page:cmi;border:0;box-shadow:none;padding:0;font-size:10.5pt;line-height:1.45;border-radius:0}
+  .cmi-title{font-size:15pt}
+  .cmi-sec,.cmi-sign{break-inside:avoid}
+}
+@page cmi{size:A4;margin:16mm 18mm}
