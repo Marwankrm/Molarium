@@ -201,5 +201,71 @@ window.MATERIAUX_IMG = {
   "f": "img/materiaux/fuji-plus-gc-capsule.jpg",
   "credit": "",
   "note": "Coffret GC Fuji PLUS Capsule (50 capsules, teinte Yellow)."
+ },
+ "duraphat-colgate": {
+  "f": "img/materiaux/duraphat-colgate.jpg",
+  "credit": "L'Information Dentaire (revendeur)",
+  "page": "",
+  "note": "Boîte de Duraphat 50 mg/mL (Colgate) : suspension dentaire, fluorure de sodium 10 mL."
+ },
+ "profluorid-varnish-voco": {
+  "f": "img/materiaux/profluorid-varnish-voco.jpg",
+  "credit": "Dentalclick (revendeur)",
+  "page": "",
+  "note": "Unidoses Profluorid Varnish SingleDose 0,40 mL (VOCO) : parfums caramel, cherry, mint, melon."
+ },
+ "cleanpolish-kerr": {
+  "f": "img/materiaux/cleanpolish-kerr.jpg",
+  "credit": "2CMED (revendeur)",
+  "page": "",
+  "note": "Boîte et tube de pâte à polir CleanPolish (Kerr), 50 g."
+ },
+ "arc-facial-quick-fag": {
+  "f": "img/materiaux/arc-facial-quick-fag.jpg",
+  "credit": "FAG Dentaire",
+  "page": "https://www.fag-dentaire.com/produit/arc-facial-quick/",
+  "note": "Photo de l'arc facial Quick (FAG Dentaire)."
+ },
+ "articulateur-quick-master-fag": {
+  "f": "img/materiaux/articulateur-quick-master-fag.jpg",
+  "credit": "FAG Dentaire",
+  "page": "https://www.fag-dentaire.com/produit/articulateur-dentaire-magnetique/",
+  "note": "Photo de l'articulateur Quick Master B2 magnétique (FAG Dentaire)."
+ },
+ "g-cem-linkforce-gc": {
+  "f": "img/materiaux/g-cem-linkforce-gc.jpg",
+  "credit": "GC (site GC Europe)",
+  "page": "https://gc.dental/europe/en/products/gcemlinkforce",
+  "note": "Photo du kit G-CEM LinkForce (GC) : seringue de ciment, primaire et adhésif, embouts."
+ },
+ "c-nes-de-papier-protaper-gold-et-maxima-": {
+  "f": "img/materiaux/c-nes-de-papier-protaper-gold-et-maxima-.jpg",
+  "credit": "Dentsply Sirona",
+  "page": "https://dentsplysirona.com/en-au/shop/product-page.html/BP-303674/protaper-gold-absorbent-point.html",
+  "note": "Boîte de cônes de papier ProTaper Gold F1 (Dentsply Sirona), représentative des cônes ProTaper Gold du service."
+ },
+ "henry-schein-etch-gel-37": {
+  "f": "img/materiaux/henry-schein-etch-gel-37.jpg",
+  "credit": "Henry Schein (site Australie)",
+  "page": "https://henryschein.com.au/restorative-and-cosmetic/bonds-and-etch/etch-and-primer/henry-schein-blue-etch-gel-37-phosphoric-acid-6ml-syr-x1",
+  "note": "Boîte et seringue d'Etch Gel 37 % (Henry Schein) : gel bleu d'acide phosphorique."
+ },
+ "impregum-penta-soft-3m": {
+  "f": "img/materiaux/impregum-penta-soft-3m.jpg",
+  "credit": "DD Group (revendeur)",
+  "page": "https://www.ddgroup.com/impression-materials/polyether/ide422--impregum-penta-soft-quick-intro-kit-ref.-31770/",
+  "note": "Kit d'introduction Impregum Penta Soft Quick (3M ESPE) : boîte, cartouches et adhésif."
+ },
+ "impregum-f-3m": {
+  "f": "img/materiaux/impregum-f-3m.jpg",
+  "credit": "DD Group (revendeur)",
+  "page": "https://www.ddgroup.com/impression-materials/polyether/ide015--impregum-f-double-pack-ref.-31710/",
+  "note": "Coffret Impregum F (Solventum, ex-3M) : pâte de base, catalyseur et bloc de mélange."
+ },
+ "express-2-3m-espe-putty-soft-light-body-": {
+  "f": "img/materiaux/express-2-3m-espe-putty-soft-light-body-.jpg",
+  "credit": "DD Group (revendeur)",
+  "page": "https://www.ddgroup.com/impression-materials/vps/icm135--express-2-handmix-putty-soft-refill-ref.-36843/",
+  "note": "Express 2 Putty Soft (3M ESPE) : boîte, pots de base et de catalyseur, cuillères doseuses."
  }
 };
