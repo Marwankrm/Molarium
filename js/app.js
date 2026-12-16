@@ -231,7 +231,7 @@
     $sidebar.appendChild(link('#/', 'home', 'Accueil', null, route === '#/' || route === '#' || route === ''));
     $sidebar.appendChild(link('#/favoris', 'star', 'Favoris', favs.length || null, /favoris/.test(route)));
     if (window.MATERIAUX) $sidebar.appendChild(link('#/materiaux', 'box', 'Matériaux', MAT_TOTAL || null, /materiaux/.test(route)));
-    if (window.CONSEILS) $sidebar.appendChild(link('#/conseils', 'clip', 'Fiche patient', null, /conseils/.test(route)));
+    if (window.CONSEILS) $sidebar.appendChild(link('#/conseils', 'clip', 'Conseils post-opératoires', null, /conseils/.test(route)));
     $sidebar.appendChild(link('#/depistage', 'tasks', 'Dépistage', null, /depistage/.test(route)));
     $sidebar.appendChild(el('div', { class: 'side-title', text: 'Disciplines' }));
     DISCIPLINES.forEach(function (d) {
@@ -256,7 +256,7 @@
     $tabbar.appendChild(b);
     $tabbar.appendChild(tab('#/favoris', 'star', 'Favoris', /favoris/.test(route), favs.length || null));
     if (window.MATERIAUX) $tabbar.appendChild(tab('#/materiaux', 'box', 'Matériaux', /materiaux/.test(route), null));
-    if (window.CONSEILS) { $tabbar.appendChild(tab('#/conseils', 'clip', 'Patient', /conseils/.test(route), null)); $tabbar.style.gridTemplateColumns = 'repeat(5,1fr)'; }
+    if (window.CONSEILS) { $tabbar.appendChild(tab('#/conseils', 'clip', 'Post-op', /conseils/.test(route), null)); $tabbar.style.gridTemplateColumns = 'repeat(5,1fr)'; }
   }
   function openMenu(on) {
     $sidebar.classList.toggle('open', on); $scrim.classList.toggle('on', on); document.body.classList.toggle('menu-open', !!on);
@@ -505,7 +505,7 @@
       actions.unshift(el('button', { class: 'btn primary', type: 'button', onclick: function () { var b = document.querySelector('.soin-launch'); if (b) b.click(); } }, [icon('play', 18), el('span', { text: 'Mode soin' })]));
     }
     if (p.cmi && window.CMI) actions.unshift(el('a', { class: 'btn', href: '#/cmi' }, [icon('clip', 18), el('span', { text: 'Rédiger le certificat médical initial' })]));
-    if (p.patient && window.CONSEILS) actions.unshift(el('a', { class: 'btn', href: '#/conseils/' + p.patient }, [icon('clip', 18), el('span', { text: 'Fiche patient (à imprimer)' })]));
+    if (p.patient && window.CONSEILS) actions.unshift(el('a', { class: 'btn', href: '#/conseils/' + p.patient }, [icon('clip', 18), el('span', { text: 'Conseils post-opératoires (à imprimer)' })]));
     actions.push(el('button', { class: 'btn', type: 'button', onclick: function () { window.print(); } }, [icon('print', 18), el('span', { text: 'Imprimer / PDF' })]));
     actions.push(el('button', { class: 'btn', type: 'button', onclick: function () {
       var data = { title: p.titre, text: p.resume, url: location.href };
@@ -1416,7 +1416,7 @@
     var catLabel = { provisoires: 'Provisoires, scellement et résines', restauration: 'Protection pulpaire, verres ionomères et restauration', endo: 'Endodontie', prothese: 'Prothèse amovible', prevention: 'Prévention et prophylaxie' };
     var choix = el('div', { class: 'mchoix' }), choixCards = [];
     M.choix.forEach(function (c) {
-      var card = el('div', { class: 'mc' }, [el('h3', { text: c.t }), el('p', null, [rich(c.x)])]);
+      var card = el('div', { class: 'mc' }, [el('h3', { text: c.t }), el('ul', null, c.l.map(function (t) { return el('li', null, [rich(t)]); }))]);
       card._cat = c.cat; choixCards.push(card); choix.appendChild(card);
     });
     var choixAcc = acc('mat-choix', 'Quel matériau dans quelle situation ?', choix, { open: false, icon: 'list', cls: 'sec-blue', count: M.choix.length });
@@ -1868,20 +1868,20 @@
   // ---------- fiches patient : conseils post-opératoires à imprimer ----------
   function renderConseils(acteId) {
     var C = window.CONSEILS; if (!C) return renderNotFound();
-    setTitle('Fiche patient : conseils post-opératoires'); setDisc(null); refreshChrome(null, null);
+    setTitle('Conseils post-opératoires'); setDisc(null); refreshChrome(null, null);
     var st = load('conseils:state', {});
     var acte = null; C.actes.forEach(function (a) { if (a.id === acteId) acte = a; });
     if (!acte) acte = C.actes[0];
     var anti = st['anti:' + acte.id] != null ? !!st['anti:' + acte.id] : !!acte.antibiotiques;
     var thromb = !!st.thromb;
-    var etab = st.etab != null ? st.etab : C.etablissementDefaut, tel = st.tel || '', rdv = st.rdv || '';
+    var etab = st.etab != null ? st.etab : C.etablissementDefaut, rdv = st.rdv || '';
     function saveSt() { save('conseils:state', st); }
 
     var wrap = el('div', { class: 'wrap pt-page' });
     // --- partie écran (non imprimée) ---
     var ui = el('div', { class: 'pt-ui' });
-    ui.appendChild(crumbs([{ href: '#/', label: 'Accueil' }, { label: 'Fiche patient' }]));
-    ui.appendChild(el('h1', { class: 'pt-h1', text: 'Fiche patient : conseils après une chirurgie' }));
+    ui.appendChild(crumbs([{ href: '#/', label: 'Accueil' }, { label: 'Conseils post-opératoires' }]));
+    ui.appendChild(el('h1', { class: 'pt-h1', text: 'Conseils post-opératoires à remettre au patient' }));
     ui.appendChild(el('p', { class: 'pt-lead', text: 'Choisissez l\'acte : la fiche s\'adapte, puis imprimez-la ou enregistrez-la en PDF pour la remettre au patient.' }));
     ui.appendChild(el('div', { class: 'pt-warn', role: 'note' }, [icon('warn', 18), el('span', { text: 'Contenu en relecture : faites valider la fiche par l\'encadrant avant de la remettre à un patient.' })]));
 
@@ -1909,7 +1909,6 @@
     }
     ui.appendChild(el('div', { class: 'pt-block' }, [el('h2', { text: '3. Informations à faire figurer (facultatif)' }), el('div', { class: 'pt-fields' }, [
       field('En-tête (établissement, service)', etab, '', function (v) { etab = v; st.etab = v; }),
-      field('Téléphone du service', tel, 'ex. 03 80 …', function (v) { tel = v; st.tel = v; }),
       field('Rendez-vous de contrôle', rdv, 'ex. lundi 12 mai, 9 h 30', function (v) { rdv = v; st.rdv = v; })
     ])]));
     ui.appendChild(el('div', { class: 'pt-actions' }, [
@@ -1961,9 +1960,7 @@
       sheet.appendChild(el('section', { class: 'pt-alert pt-row' }, [
         el('div', { class: 'pt-alert-l' }, [el('h3', { text: 'Contactez-nous si vous avez' }), listOf(contact)]),
         el('div', { class: 'pt-alert-r' }, [
-          el('p', { class: 'pt-tel' }, [document.createTextNode('Téléphone du service : '), blank(tel, '9em')]),
-          el('p', { class: 'pt-urg' }, [rich(C.urgence)]),
-          el('p', { class: 'pt-small', text: 'En dehors des horaires d\'ouverture, vous pouvez vous présenter aux urgences dentaires. Ces conseils ne remplacent pas l\'avis de votre chirurgien-dentiste.' })
+          el('p', { class: 'pt-urg' }, [rich(C.urgence)])
         ])
       ]));
       sheet.appendChild(el('footer', { class: 'pt-foot' }, [
