@@ -96,10 +96,15 @@ window.DISCIPLINES.push({
       contreIndications: ["Parois restantes insuffisantes : inlay-core", "Traitement endodontique de qualité insuffisante ou lésion périapicale non traitée", "Racine fragile ou absence de ferrule non améliorable"],
       materiel: [
         "Digue, matrice et cales",
-        "Désobturation : **Gates 1, 2, 3** et **Largo 1, 2, 3** ; **forets cylindro-coniques Itena** (de la couleur du tenon)",
+        "Désobturation : **Gates 1, 2, 3** et **Largo 1, 2, 3**",
+        "**Forets cylindro-coniques Itena** (de la couleur du tenon)",
         "Tenon fibré",
-        "**Silane Silan-IT** (Itena) pour le tenon fibré ; ciment résine auto-adhésif **RelyX Unicem 2** (3M) avec embout mélangeur et **Endo Tip** ; pointes de papier, alcool",
-        "Adhésif **G-Premio Bond** et composite fluide bulk fill **SDR flow+** de reconstitution ; lampe à photopolymériser"
+        "**Silane Silan-IT** (Itena) pour le tenon fibré",
+        "Ciment résine auto-adhésif **RelyX Unicem 2** (3M) avec embout mélangeur et **Endo Tip**",
+        "Pointes de papier et alcool",
+        "Adhésif **G-Premio Bond**",
+        "Composite fluide bulk fill **SDR flow+** de reconstitution",
+        "Lampe à photopolymériser"
       ],
       alertes: [
         "Conserver au moins **4 à 5 mm de gutta-percha** apicale pour l'étanchéité.",

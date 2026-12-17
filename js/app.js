@@ -42,6 +42,21 @@
     box.setAttribute('open', '');
     box.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
+  // un élément de matériel qui énumère plusieurs produits (séparés par « ; ») s'affiche avec un tiret par produit
+  function partsOf(t) {
+    var out = [], d = 0, cur = '';
+    String(t).split('').forEach(function (c, i, arr) {
+      if (c === '(' || c === '[') d++; else if (c === ')' || c === ']') d = Math.max(0, d - 1);
+      if (c === ';' && d === 0) { out.push(cur.trim()); cur = ''; } else cur += c;
+    });
+    if (cur.trim()) out.push(cur.trim());
+    return out;
+  }
+  function richParts(t) {
+    var ps = partsOf(t);
+    if (ps.length < 2) return rich(t);
+    return el('ul', { class: 'mat-dash' }, ps.map(function (x) { return el('li', null, [rich(x)]); }));
+  }
   function plain(text) { return String(text).replace(/\*\*([^*]+)\*\*/g, '$1').replace(/\[\[([^\]]+)\]\]/g, '$1').replace(/\[([^\[\]]+)\]\((?:https?:\/\/|#\/|#annexe-)[^)\s]+\)/g, '$1'); }
   // schémas (petites images) placés à côté du nom d'un traumatisme
   function injImgs(img, txt) {
@@ -1090,7 +1105,7 @@
         if (g.title) box.appendChild(el('h3', { text: g.title }));
         var list = el('ul', { class: 'soin-acts soin-prep' });
         g.items.forEach(function (x) {
-          var row = el('div', { class: 'soin-act soin-pitem', role: 'checkbox', tabindex: '0', 'aria-checked': 'false' }, [el('span', { class: 'box' }, [icon('check', 22, '3.2')]), el('div', { class: 'txt' }, [el('div', { class: 'main' }, [rich(x.t)])])]);
+          var row = el('div', { class: 'soin-act soin-pitem', role: 'checkbox', tabindex: '0', 'aria-checked': 'false' }, [el('span', { class: 'box' }, [icon('check', 22, '3.2')]), el('div', { class: 'txt' }, [el('div', { class: 'main' }, [richParts(x.t)])])]);
           row.addEventListener('click', function (e) { if (e.target.closest('a')) return; togglePrep(x, row); });
           row.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); togglePrep(x, row); } });
           prepRows.push({ x: x, row: row }); list.appendChild(el('li', null, [row]));
@@ -1278,7 +1293,7 @@
           var cb = el('input', { type: 'checkbox', id: id });
           cb.checked = !!checked[kk];
           cb.addEventListener('change', function () { if (cb.checked) checked[kk] = true; else delete checked[kk]; save(key, checked); render('cb:' + kk); });
-          list.appendChild(el('li', { class: checked[kk] ? 'on' : '' }, [el('label', { 'for': id }, [cb, el('span', null, [rich(t)])])]));
+          list.appendChild(el('li', { class: checked[kk] ? 'on' : '' }, [el('label', { 'for': id }, [cb, el('div', { class: 'prep-t' }, [richParts(t)])])]));
         });
         box.appendChild(list); body.appendChild(box);
       });

@@ -1196,3 +1196,9 @@ li.has-img>.li-body>ul{margin-top:4px}
 .av3-stage .av-replay{top:14px}
 .av-loading{padding:60px 0;text-align:center;color:var(--muted)}
 @media (max-width:600px){.av3-lbl{display:none!important}.av3-stage .av-hint{display:none}}
+
+/* Matériel : un tiret par produit */
+.mat-dash{list-style:none;margin:0;padding:0}
+.mat-dash li{position:relative;margin:.3em 0;padding-left:1.15em}
+.mat-dash li::before{content:"–";position:absolute;left:0;color:var(--brand);font-weight:800}
+.prep-list .prep-t{display:block;flex:1;min-width:0}
