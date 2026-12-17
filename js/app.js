@@ -1502,6 +1502,23 @@
     mount(wrap);
   }
 
+  // Imprimer : window.print() ne fait rien dans une application installée sur l'écran d'accueil d'un iPad ou iPhone.
+  // Dans ce cas (et en bouton secondaire ailleurs), on fabrique un PDF et on l'ouvre dans la feuille de partage.
+  function printButtons(makePdf, filename, title) {
+    function pdf(msgEl) {
+      try { var how = window.MiniPDF.deliver(makePdf(), filename, title); if (msgEl) msgEl.textContent = how === 'share' ? '' : 'PDF téléchargé.'; }
+      catch (e) { console.error(e); if (msgEl) msgEl.textContent = 'Impossible de créer le PDF.'; else alert('Impossible de créer le PDF.'); }
+    }
+    var out = [];
+    if (window.MiniPDF && window.MiniPDF.needsPdf()) {
+      out.push(el('button', { class: 'btn primary', type: 'button', onclick: function () { pdf(); } }, [icon('print', 18), el('span', { text: 'Imprimer / enregistrer en PDF' })]));
+    } else {
+      out.push(el('button', { class: 'btn primary', type: 'button', onclick: function () { window.print(); } }, [icon('print', 18), el('span', { text: 'Imprimer' })]));
+      if (window.MiniPDF) out.push(el('button', { class: 'btn', type: 'button', onclick: function () { pdf(); } }, [icon('link', 18), el('span', { text: 'Télécharger le PDF' })]));
+    }
+    return out;
+  }
+
   // ---------- aide à la rédaction du certificat médical initial (traumatologie) ----------
   function renderCMI() {
     var K = window.CMI; if (!K) return renderNotFound();
@@ -1852,6 +1869,19 @@
       t += 'Fait à ' + (S.ville || '[ville]') + ', le ' + (fr(S.dexam) || '[date]') + '\nSignature et cachet\n';
       return t;
     }
+    function cmiPdf() {
+      var P = window.MiniPDF, d = P.doc({ margin: 48 }), c = build();
+      d.add(P.para('CERTIFICAT MÉDICAL INITIAL', 16, { bold: true, align: 'center', color: '#1b2a30' }));
+      d.add(P.para('Traumatisme dentaire', 10.5, { align: 'center', color: '#5c6b72' }), 12);
+      c.sections.forEach(function (s) {
+        if (s.h) { d.add(P.para(s.h.toUpperCase(), 8.5, { bold: true, color: '#07505c' })); d.add(P.rule('#cfe3e7', .8, 4)); }
+        s.p.forEach(function (t) { d.add(P.para(t, 10.5, { lh: 1.4 }), 3); });
+        d.add(P.space(6));
+      });
+      d.add(P.space(14));
+      d.add(P.row([P.para('Fait à ' + (S.ville || '…………') + ', le ' + (fr(S.dexam) || '…………'), 10.5), P.para('Signature et cachet', 9.5, { align: 'right', color: '#5c6b72' })], [1, 1]));
+      return d.bytes();
+    }
     function stepCert() {
       var c = build(), w = el('div');
       if (c.issues.length) w.appendChild(el('div', { class: 'pt-warn cmi-issues cmi-np', role: 'note' }, [icon('warn', 18), el('div', null, [el('strong', { text: 'À vérifier avant de signer :' }), el('ul', null, c.issues.map(function (x) { return el('li', { text: x }); }))])]));
@@ -1868,7 +1898,8 @@
       w.appendChild(sheet);
       var msg = el('span', { class: 'cmi-msg', role: 'status' });
       w.appendChild(el('div', { class: 'pt-actions cmi-actions cmi-np' }, [
-        el('button', { class: 'btn primary', type: 'button', onclick: function () { window.print(); } }, [icon('print', 18), el('span', { text: 'Imprimer / enregistrer en PDF' })]),
+        printButtons(cmiPdf, 'certificat-medical-initial.pdf', 'Certificat médical initial')[0],
+        printButtons(cmiPdf, 'certificat-medical-initial.pdf', 'Certificat médical initial')[1] || null,
         el('button', { class: 'btn', type: 'button', onclick: function () {
           var t = plain();
           function ok() { msg.textContent = 'Texte copié.'; }
@@ -1954,12 +1985,41 @@
       field('En-tête (établissement, service)', etab, '', function (v) { etab = v; st.etab = v; }),
       field('Rendez-vous de contrôle', rdv, 'ex. lundi 12 mai, 9 h 30', function (v) { rdv = v; st.rdv = v; })
     ])]));
-    ui.appendChild(el('div', { class: 'pt-actions' }, [
-      el('button', { class: 'btn primary', type: 'button', onclick: function () { window.print(); } }, [icon('print', 18), el('span', { text: 'Imprimer / enregistrer en PDF' })]),
+    ui.appendChild(el('div', { class: 'pt-actions' }, [].concat(printButtons(conseilsPdf, 'conseils-post-operatoires-' + acte.id + '.pdf', 'Conseils post-opératoires'), [
       acte.fiche ? el('a', { class: 'btn', href: '#/' + acte.fiche }, [icon('book', 18), el('span', { text: 'Voir la fiche du soignant' })]) : null
-    ]));
+    ])));
     wrap.appendChild(ui);
 
+    // version PDF de la feuille (mise en page propre à ce module, voir js/pdf.js)
+    function conseilsPdf() {
+      var P = window.MiniPDF, d = P.doc({ margin: 26 }), S0 = 8.6;
+      d.add(P.row([P.para(etab || ' ', 11, { bold: true, color: '#0b6e7f' }), P.para('CONSEILS APRÈS UNE INTERVENTION', 7.5, { align: 'right', color: '#5c6b72' })], [1.4, 1]), 1);
+      d.add(P.rule('#0b6e7f', 1.6, 6));
+      d.add(P.para('Après votre intervention : ' + acte.titre.charAt(0).toLowerCase() + acte.titre.slice(1), 16, { bold: true, lh: 1.2 }), 3);
+      d.add(P.para(acte.intro, 9.5, { color: '#3d4f56' }), 6);
+      var top = [];
+      function plainBox(title, items, o) { return P.box(Object.assign({ title: title, children: [P.list(items, S0, { style: 'dot' })], border: '#0b6e7f', fill: '#eef7f8' }, o || {})); }
+      if (acte.specifique) top.push(plainBox(acte.specifique.titre, acte.specifique.items));
+      if (anti) top.push(plainBox(C.modules.antibiotiques.titre, C.modules.antibiotiques.items));
+      if (thromb) top.push(plainBox(C.modules.antithrombotiques.titre, C.modules.antithrombotiques.items));
+      if (top.length) d.add(P.row(top), 6);
+      d.add(P.row([
+        P.box({ title: 'À faire', bar: true, tsize: 10.5, border: '#0b6e7f', children: [P.list(C.regles.faire, S0, { style: 'check', gap: 3 })] }),
+        P.box({ title: 'À éviter', bar: true, tsize: 10.5, border: '#b3202b', children: [P.list(C.regles.eviter, S0, { style: 'cross', gap: 3 })] })
+      ]), 6);
+      d.add(P.row(C.cartes.map(function (c) { return P.box({ title: c.titre, tsize: 9.5, children: [P.list(c.items, S0, { style: 'dot' })] }); })), 6);
+      d.add(P.row([
+        P.box({ title: C.normal.titre, tsize: 9.5, children: [P.list(C.normal.items, S0, { style: 'dot' })] }),
+        P.box({ title: C.saignement.titre, tsize: 9.5, children: [P.list(C.saignement.etapes, S0, { style: 'num' })] })
+      ], [1.45, 1]), 6);
+      var contact = C.contactCommun.concat(acte.contact || []);
+      d.add(P.row([
+        P.box({ title: 'Contactez-nous si vous avez', tsize: 9.5, titleColor: '#b3202b', border: '#b3202b', fill: '#fff5f5', children: [P.list(contact, S0, { style: 'dot' })] }),
+        P.box({ border: '#b3202b', fill: '#ffffff', children: [P.para(C.urgence, 9, { lh: 1.3 })] })
+      ], [1.25, 1]), 6);
+      d.add(P.para('**Rendez-vous de contrôle :** ' + (rdv || '………………………………') + ' (en général à 7 jours)', 9.5));
+      return d.bytes();
+    }
     // --- la feuille remise au patient (imprimée) ---
     var sheet = el('article', { class: 'pt-sheet', 'aria-label': 'Fiche remise au patient' });
     function blank(v, minw) { var at = { class: 'pt-fill' + (v ? '' : ' empty'), text: v || '' }; if (minw) at.style = 'min-width:' + minw; return el('span', at); }
