@@ -1202,3 +1202,5 @@ li.has-img>.li-body>ul{margin-top:4px}
 .mat-dash li{position:relative;margin:.3em 0;padding-left:1.15em}
 .mat-dash li::before{content:"–";position:absolute;left:0;color:var(--brand);font-weight:800}
 .prep-list .prep-t{display:block;flex:1;min-width:0}
+.soin-act .txt ul.mat-dash li::before,.prep-list ul.mat-dash li::before{content:"–";left:0;top:0;width:auto;height:auto;border-radius:0;background:none;color:var(--brand);font-weight:800}
+.soin-act .txt ul.mat-dash li{padding-left:1.15em}
