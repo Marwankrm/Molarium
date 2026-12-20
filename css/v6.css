@@ -1204,3 +1204,23 @@ li.has-img>.li-body>ul{margin-top:4px}
 .prep-list .prep-t{display:block;flex:1;min-width:0}
 .soin-act .txt ul.mat-dash li::before,.prep-list ul.mat-dash li::before{content:"–";left:0;top:0;width:auto;height:auto;border-radius:0;background:none;color:var(--brand);font-weight:800}
 .soin-act .txt ul.mat-dash li{padding-left:1.15em}
+
+/* ===== Déroulement : liste épurée à tirets (maquette A) ===== */
+.step-body strong{background:none;border-radius:0}
+.step-body .eyebrow{background:none;padding:0;border-radius:0;color:var(--brand);font:700 .7rem var(--mono);letter-spacing:.14em;margin-bottom:2px}
+.step-body>ul{list-style:none;margin:8px 0 0;padding:0}
+.step-body>ul>li{margin:0;padding:10px 0;border-bottom:1px solid var(--line);font-size:1rem;line-height:1.38}
+.step-body>ul>li:last-child{border-bottom:0}
+.step-body li>ul{list-style:none;margin:6px 0 0;padding:0}
+.step-body li>ul>li{position:relative;margin:4px 0;padding-left:17px;font-size:.925rem;line-height:1.4;color:#33464f}
+.step-body li>ul>li::before{content:"–";position:absolute;left:2px;color:var(--brand);font-weight:800}
+.step-body li.num{margin-left:0}
+.step-body .mat{margin-top:12px;padding:8px 10px}
+@media (max-width:700px){
+  .step-body{margin-left:0;padding-top:12px}
+  .step .step-head{padding-right:50px}
+  .step h3{font-size:1.28rem;line-height:1.2;letter-spacing:-.025em}
+  .step-n{left:auto;right:0;top:10px;width:40px;height:40px;font-size:1.05rem;border:2px solid var(--brand-mid,var(--brand));border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--brand)}
+  .step.done .step-n{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .step.done .step-n::before{font-size:1.05rem}
+}
