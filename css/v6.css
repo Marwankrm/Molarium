@@ -1224,3 +1224,9 @@ li.has-img>.li-body>ul{margin-top:4px}
   .step.done .step-n{background:var(--brand);color:#fff;border-color:var(--brand)}
   .step.done .step-n::before{font-size:1.05rem}
 }
+
+/* Bandeau « nouvelle version disponible » */
+.upd{position:fixed;left:12px;right:12px;bottom:92px;z-index:400;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:16px;background:#0b6e7f;color:#fff;font-size:.92rem;font-weight:600;box-shadow:0 14px 34px -10px rgba(6,48,58,.6)}
+.upd button{flex:none;padding:8px 16px;border:0;border-radius:999px;background:#fff;color:#0b6e7f;font:inherit;font-weight:700;cursor:pointer}
+@media (min-width:900px){.upd{left:auto;right:24px;bottom:24px;max-width:420px}}
+@media print{.upd{display:none}}

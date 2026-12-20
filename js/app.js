@@ -2250,4 +2250,26 @@
   window.addEventListener('beforeprint', function () { Array.prototype.forEach.call(document.querySelectorAll('details.acc'), function (x) { x.setAttribute('open', ''); }); });
   window.addEventListener('hashchange', route);
   route();
+
+  // Nouvelle version publiée ? Sur iPad/iPhone, une application installée sur l'écran d'accueil garde souvent l'ancienne page en mémoire.
+  (function () {
+    var me = document.querySelector('script[src^="js/app.js"]'), mv = me && /\?v=([0-9a-f]+)/.exec(me.getAttribute('src'));
+    if (!mv || location.protocol === 'file:') return;
+    var shown = false, last = 0;
+    function check() {
+      if (shown || Date.now() - last < 60000) return; last = Date.now();
+      fetch('index.html?_=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (h) {
+        var m = /src="js\/app\.js\?v=([0-9a-f]+)"/.exec(h);
+        if (!m || m[1] === mv[1]) return;
+        shown = true;
+        document.body.appendChild(el('div', { class: 'upd', role: 'status' }, [
+          el('span', { text: 'Une nouvelle version du site est disponible.' }),
+          el('button', { type: 'button', onclick: function () { location.replace(location.pathname + '?r=' + Date.now() + location.hash); } }, ['Actualiser'])
+        ]));
+      }).catch(function () {});
+    }
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) check(); });
+    window.addEventListener('pageshow', check);
+    setTimeout(check, 4000);
+  })();
 })();
