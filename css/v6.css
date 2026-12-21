@@ -1195,7 +1195,7 @@ li.has-img>.li-body>ul{margin-top:4px}
 .av3-stage .av-hint{top:auto;bottom:12px}
 .av3-stage .av-replay{top:14px}
 .av-loading{padding:60px 0;text-align:center;color:var(--muted)}
-@media (max-width:600px){.av3-lbl{display:none!important}.av3-stage .av-hint{display:none}}
+@media (max-width:600px){.av3-lbl:not(.num){display:none!important}.av3-stage .av-hint{display:none}.av3-view{left:8px;bottom:8px;padding:5px 11px;font-size:.74rem}}
 
 /* Matériel : un tiret par produit */
 .mat-dash{list-style:none;margin:0;padding:0}
@@ -1230,3 +1230,9 @@ li.has-img>.li-body>ul{margin-top:4px}
 .upd button{flex:none;padding:8px 16px;border:0;border-radius:999px;background:#fff;color:#0b6e7f;font:inherit;font-weight:700;cursor:pointer}
 @media (min-width:900px){.upd{left:auto;right:24px;bottom:24px;max-width:420px}}
 @media print{.upd{display:none}}
+
+/* Animation 3D : bouton coupe / arcade entière et numéros de dents */
+.av3-view{position:absolute;left:14px;bottom:12px;padding:8px 14px;border:1.5px solid var(--brand);border-radius:999px;background:rgba(255,255,255,.94);color:var(--brand);font:inherit;font-size:.82rem;font-weight:700;cursor:pointer}
+.av3-view[aria-pressed="true"]{background:var(--brand);color:#fff}
+.av3-lbl.num{padding:1px 7px;border-radius:999px;background:var(--brand);border-color:var(--brand);color:#fff;font:700 .68rem var(--mono)}
+@media (max-width:600px){.av3-view{left:8px;bottom:8px;padding:5px 11px;font-size:.74rem}}
