@@ -1236,3 +1236,6 @@ li.has-img>.li-body>ul{margin-top:4px}
 .av3-view[aria-pressed="true"]{background:var(--brand);color:#fff}
 .av3-lbl.num{padding:1px 7px;border-radius:999px;background:var(--brand);border-color:var(--brand);color:#fff;font:700 .68rem var(--mono)}
 @media (max-width:600px){.av3-view{left:8px;bottom:8px;padding:5px 11px;font-size:.74rem}}
+.av3-view.av3-opt{left:auto;right:14px;bottom:40px}
+.av3-view[hidden]{display:none}
+@media (max-width:600px){.av3-view.av3-opt{left:auto;right:8px;bottom:8px}}

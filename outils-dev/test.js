@@ -82,7 +82,7 @@ function ok(nom, cond, detail) { console.log((cond ? 'OK   ' : 'ECHEC') + ' ' + 
   // 6. animation 3D (ou repli 2D)
   await go(p, '#/animation/avulsion'); await p.waitForTimeout(3500);
   ok('animation : 3D ou 2D affichée', (await p.$$('.av3-canvas, .av-svg')).length === 1);
-  ok('animation : 6 étapes', (await p.$$('.av-dots li')).length === 6);
+  ok('animation : 8 étapes (3D)', (await p.$$('.av-dots li')).length === 8);
 
   // 7. menu Disciplines : pas de débordement
   await go(p, '#/'); await p.click('#discBtn'); await p.waitForTimeout(300);

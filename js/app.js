@@ -1483,7 +1483,7 @@
     var wrap = el('div', { class: 'wrap av-page' });
     wrap.appendChild(crumbs([{ href: '#/', label: 'Accueil' }, { href: '#/chirurgie/avulsion-simple', label: 'Avulsion dentaire simple' }, { label: 'Animation' }]));
     wrap.appendChild(el('h1', { class: 'pt-h1', text: 'Avulsion dentaire simple, pas à pas' }));
-    wrap.appendChild(el('p', { class: 'pt-lead', text: 'Les six temps de l\'avulsion, en 3D : tournez le schéma avec le doigt ou la souris, avancez à votre rythme ou lancez la lecture automatique.' }));
+    wrap.appendChild(el('p', { class: 'pt-lead', text: 'Les temps de l\'avulsion, en 3D : tournez la scène avec le doigt ou la souris, avancez à votre rythme ou lancez la lecture automatique.' }));
     var host = el('div', { class: 'av' });
     wrap.appendChild(host);
     wrap.appendChild(el('p', null, [el('a', { class: 'btn', href: '#/chirurgie/avulsion-simple' }, [icon('book', 18), el('span', { text: 'Voir la fiche complète' })])]));
