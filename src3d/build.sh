@@ -6,5 +6,7 @@ SRC=$(cd "$(dirname "$0")" && pwd)
 W=${1:-.}
 cd "$W"
 node "$SRC/modele.mjs" "$PWD/mesh-data.js"
-cp "$SRC/avulsion3d.src.js" .
+node "$SRC/modele-sagesse.mjs" "$PWD/mesh-sagesse.js"
+cp "$SRC"/*.src.js "$SRC/commun3d.js" .
 npx esbuild avulsion3d.src.js --bundle --minify --format=iife --target=es2019 --outfile="$SRC/../js/vendor/avulsion3d.js"
+npx esbuild sagesse3d.src.js --bundle --minify --format=iife --target=es2019 --outfile="$SRC/../js/vendor/sagesse3d.js"

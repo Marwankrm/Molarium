@@ -84,6 +84,9 @@ function ok(nom, cond, detail) { console.log((cond ? 'OK   ' : 'ECHEC') + ' ' + 
   ok('animation : 3D ou 2D affichée', (await p.$$('.av3-canvas, .av-svg')).length === 1);
   ok('animation : 8 étapes (3D)', (await p.$$('.av-dots li')).length === 8);
 
+  await go(p, '#/animation/sagesse'); await p.waitForTimeout(4000);
+  ok('animation dent de sagesse : scène 3D et 9 étapes', (await p.$$('.av3-canvas')).length === 1 && (await p.$$('.av-dots li')).length === 9);
+
   // 7. menu Disciplines : pas de débordement
   await go(p, '#/'); await p.click('#discBtn'); await p.waitForTimeout(300);
   const over = await p.evaluate(() => [...document.querySelectorAll('.mega-col li a')].filter(a => a.scrollWidth > a.clientWidth + 1).length);

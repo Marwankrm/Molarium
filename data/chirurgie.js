@@ -263,6 +263,7 @@ window.DISCIPLINES.push({
     {
       id: "troisieme-molaire",
       patient: "troisieme-molaire",
+      anim: "sagesse",
       titre: "Avulsion de dent de sagesse (incluse ou non)",
       resume: "Indications, bilan, technique opératoire, antibioprophylaxie, antalgie et consignes selon la HAS.",
       duree: "45 à 60 min",

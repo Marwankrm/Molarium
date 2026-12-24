@@ -519,7 +519,7 @@
     if (p.etapes && p.etapes.length) {
       actions.unshift(el('button', { class: 'btn primary', type: 'button', onclick: function () { var b = document.querySelector('.soin-launch'); if (b) b.click(); } }, [icon('play', 18), el('span', { text: 'Mode soin' })]));
     }
-    if (p.anim && window.renderAvulsionAnim) actions.unshift(el('a', { class: 'btn', href: '#/animation/' + p.anim }, [icon('play', 18), el('span', { text: 'Voir l\'animation pas à pas' })]));
+    if (p.anim && ANIMS[p.anim]) actions.unshift(el('a', { class: 'btn', href: '#/animation/' + p.anim }, [icon('play', 18), el('span', { text: 'Voir l\'animation pas à pas' })]));
     if (p.cmi && window.CMI) actions.unshift(el('a', { class: 'btn', href: '#/cmi' }, [icon('clip', 18), el('span', { text: 'Rédiger le certificat médical initial' })]));
     if (p.patient && window.CONSEILS) actions.unshift(el('a', { class: 'btn', href: '#/conseils/' + p.patient }, [icon('clip', 18), el('span', { text: 'Conseils post-opératoires (à imprimer)' })]));
     actions.push(el('button', { class: 'btn', type: 'button', onclick: function () { window.print(); } }, [icon('print', 18), el('span', { text: 'Imprimer / PDF' })]));
@@ -535,7 +535,7 @@
       el('p', { class: 'kicker', text: d.nom + ' · Fiche ' + pad2(pi) + '/' + pad2(d.protocoles.length) }),
       el('h1', { text: p.titre }),
       el('div', { class: 'chips' }, chips), el('div', { class: 'actions' }, actions),
-      (p.anim && window.renderAvulsionAnim) ? el('a', { class: 'anim-card', href: '#/animation/' + p.anim }, [el('span', { class: 'anim-ico' }, [icon('play', 22)]), el('span', { class: 'anim-txt' }, [el('b', { text: 'Animation pas à pas' }), el('small', { text: 'Les temps de l\'acte en 3D, à faire tourner : anesthésie, luxation, extraction, suture' })]), icon('arrow', 18)]) : null
+      (p.anim && ANIMS[p.anim]) ? el('a', { class: 'anim-card', href: '#/animation/' + p.anim }, [el('span', { class: 'anim-ico' }, [icon('play', 22)]), el('span', { class: 'anim-txt' }, [el('b', { text: 'Animation pas à pas' }), el('small', { text: ANIMS[p.anim].carte })]), icon('arrow', 18)]) : null
     ]));
 
     // sections
@@ -1477,26 +1477,42 @@
   }
 
   // ---------- animation pas à pas (essai : avulsion dentaire simple) ----------
+  var ANIMS = {
+    avulsion: {
+      titre: 'Avulsion dentaire simple', fiche: '#/chirurgie/avulsion-simple', fn: 'renderAvulsion3D', fichier: 'js/vendor/avulsion3d.js', repli: 'renderAvulsionAnim',
+      lead: 'Les temps de l\'avulsion, en 3D : tournez la scène avec le doigt ou la souris, avancez à votre rythme ou lancez la lecture automatique.',
+      carte: 'Les temps de l\'acte en 3D, à faire tourner : anesthésie, luxation, extraction, suture'
+    },
+    sagesse: {
+      titre: 'Avulsion d\'une dent de sagesse incluse', fiche: '#/chirurgie/troisieme-molaire', fn: 'renderSagesse3D', fichier: 'js/vendor/sagesse3d.js',
+      lead: 'Du tracé d\'incision au point de cerclage, en 3D : lambeau, ostéotomie, avulsion et sutures. Tournez la scène avec le doigt ou la souris.',
+      carte: 'Dent incluse en 3D : incision, lambeau, ostéotomie, sortie de la dent, sutures'
+    }
+  };
   function renderAnim(id) {
-    if (!window.renderAvulsionAnim) return renderNotFound();
-    setTitle('Animation : avulsion dentaire simple'); setDisc(null); refreshChrome(null, null);
+    var an = ANIMS[id] || (!id && ANIMS.avulsion); if (!an) return renderNotFound();
+    setTitle('Animation : ' + an.titre.toLowerCase()); setDisc(null); refreshChrome(null, null);
     var wrap = el('div', { class: 'wrap av-page' });
-    wrap.appendChild(crumbs([{ href: '#/', label: 'Accueil' }, { href: '#/chirurgie/avulsion-simple', label: 'Avulsion dentaire simple' }, { label: 'Animation' }]));
-    wrap.appendChild(el('h1', { class: 'pt-h1', text: 'Avulsion dentaire simple, pas à pas' }));
-    wrap.appendChild(el('p', { class: 'pt-lead', text: 'Les temps de l\'avulsion, en 3D : tournez la scène avec le doigt ou la souris, avancez à votre rythme ou lancez la lecture automatique.' }));
+    wrap.appendChild(crumbs([{ href: '#/', label: 'Accueil' }, { href: an.fiche, label: an.titre }, { label: 'Animation' }]));
+    wrap.appendChild(el('h1', { class: 'pt-h1', text: an.titre + ', pas à pas' }));
+    wrap.appendChild(el('p', { class: 'pt-lead', text: an.lead }));
     var host = el('div', { class: 'av' });
     wrap.appendChild(host);
-    wrap.appendChild(el('p', null, [el('a', { class: 'btn', href: '#/chirurgie/avulsion-simple' }, [icon('book', 18), el('span', { text: 'Voir la fiche complète' })])]));
-    // version 3D chargée à la demande (≈ 800 Ko) ; sinon repli sur le schéma 2D animé
-    function fallback() { host.textContent = ''; window.renderAvulsionAnim(host); }
-    function start3d() { var ok = false; try { ok = window.renderAvulsion3D(host); } catch (e) { console.error(e); } if (!ok) fallback(); }
-    if (window.renderAvulsion3D) start3d();
+    wrap.appendChild(el('p', null, [el('a', { class: 'btn', href: an.fiche }, [icon('book', 18), el('span', { text: 'Voir la fiche complète' })])]));
+    // version 3D chargée à la demande ; sinon repli sur le schéma 2D quand il existe
+    function fallback() {
+      host.textContent = '';
+      if (an.repli && window[an.repli]) window[an.repli](host);
+      else host.appendChild(el('p', { class: 'av-loading', text: 'La 3D ne peut pas s\'afficher sur cet appareil. La fiche complète détaille les étapes.' }));
+    }
+    function start3d() { var ok = false; try { ok = window[an.fn](host); } catch (e) { console.error(e); } if (!ok) fallback(); }
+    if (window[an.fn]) start3d();
     else {
       host.appendChild(el('p', { class: 'av-loading', text: 'Chargement de la 3D…' }));
       var me = document.querySelector('script[src^="js/app.js"]'), ver = me && /\?.*/.exec(me.getAttribute('src'));
-      var sc = document.createElement('script'); sc.src = 'js/vendor/avulsion3d.js' + (ver ? ver[0] : '');
+      var sc = document.createElement('script'); sc.src = an.fichier + (ver ? ver[0] : '');
       sc.onload = function () { host.textContent = ''; start3d(); };
-      sc.onerror = function () { host.textContent = ''; fallback(); };
+      sc.onerror = fallback;
       document.head.appendChild(sc);
     }
     mount(wrap);

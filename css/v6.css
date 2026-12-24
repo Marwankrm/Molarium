@@ -1239,3 +1239,10 @@ li.has-img>.li-body>ul{margin-top:4px}
 .av3-view.av3-opt{left:auto;right:14px;bottom:40px}
 .av3-view[hidden]{display:none}
 @media (max-width:600px){.av3-view.av3-opt{left:auto;right:8px;bottom:8px}}
+
+/* Animation 3D : boutons d'options alignés en bas de la scène */
+.av3-tools{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+.av3-tools .av3-view{position:static;pointer-events:auto}
+.av3-tools .av3-view[hidden]{display:none}
+.av3-tools~.av-hint,.av3-stage .av-hint+.av-replay{right:16px}
+@media (max-width:600px){.av3-tools{left:8px;right:8px;bottom:8px}.av3-tools .av3-view{padding:5px 10px;font-size:.72rem}}
